@@ -5,7 +5,7 @@ import { useSession } from "@/lib/session"
 
 /**
  * Public and marketing topbar matching GamaTutor's clinical visual language
- * as published on https://gamatutor.komunitech.id/:
+ * as published on https://drive-learn.komunitech.id/:
  * - DRIVE Learn brand mark: the DRIVE logo + "Learn" (matching app layout top nav)
  * - Quiet text links with bottom accent underlines on hover
  * - Direct "Verifikasi Sertifikat" certificate verification shortcut

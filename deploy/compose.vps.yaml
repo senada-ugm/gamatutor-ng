@@ -1,11 +1,11 @@
-# Overrides compose.prod.yaml for the shared komunitech VPS (gamatutor.komunitech.id).
+# Overrides compose.prod.yaml for the shared komunitech VPS (drive-learn.komunitech.id).
 #
 #   docker compose -p gamatutor --env-file /etc/gamatutor/ng.env \
 #     -f compose.prod.yaml -f deploy/compose.vps.yaml up -d --build
 #
 # The box hosts a dozen other apps: 3000, 8000, 8010 and 9000-9001 are taken,
 # so every host port is moved and bound to loopback; host nginx fronts the
-# single lms container (API + SPA, see deploy/nginx/gamatutor.komunitech.id.conf).
+# single lms container (API + SPA, see deploy/nginx/drive-learn.komunitech.id.conf).
 # Secrets come from /etc/gamatutor/ng.env, written by scripts/deploy-vps.sh.
 
 services:
