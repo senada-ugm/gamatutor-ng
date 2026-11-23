@@ -28,7 +28,7 @@ services:
       - SMTP_PASS=${SMTP_PASS:-}
       - SMTP_SECURE=${SMTP_SECURE:-false}
       - RESEND_API_KEY=${RESEND_API_KEY:-}
-      - RESEND_FROM_EMAIL=${RESEND_FROM_EMAIL:-GamaTutor <no-reply@komunitech.id>}
+      - RESEND_FROM_EMAIL=${RESEND_FROM_EMAIL:-DRIVE Learn <no-reply@komunitech.id>}
     depends_on:
       mailpit:
         condition: service_started

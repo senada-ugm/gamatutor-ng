@@ -431,8 +431,8 @@ function GradingSimulation() {
 }
 
 /**
- * Public Landing Page matching GamaTutor's clinical UI/UX design & layout:
- * - Direct GamaTutor clinical hero banner with fundus lens & interactive lesion pins
+ * Public Landing Page in DRIVE Learn's clinical UI/UX design & layout:
+ * - Clinical hero banner with fundus lens & interactive lesion pins
  * - Tri-feature clinical cards (waktu fleksibel, grading fundus, sertifikasi sah)
  * - Interactive 5-case clinical grading simulation from Modul 4
  * - IDF diabetes burden statistic statement

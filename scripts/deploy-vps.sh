@@ -69,7 +69,7 @@ DEV_MODE=false
 # and set RESEND_API_KEY, then rerun the deploy.
 SMTP_HOST=mailpit
 # Quote values with spaces or < >: bash sources this file too.
-RESEND_FROM_EMAIL="GamaTutor <no-reply@komunitech.id>"
+RESEND_FROM_EMAIL="DRIVE Learn <no-reply@komunitech.id>"
 ENV
   chmod 600 /etc/gamatutor/ng.env
   echo "wrote /etc/gamatutor/ng.env"
@@ -149,7 +149,7 @@ import { randomBytes } from "node:crypto"
 import { hashPassword } from "better-auth/crypto"
 const db = new pg.Client({ connectionString: process.env.DATABASE_URL })
 await db.connect()
-const out = ["GamaTutor seed accounts — https://$DOMAIN/login", ""]
+const out = ["DRIVE Learn seed accounts — https://$DOMAIN/login", ""]
 for (const email of ["admin@lms.dev", "owner@lms.dev", "user@lms.dev"]) {
   const pass = randomBytes(15).toString("base64url")
   const res = await db.query(

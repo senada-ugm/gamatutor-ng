@@ -1,5 +1,5 @@
 /**
- * Smoke script verifying apps/app's unified GamaTutor-aligned landing page
+ * Smoke script verifying apps/app's unified DRIVE Learn landing page
  * and public certificate verification flow (run against live dev server):
  *   pnpm --filter api dev
  *   pnpm --filter app dev          # :3030
@@ -105,7 +105,7 @@ await expect("hero action has Daftar sebagai peserta and Masuk is only in header
   if (badgeCount > 0) throw new Error("Accreditation badge should be removed")
 })
 
-await expect("features section displays 3 GamaTutor clinical benefit cards", async () => {
+await expect("features section displays 3 clinical benefit cards", async () => {
   await page.getByText("Belajar sesuai waktu Anda").first().waitFor({ timeout: 8000 })
   await page.getByText("Simulasi grading").first().waitFor({ timeout: 8000 })
   await page.getByText("Evaluasi Pre & Post Test").first().waitFor({ timeout: 8000 })
@@ -157,9 +157,9 @@ await expect("catalogue section renders published courses", async () => {
   await page.getByText(`Landing Test Retinopati ${STAMP}`).first().waitFor({ timeout: 8000 })
 })
 
-await expect("footer renders GamaTutor attribution", async () => {
+await expect("footer renders the DRIVE Learn colophon", async () => {
   await page
-    .getByText(/DRIVE School · Pelatihan Skrining Retinopati Diabetika · Diselenggarakan di platform GamaTutor/i)
+    .getByText(/DRIVE Learn · Pelatihan Skrining Retinopati Diabetika/i)
     .waitFor({ timeout: 8000 })
 })
 

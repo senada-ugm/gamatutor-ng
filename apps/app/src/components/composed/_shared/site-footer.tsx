@@ -1,9 +1,8 @@
 import { Link } from "@tanstack/react-router"
 
 /**
- * Public site footer matching GamaTutor's institutional colophon:
- * "DRIVE Learn · Pelatihan Skrining Retinopati Diabetika · Diselenggarakan di platform GamaTutor"
- * "SENADA UGM · Disajikan oleh GamaTutor · Juga tersedia sebagai paket SCORM 1.2 untuk LMS lain."
+ * Public site footer — the DRIVE Learn colophon:
+ * "DRIVE Learn · Pelatihan Skrining Retinopati Diabetika"
  */
 export function SiteFooter() {
   return (

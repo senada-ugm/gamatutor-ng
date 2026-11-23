@@ -4,7 +4,7 @@ import { DriveLogo } from "@/components/composed/_shared/drive-logo"
 import { useSession } from "@/lib/session"
 
 /**
- * Public and marketing topbar matching GamaTutor's clinical visual language
+ * Public and marketing topbar in DRIVE Learn's clinical visual language
  * as published on https://drive-learn.komunitech.id/:
  * - DRIVE Learn brand mark: the DRIVE logo + "Learn" (matching app layout top nav)
  * - Quiet text links with bottom accent underlines on hover
