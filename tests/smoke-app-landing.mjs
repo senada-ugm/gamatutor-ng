@@ -158,9 +158,7 @@ await expect("catalogue section renders published courses", async () => {
 })
 
 await expect("footer renders the DRIVE Learn colophon", async () => {
-  await page
-    .getByText(/DRIVE Learn · Pelatihan Skrining Retinopati Diabetika/i)
-    .waitFor({ timeout: 8000 })
+  await page.getByText(/DRIVE Learn · Pelatihan Skrining Retinopati Diabetika/i).waitFor({ timeout: 8000 })
 })
 
 await expect("close banner offers Daftar & mulai kursus with no arrow and square corners", async () => {
