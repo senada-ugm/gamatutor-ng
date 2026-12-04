@@ -16,7 +16,13 @@ import { fileURLToPath } from "node:url"
 import { eq } from "drizzle-orm"
 import { db } from "./index.js"
 import { courses, slideDecks } from "./app-schema.js"
-import { deckTestQuestions, ensureDriveTestQuizzes, refreshDriveTestExplanations } from "./drive-tests.js"
+import {
+  applyPostTestRules,
+  deckTestQuestions,
+  ensureDriveTestQuizzes,
+  refreshDriveTestExplanations,
+} from "./drive-tests.js"
+import { DRIVE_COURSE_DESCRIPTION } from "./drive-course.js"
 
 const manifest = JSON.parse(
   readFileSync(fileURLToPath(new URL("./seed-data/drive-retinopati.deck.json", import.meta.url)), "utf-8")
@@ -40,7 +46,12 @@ if (!deck) {
 }
 console.log(`sync-drive-deck: manifest updated (${manifest.modules.length} modules)`)
 
+await db.update(courses).set({ description: DRIVE_COURSE_DESCRIPTION }).where(eq(courses.id, course.id))
+console.log("sync-drive-deck: course description updated")
+
 const { postTestQuizId, preTestQuizId } = await ensureDriveTestQuizzes(course.id, manifest)
+await applyPostTestRules(postTestQuizId)
+console.log("sync-drive-deck: post-test rules applied (passing score 80, 1 + 3 remedial attempts)")
 const updated = await refreshDriveTestExplanations([postTestQuizId, preTestQuizId], manifest)
 console.log(
   `sync-drive-deck: ${updated} test explanations refreshed (${deckTestQuestions(manifest).length} questions × pre/post)`

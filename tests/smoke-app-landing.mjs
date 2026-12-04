@@ -1,5 +1,5 @@
 /**
- * Smoke script verifying apps/app's unified DRIVE Learn landing page
+ * Smoke script verifying apps/app's DRIVE Learn landing page (Reviu 3 layout)
  * and public certificate verification flow (run against live dev server):
  *   pnpm --filter api dev
  *   pnpm --filter app dev          # :3030
@@ -85,93 +85,37 @@ await expect("landing header contains Kursus link", async () => {
   await link.waitFor({ timeout: 8000 })
 })
 
-await expect("hero renders clinical retinopathy title and description", async () => {
-  await page.getByRole("heading", { name: "Pelatihan Skrining Retinopati Diabetika" }).waitFor({ timeout: 8000 })
-  await page.getByText(/kursus daring untuk dokter layanan primer/i).waitFor({ timeout: 8000 })
+await expect("burden of disease section comes first (Reviu 3)", async () => {
+  const first = page.locator("main > section").first()
+  if ((await first.getAttribute("id")) !== "beban-penyakit") throw new Error("first section is not #beban-penyakit")
+  await first.getByText(/20,4 juta/i).waitFor({ timeout: 8000 })
+  await first.getByText(/43,1% dari penderita DM Tipe 2/).waitFor({ timeout: 8000 })
 })
 
-await expect("hero action has Daftar sebagai peserta and Masuk is only in header", async () => {
-  // Masuk must only be in header
-  await page
-    .locator("header")
-    .locator('a:has-text("Masuk"), button:has-text("Masuk")')
-    .first()
-    .waitFor({ timeout: 8000 })
-  const heroMasuk = await page.locator("#hero").getByRole("button", { name: "Masuk" }).count()
-  if (heroMasuk > 0) throw new Error("Masuk button should not be in hero")
-  const heroDaftar = page.locator("#hero").getByRole("button", { name: "Daftar sebagai peserta" })
-  await heroDaftar.waitFor({ timeout: 8000 })
-  const badgeCount = await page.getByText("Terakreditasi SKP IDI").count()
-  if (badgeCount > 0) throw new Error("Accreditation badge should be removed")
+await expect("Unggulan shows the four feature cards", async () => {
+  const unggulan = page.locator("#unggulan")
+  for (const title of ["Interaktif", "Fleksibilitas belajar", "Simulasi kasus", "Sertifikasi"]) {
+    await unggulan.getByRole("heading", { name: title, exact: true }).waitFor({ timeout: 8000 })
+  }
 })
 
-await expect("features section displays 3 clinical benefit cards", async () => {
-  await page.getByText("Belajar sesuai waktu Anda").first().waitFor({ timeout: 8000 })
-  await page.getByText("Simulasi grading").first().waitFor({ timeout: 8000 })
-  await page.getByText("Evaluasi Pre & Post Test").first().waitFor({ timeout: 8000 })
+await expect("removed sections stay gone: hero, simulation, course outline, closing banner", async () => {
+  for (const sel of ["#hero", "#simulasi", "#materi"]) {
+    if ((await page.locator(sel).count()) > 0) throw new Error(`${sel} should be removed`)
+  }
+  if ((await page.getByText("Siap membaca fundus pertama Anda?").count()) > 0) throw new Error("closing banner present")
 })
 
-await expect("hero fundus lens allows interactive pin inspection", async () => {
-  const pin1 = page.locator("button[aria-label='Temuan 1']")
-  await pin1.waitFor({ timeout: 8000 })
-  await pin1.click()
-  await page.getByText("Perdarahan dot/blot").first().waitFor({ timeout: 8000 })
-  await pin1.click()
+await expect("module catalogue is the last section and lists published courses", async () => {
+  const last = page.locator("main > section").last()
+  if ((await last.getAttribute("id")) !== "katalog") throw new Error("last section is not #katalog")
+  await last.getByText(`Landing Test Retinopati ${STAMP}`).first().waitFor({ timeout: 8000 })
 })
 
-await expect("Coba satu kasus dulu link has no arrow and scrolls to simulation", async () => {
-  const tryLink = page.getByRole("link", { name: "Coba satu kasus dulu", exact: true })
-  await tryLink.waitFor({ timeout: 8000 })
-  await tryLink.click()
-  await page.waitForTimeout(500)
-  const sim = page.locator("#simulasi")
-  await sim.waitFor({ state: "visible", timeout: 8000 })
-})
-
-await expect("interactive 5-case simulation functions end to end", async () => {
-  const sim = page.locator("#simulasi")
-  await sim.getByRole("heading", { name: "Coba simulasi grading" }).waitFor({ timeout: 8000 })
-  await sim.getByText("Kasus 1 dari 5").waitFor({ timeout: 8000 })
-  await sim.getByRole("button", { name: "Tidak ada retinopati diabetika" }).click()
-  await sim.getByText("Tepat.").waitFor({ timeout: 8000 })
-  await sim.getByRole("button", { name: "Kasus berikutnya" }).click()
-
-  await sim.getByText("Kasus 2 dari 5").waitFor({ timeout: 8000 })
-  await sim.getByRole("button", { name: "Retinopati diabetika", exact: true }).click()
-  await sim.getByText("Tepat.").waitFor({ timeout: 8000 })
-  await sim.getByRole("button", { name: "Hard exudate" }).first().waitFor({ timeout: 8000 })
-})
-
-await expect("burden and sequenced path sections render clinical content", async () => {
-  await page.getByText(/20,4 juta/i).waitFor({ timeout: 8000 })
-  const materi = page.locator("#materi")
-  await materi.getByRole("heading", { name: "Isi kursus" }).waitFor({ timeout: 8000 })
-  await materi.getByRole("heading", { name: "Diabetes mellitus" }).waitFor({ timeout: 8000 })
-  await materi.getByRole("heading", { name: "Retinopati diabetika" }).waitFor({ timeout: 8000 })
-  await materi.getByRole("heading", { name: "Skrining dan tatalaksana" }).waitFor({ timeout: 8000 })
-  await materi.getByRole("heading", { name: "Simulasi grading" }).waitFor({ timeout: 8000 })
-  await materi.getByRole("heading", { name: "Evaluasi" }).waitFor({ timeout: 8000 })
-})
-
-await expect("catalogue section renders published courses", async () => {
-  await page.getByText(`Landing Test Retinopati ${STAMP}`).first().waitFor({ timeout: 8000 })
-})
-
-await expect("footer renders the DRIVE Learn colophon", async () => {
+await expect("footer renders the colophon without navigation links", async () => {
   await page.getByText(/DRIVE Learn · Pelatihan Skrining Retinopati Diabetika/i).waitFor({ timeout: 8000 })
-})
-
-await expect("close banner offers Daftar & mulai kursus with no arrow and square corners", async () => {
-  const closeBtn = page.getByRole("button", { name: "Daftar & mulai kursus" })
-  await closeBtn.waitFor({ timeout: 8000 })
-  const classes = await closeBtn.getAttribute("class")
-  if (!classes?.includes("rounded-none")) {
-    throw new Error(`expected rounded-none on closeBtn, got ${classes}`)
-  }
-  const svgCount = await closeBtn.locator("svg").count()
-  if (svgCount !== 0) {
-    throw new Error(`expected no svg icon inside closeBtn, found ${svgCount}`)
-  }
+  const links = await page.locator("footer a").count()
+  if (links > 0) throw new Error(`footer has ${links} links`)
 })
 
 // ================= PUBLIC CERTIFICATE VERIFICATION =================
@@ -220,12 +164,6 @@ await expect("authenticated landing header displays Beranda button", async () =>
   await userPage.getByRole("button", { name: "Beranda" }).first().waitFor({ timeout: 8000 })
   const dasbor = await userPage.locator("header").getByRole("link", { name: "Dasbor" }).count()
   if (dasbor > 0) throw new Error("Dasbor link should be replaced by Beranda button")
-})
-
-await expect("authenticated hero displays Daftar sebagai peserta and has no Buka Dasbor", async () => {
-  await userPage.locator("#hero").getByRole("button", { name: "Daftar sebagai peserta" }).waitFor({ timeout: 8000 })
-  const heroDasbor = await userPage.locator("#hero").getByRole("button", { name: "Buka Dasbor" }).count()
-  if (heroDasbor > 0) throw new Error("Buka Dasbor button should not be present in hero")
 })
 
 await userContext.close()

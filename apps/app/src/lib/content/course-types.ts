@@ -93,8 +93,10 @@ export interface ContentTableCell {
 export interface ContentTable {
   head: string[]
   rows: Array<Array<string | ContentTableCell>>
-  /** Per-row shade, 0 (lightest) to 3, so a table can grade from
-   *  observation to referral. */
+  /** Per-row shade, 0 (lightest) to 2, so a table can grade from
+   *  observation to referral; a merged cell takes shade 3. Setting it also
+   *  switches the table to the slide palette (black header, centred
+   *  columns after the first). */
   rowTones?: number[]
   caption?: string
 }

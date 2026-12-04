@@ -1,30 +1,16 @@
-import { Link } from "@tanstack/react-router"
-
 /**
  * Public site footer — the DRIVE Learn colophon:
- * "DRIVE Learn · Pelatihan Skrining Retinopati Diabetika"
+ * "DRIVE Learn · Pelatihan Skrining Retinopati Diabetika". No navigation
+ * links (DRIVE Reviu 3): the header already carries Kursus and Masuk.
  */
 export function SiteFooter() {
   return (
     <footer className="border-t border-[#d5e1ea] bg-[#fbfdfe] py-8 text-xs text-[#6b8196] dark:border-slate-800 dark:bg-background dark:text-slate-400">
-      <div className="mx-auto flex max-w-[1200px] flex-col items-center justify-between gap-4 px-4 sm:flex-row sm:px-6 md:px-8">
-        <div className="space-y-1 text-center sm:text-left">
-          <p className="leading-relaxed">
-            <span className="font-bold text-[#0f2a44] dark:text-white">DRIVE Learn</span> · Pelatihan Skrining
-            Retinopati Diabetika
-          </p>
-        </div>
-        <div className="flex flex-wrap items-center justify-center gap-4 text-xs font-semibold">
-          <Link to="/courses" className="text-[#46607a] hover:text-[#137a77] hover:underline dark:text-slate-300">
-            Kursus
-          </Link>
-          <Link to="/login" className="text-[#46607a] hover:text-[#137a77] hover:underline dark:text-slate-300">
-            Masuk
-          </Link>
-          <Link to="/register" className="text-[#46607a] hover:text-[#137a77] hover:underline dark:text-slate-300">
-            Daftar Peserta
-          </Link>
-        </div>
+      <div className="mx-auto max-w-[1200px] px-4 text-center sm:px-6 sm:text-left md:px-8">
+        <p className="leading-relaxed">
+          <span className="font-bold text-[#0f2a44] dark:text-white">DRIVE Learn</span> · Pelatihan Skrining Retinopati
+          Diabetika
+        </p>
       </div>
     </footer>
   )

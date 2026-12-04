@@ -8,13 +8,13 @@
     "mark": "👁",
     "logo": "/images/drive-logo.png"
   },
-  "passingScore": 0.7,
+  "passingScore": 0.8,
   "assessment": {
     "mode": "formative"
   },
   "completion": {
     "body": "Anda telah menyelesaikan rangkaian Pelatihan Skrining Retinopati Diabetika di DRIVE Learn: Pre Test, materi modul, Simulasi Grading Retinopati Diabetika, dan Post Test.",
-    "certificateText": "telah menyelesaikan pelatihan “Skrining Retinopati Diabetika untuk Dokter Layanan Primer” di DRIVE Learn dan lulus Post Test dengan nilai minimal 70."
+    "certificateText": "telah menyelesaikan pelatihan “Skrining Retinopati Diabetika untuk Dokter Layanan Primer” di DRIVE Learn dan lulus Post Test dengan nilai minimal 80."
   },
   "modules": [
     {
@@ -675,8 +675,8 @@
           "title": "Retinopati diabetika",
           "body": "•  Sekitar 93 juta orang di dunia menderita retinopati diabetika.\n•  Sekitar sepertiga populasi diabetes global diperkirakan akan mengidap RD.\n•  Di Indonesia, prevalensi RD pada populasi usia 30+ tahun dengan DM Tipe 2 mencapai 43,1%.\n•  Insidensi tertinggi pada pasien dengan durasi DM > 10 tahun.",
           "transcript": "Beban penyakit retinopati diabetika di dunia dilaporkan sebanyak 93 juta orang dengan perkiraan sekitar 28 juta orang di antaranya sudah mengalami retinopati diabetika yang mengancam penglihatan.\nDinyatakan bahwa, sekitar sepertiga penyandang diabetes di dunia mengalami retinopati diabetika.\n\nData di Indonesia dari penelitian Sasongko dan kawan-kawan menunjukkan prevalensi retinopati diabetika pada populasi usia 30 tahun ke atas dengan diabetes tipe 2 sebesar 43,1%, dengan 26,3% sudah mengalami retinopati diabetika yang mengancam penglihatan. Dengan kata lain, hampir separuh pasien diabetes tipe 2 menderita retinopati diabetika, dan 1 dari 4 penderita diabetes tipe 2 menderita retinopati diabetika yang mengancam penglihatan. Angka ini menunjukkan prevalensi retinopati diabetika di Indonesia melampaui angka rata-rata global.\n\nTemuan lain pada penelitian di Indonesia, risiko retinopati diabetika meningkat seiring lamanya menyandang diabetes dengan insidensi tertinggi ditemukan pada pasien dengan durasi diabetes lebih dari 10 tahun.",
-          "image": "/content/drive-retinopati/assets/chart_beban_rd.png",
-          "imageCaption": "Prevalensi blindness, VTDR, dan DR overall (%) — Global, Asia-Pacific high income, China, India, Indonesia.",
+          "image": "/content/drive-retinopati/assets/chart_beban_rd-v2.png",
+          "imageCaption": "Prevalensi blindness, STDR, dan DR overall (%) — Global, Asia-Pacific high income, China, India, Indonesia.",
           "references": [
             "Yau JWY, Rogers SL, Kawasaki R, et al. Global prevalence and major risk factors of diabetic retinopathy. Diabetes Care. 2012;35(3):556–564. doi:10.2337/dc11-1909",
             "American Academy of Ophthalmology (AAO). AAO 12 Retina and Vitreous (2025-2026). Basic and Clinical Science Course (BCSC) Section 12. San Francisco: AAO; 2025. hlm. 101 (sepertiga penyandang DM memiliki RD dan sepertiganya mengancam penglihatan).",
@@ -690,7 +690,7 @@
             "DM, diabetes melitus",
             "DR, diabetik retinopati",
             "RD, retinopati diabetika",
-            "VTDR, vision-threatening diabetic retinopathy"
+            "STDR, sight-threatening diabetic retinopathy"
           ]
         },
         {
@@ -1337,8 +1337,7 @@
           "type": "content",
           "kicker": "BAB 1 – Pemeriksaan Tajam Penglihatan (Visus)",
           "title": "Pemeriksaan Tajam Penglihatan",
-          "body": "• Menggunakan bagan Snellen, atau bagan E untuk pasien yang tidak dapat membaca atau tidak dapat berkomunikasi secara verbal.\n• Menilai visus jarak jauh dan dekat, tiap mata secara terpisah, dengan atau tanpa kacamata.\n• Urutan: visus tanpa koreksi → visus dengan pinhole atau kacamata pasien → visus terkoreksi terbaik (bila memungkinkan).",
-          "transcript": "Pemeriksaan tajam penglihatan atau visus dilakukan menggunakan bagan Snellen atau bagan E. Bagan E digunakan pada pasien yang tidak dapat membaca atau tidak dapat berkomunikasi secara verbal. Pemeriksaan dilakukan untuk mengevaluasi visus jarak jauh dan dekat pada pasien. Pemeriksaan ini dilakukan untuk tiap mata secara terpisah dengan atau tanpa kacamata.\n\nPemeriksaan dimulai dengan pengukuran visus tanpa koreksi, dilanjutkan pemeriksaan visus dengan pinhole atau kacamata pasien, dan bila memungkinkan, visus terkoreksi terbaik.",
+          "transcript": "Berikut adalah video pemeriksaan tajam penglihatan atau visus tanpa koreksi. Selamat menyaksikan!",
           "references": [
             "Blomquist PH, executive ed. Practical Ophthalmology: A Manual for Beginning Residents. 8th ed. San Francisco: American Academy of Ophthalmology; 2021. ISBN 978-1-68104-405-7. hlm. 27–31 (notasi Snellen, optotipe, tumbling E, pemeriksaan visus jauh, pinhole, dan dekat).",
             "Salmon JF. Kanski's Clinical Ophthalmology: A Systematic Approach. 10th ed. Elsevier; 2025. ISBN 978-0-443-11099-3. hlm. 2–4 (Snellen, best-corrected visual acuity, pinhole, dan visus dekat)."
@@ -1396,13 +1395,59 @@
               ]
             ]
           },
-          "transcript": "Pinhole digunakan bila visus tanpa koreksi kurang dari 6/6.\nPinhole mengurangi efek kelainan refraksi sehingga membantu membedakan penurunan visus akibat kelainan refraksi dan kelainan organik, seperti katarak atau kelainan retina.\nVisus yang membaik dengan pinhole mengarah pada kelainan refraksi, sedangkan visus yang tidak membaik mengarah pada kelainan organik.",
+          "transcript": "Berikut adalah tabel interpretasi hasil pemeriksaan tajam penglihatan atau visus.\nPada pemeriksaan tajam penglihatan, hasil dapat dinilai menggunakan Bagan Snellen. Jika pasien mampu membaca baris terbawah, visus dicatat sebagai 6 per 6, yang menunjukkan tajam penglihatan normal. Jika hanya mampu membaca baris tertentu, hasil dicatat dalam format 6/x sesuai angka pada baris terakhir yang dapat dibaca.\nApabila pasien tidak dapat membaca huruf terbesar pada Bagan Snellen, pemeriksaan dilanjutkan dengan hitung jari x per 60, kemudian lambaian tangan 1 per 300, dan persepsi cahaya atau Light Perception. Jika pasien sama sekali tidak dapat mengenali cahaya, hasil dicatat sebagai No Light Perception (NLP) atau visus nol.\nPemeriksaan juga dapat dilanjutkan menggunakan pinhole. Perbaikan visus setelah pemeriksaan pinhole mengarah pada adanya komponen kelainan refraksi, sedangkan visus yang tidak membaik mengarah pada kemungkinan penyebab nonrefraktif atau kelainan organik.",
           "references": [
             "Blomquist PH, executive ed. Practical Ophthalmology: A Manual for Beginning Residents. 8th ed. San Francisco: American Academy of Ophthalmology; 2021. ISBN 978-1-68104-405-7. hlm. 31 (prinsip pinhole; perbaikan visus menunjukkan kelainan refraksi), hlm. 42 (Clinical Protocol 4-2: Testing Pinhole Visual Acuity).",
             "Salmon JF. Kanski's Clinical Ophthalmology: A Systematic Approach. 10th ed. Elsevier; 2025. ISBN 978-0-443-11099-3. hlm. 2 (pinhole mengompensasi efek kelainan refraksi).",
             "Allen RC, Harper RA, eds. Basic Ophthalmology: Essentials for Medical Students. 10th ed. San Francisco: American Academy of Ophthalmology; 2016. ISBN 978-1-61525-804-8. Bab 1 The Eye Examination (pinhole memperkecil apertur pupil dan mengurangi kabur akibat kelainan refraksi)."
           ],
-          "audio": "/content/drive-retinopati/assets/audio-neural/m2-s6.mp3"
+          "audio": "/content/drive-retinopati/assets/audio-neural/m2-s6-v2.mp3"
+        },
+        {
+          "id": "m2-latihan-visus",
+          "type": "match",
+          "kicker": "LATIHAN",
+          "title": "Cocokkan hasil pemeriksaan dengan interpretasi visus",
+          "intro": "Pasangkan setiap hasil pemeriksaan di kiri dengan interpretasi visusnya di kanan: seret kartu ke kotak yang sesuai, atau klik kartu lalu klik kotaknya.",
+          "pairs": [
+            {
+              "id": "normal",
+              "left": "Dapat membaca baris terbawah Bagan Snellen",
+              "right": "6/6, tajam penglihatan normal"
+            },
+            {
+              "id": "baris",
+              "left": "Hanya dapat membaca sampai baris tertentu",
+              "right": "6/x, x adalah angka pada baris terakhir yang dapat dibaca"
+            },
+            {
+              "id": "hitung-jari",
+              "left": "Tidak dapat membaca huruf terbesar, tetapi mampu menghitung jari",
+              "right": "x/60, x adalah jarak terjauh (meter) pasien mampu menghitung jari"
+            },
+            {
+              "id": "lambaian",
+              "left": "Tidak dapat menghitung jari, tetapi mampu mengenali lambaian tangan",
+              "right": "1/300 (Hand Movement)"
+            },
+            {
+              "id": "lp",
+              "left": "Hanya mampu membedakan terang dan gelap",
+              "right": "LP (Light Perception) atau 1/~"
+            },
+            {
+              "id": "nlp",
+              "left": "Tidak dapat mengenali cahaya sama sekali",
+              "right": "NLP (No Light Perception) atau visus 0"
+            }
+          ],
+          "leftTitle": "Hasil Pemeriksaan",
+          "rightTitle": "Interpretasi Visus",
+          "references": [
+            "Blomquist PH, executive ed. Practical Ophthalmology: A Manual for Beginning Residents. 8th ed. San Francisco: American Academy of Ophthalmology; 2021. ISBN 978-1-68104-405-7. hlm. 31 (prinsip pinhole; perbaikan visus menunjukkan kelainan refraksi), hlm. 42 (Clinical Protocol 4-2: Testing Pinhole Visual Acuity).",
+            "Salmon JF. Kanski's Clinical Ophthalmology: A Systematic Approach. 10th ed. Elsevier; 2025. ISBN 978-0-443-11099-3. hlm. 2 (pinhole mengompensasi efek kelainan refraksi).",
+            "Allen RC, Harper RA, eds. Basic Ophthalmology: Essentials for Medical Students. 10th ed. San Francisco: American Academy of Ophthalmology; 2016. ISBN 978-1-61525-804-8. Bab 1 The Eye Examination (pinhole memperkecil apertur pupil dan mengurangi kabur akibat kelainan refraksi)."
+          ]
         }
       ]
     },
@@ -3103,7 +3148,7 @@
               ["Kelainan mata lain", "Rujuk"],
               ["Foto fundus tidak bisa dinilai", "Rujuk"]
             ],
-            "rowTones": [0, 1, 2, 3, 3, 3, 3, 3],
+            "rowTones": [0, 0, 0, 1, 1, 1, 2, 2],
             "caption": "*termasuk kategori Sight-threatening Diabetic Retinopathy (STDR)"
           },
           "transcript": "Pemeriksaan skrining retinopati diabetika dilakukan untuk menentukan pasien mana yang cukup di observasi, dan pasien mana yang harus diberikan rujukan ke dokter spesialis mata. Berdasarkan temuan pemeriksaan foto fundus, pasien tanpa retinopati diabetika cukup di observasi dan disarankan evaluasi berkala setiap 1 tahun. Begitu pula observasi dilakukan pada pasien dengan NPDR ringan dengan evaluasi berkala 6 sampai 12 bulan dan NPDR sedang dengan evaluasi berkala 3 sampai 6 bulan. Sedangkan pada pasien dengan Sight-threatening Diabetic Retinopathy yang meliputi NPDR berat, PDR, dan EMD dengan retinopati diabetika derajat apapun, perlu dilakukan rujukan segera ke dokter spesialis mata.\nPada saat skrining dapat juga ditemukan kelainan retina selain retinopati diabetika atau foto fundus yang tidak bisa dinilai akibat kekeruhan media refrakta. Pada kondisi tersebut perlu dilakukan rujukan ke dokter spesialis mata.",
@@ -4162,7 +4207,7 @@
           "type": "test",
           "mode": "post",
           "title": "Post Test",
-          "intro": "Post Test menentukan kelulusan pelatihan. Nilai minimal kelulusan 70, dan Post Test boleh diulang tanpa batas.",
+          "intro": "Post Test menentukan kelulusan pelatihan dan penerbitan sertifikat. Nilai minimal kelulusan 80, dengan 1 kali ujian dan maksimal 3 kali remidial.",
           "questions": [
             {
               "id": "evaluasi-p2",

@@ -25,6 +25,7 @@ import { users } from "./auth-schema.js"
 import { createCourse, publishCourse } from "../modules/courses/services/courses.service.js"
 import { createLesson, createModule } from "../modules/course-content/services/course-content.service.js"
 import { ensureDriveTestQuizzes } from "./drive-tests.js"
+import { DRIVE_COURSE_DESCRIPTION } from "./drive-course.js"
 import type { LessonCreate } from "@workspace/contracts"
 
 const SEED_PASSWORD = "correcthorsebatterystaple"
@@ -118,8 +119,7 @@ export async function seedDatabase() {
         title: "Pengenalan Diabetes dan Retinopati Diabetika",
         shortDescription:
           "Pelatihan interaktif skrining dan deteksi dini Retinopati Diabetika untuk dokter layanan primer berbasis pedoman klinis PERKENI, IDF, dan AAO.",
-        description:
-          "Pengenalan Diabetes dan Retinopati Diabetika. Dilengkapi narasi klinis terstandar, visualisasi anatomi 2D, alur patofisiologi sequential, simulasi grading fundus, kuis evaluasi, dan penerbitan sertifikat kelulusan resmi.",
+        description: DRIVE_COURSE_DESCRIPTION,
         thumbnail: "/content/drive-retinopati/assets/v42_image1.png",
         courseType: "online",
         level: "beginner",
