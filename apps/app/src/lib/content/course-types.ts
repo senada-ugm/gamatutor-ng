@@ -32,6 +32,9 @@ export interface BasePage {
   title?: string
   transcript?: string
   audio?: string
+  /** Set by the editor when an instructor replaces the shipped narration
+   *  with an upload or recording: the shipped audio, for "restore". */
+  audioDefault?: string
   /** The slide's source list (PPTX speaker notes "REFERENSI"), shown in
    *  the Daftar Referensi box under the narration bar. */
   references?: string[]

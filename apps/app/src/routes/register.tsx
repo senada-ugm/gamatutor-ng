@@ -83,9 +83,10 @@ export function RegisterPage() {
         })
       )
 
-      toast.success("Pendaftaran berhasil. Silakan periksa email Anda untuk verifikasi atau masuk langsung.", {
-        duration: 8000,
-      })
+      toast.success(
+        `Pendaftaran berhasil. Kami mengirim tautan verifikasi ke ${email}. Buka tautan itu (periksa juga folder spam) sebelum masuk.`,
+        { duration: 10000 }
+      )
       navigate({ to: "/login" })
     } catch {
       setError("Terjadi kesalahan jaringan. Silakan coba lagi.")

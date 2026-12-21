@@ -191,6 +191,16 @@ describe("upload sniffing — detectMimeType / looksLikeText", () => {
     assert.equal(sniff(Buffer.from("OggS "), ".ogg"), "audio/ogg")
     assert.equal(sniff(Buffer.from("fLaC  "), ".flac"), "audio/flac")
   })
+
+  it("audio-only MP4 and WebM: M4A brand or .m4a, and .weba recordings", () => {
+    assert.equal(sniff(Buffer.from("....ftypM4A "), ".m4a"), "audio/mp4")
+    assert.equal(sniff(Buffer.from("....ftypM4A "), ".bin"), "audio/mp4")
+    assert.equal(sniff(Buffer.from("....ftypisom"), ".m4a"), "audio/mp4")
+    assert.equal(sniff(Buffer.from([0x1a, 0x45, 0xdf, 0xa3, 0x9f]), ".weba"), "audio/webm")
+    // An audio claim alone never turns a video container into audio.
+    assert.equal(sniff(Buffer.from("....ftypisom"), ".mp4", "audio/mp4"), "video/mp4")
+    assert.equal(sniff(Buffer.from([0x1a, 0x45, 0xdf, 0xa3, 0x9f]), ".webm", "audio/webm"), "video/webm")
+  })
 })
 
 // ---------------------------------------------------------------------------

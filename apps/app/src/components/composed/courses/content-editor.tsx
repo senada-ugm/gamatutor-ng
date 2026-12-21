@@ -17,6 +17,7 @@ import { EmptyState } from "@/components/composed/_shared/empty-state"
 import { useConfirm } from "@/components/composed/_shared/confirm-dialog"
 import { LessonMediaUpload } from "@/components/composed/courses/_atoms/lesson-media-upload"
 import { DeckUploadCard } from "@/components/composed/courses/_atoms/deck-upload-card"
+import { DeckNarrationCard } from "@/components/composed/courses/_atoms/deck-narration-card"
 import type { ContractLesson, ContractModule } from "@workspace/contracts/domain"
 
 /**
@@ -60,6 +61,7 @@ export function ContentEditor({ courseId, modules }: { courseId: string; modules
   return (
     <div className="space-y-4">
       <DeckUploadCard courseId={courseId} />
+      <DeckNarrationCard courseId={courseId} />
       <div className="flex items-center justify-between">
         <h2 className="text-lg font-medium">Konten Pelatihan</h2>
         <Button onClick={() => setShowAddModule((v) => !v)}>+ Tambah Modul</Button>

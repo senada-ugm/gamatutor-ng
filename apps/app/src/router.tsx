@@ -54,6 +54,14 @@ const indexRoute = createRoute({
 const loginRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: "/login",
+  // The email-verification link lands here: ?verified=1 on success, or
+  // Better Auth's ?error=<CODE> when the token is expired or invalid. A
+  // failed Google sign-in comes back as ?oauth=google&error=<code>.
+  validateSearch: (search: Record<string, unknown>): { verified?: boolean; oauth?: "google"; error?: string } => ({
+    verified: search.verified === 1 || search.verified === "1" || search.verified === true ? true : undefined,
+    oauth: search.oauth === "google" ? "google" : undefined,
+    error: typeof search.error === "string" ? search.error : undefined,
+  }),
   component: lazyRouteComponent(() => import("@/routes/login"), "LoginPage"),
 })
 
