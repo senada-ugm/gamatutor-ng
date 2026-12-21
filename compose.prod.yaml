@@ -78,6 +78,10 @@ services:
       - S3_FORCE_PATH_STYLE=true
       - BETTER_AUTH_SECRET=${BETTER_AUTH_SECRET:-replace-with-a-real-secret-at-least-32-chars-long}
       - BETTER_AUTH_URL=${BETTER_AUTH_URL:-http://localhost:3000}
+      # "Masuk dengan Google": empty leaves the provider off. Google's
+      # console must list ${BETTER_AUTH_URL}/api/auth/callback/google.
+      - GOOGLE_CLIENT_ID=${GOOGLE_CLIENT_ID:-}
+      - GOOGLE_CLIENT_SECRET=${GOOGLE_CLIENT_SECRET:-}
       - API_PUBLIC_URL=${API_PUBLIC_URL:-${BETTER_AUTH_URL:-http://localhost:3000}}
       - TRUST_PROXY=${TRUST_PROXY:-false}
       - CORS_ORIGIN=${CORS_ORIGIN:-http://localhost:3000}
