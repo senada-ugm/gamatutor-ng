@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 #
 # Deploy compose.prod.yaml (lms = api + SPA, postgres, redis, rustfs) to the
-# shared komunitech VPS behind gamatutor.komunitech.id.
+# shared komunitech VPS behind drive-learn.komunitech.id (the old
+# gamatutor.komunitech.id redirects there; see LEGACY_DOMAIN).
 #
 #   ./scripts/deploy-vps.sh        # ship HEAD, build on the server, up, reload nginx
 #
@@ -21,7 +22,9 @@ set -euo pipefail
 
 HOST=${GAMATUTOR_HOST:-root@31.97.190.72}
 SSH_KEY=${GAMATUTOR_SSH_KEY:-$HOME/id_ed25519}
-DOMAIN=${GAMATUTOR_DOMAIN:-gamatutor.komunitech.id}
+DOMAIN=${GAMATUTOR_DOMAIN:-drive-learn.komunitech.id}
+# Redirect-only vhost for the domain the platform moved from (empty: none).
+LEGACY_DOMAIN=${GAMATUTOR_LEGACY_DOMAIN-gamatutor.komunitech.id}
 REPO_ROOT=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
 cd "$REPO_ROOT"
 
@@ -66,11 +69,18 @@ DEV_MODE=false
 # and set RESEND_API_KEY, then rerun the deploy.
 SMTP_HOST=mailpit
 # Quote values with spaces or < >: bash sources this file too.
-RESEND_FROM_EMAIL="GamaTutor <no-reply@komunitech.id>"
+RESEND_FROM_EMAIL="DRIVE Learn <no-reply@komunitech.id>"
 ENV
   chmod 600 /etc/gamatutor/ng.env
   echo "wrote /etc/gamatutor/ng.env"
 fi
+# The env file outlives a domain move: keep its origins on the current DOMAIN.
+for key in PUBLIC_ORIGIN BETTER_AUTH_URL CORS_ORIGIN; do
+  if ! grep -qx "$key=https://${DOMAIN}" /etc/gamatutor/ng.env; then
+    sed -i "s|^$key=.*|$key=https://${DOMAIN}|" /etc/gamatutor/ng.env
+    echo "ng.env: $key -> https://${DOMAIN}"
+  fi
+done
 PROVISION
 
 say "Shipping $REV"
@@ -139,7 +149,7 @@ import { randomBytes } from "node:crypto"
 import { hashPassword } from "better-auth/crypto"
 const db = new pg.Client({ connectionString: process.env.DATABASE_URL })
 await db.connect()
-const out = ["GamaTutor seed accounts — https://$DOMAIN/login", ""]
+const out = ["DRIVE Learn seed accounts — https://$DOMAIN/login", ""]
 for (const email of ["admin@lms.dev", "owner@lms.dev", "user@lms.dev"]) {
   const pass = randomBytes(15).toString("base64url")
   const res = await db.query(
@@ -177,18 +187,23 @@ SEED
 
 say "nginx vhost"
 "${SSH[@]}" "cat > /etc/nginx/snippets/gamatutor-proxy.conf" < deploy/nginx/gamatutor-proxy.conf
-"${SSH[@]}" "cat > /etc/nginx/sites-available/$DOMAIN.new" < deploy/nginx/$DOMAIN.conf
+SITES="$DOMAIN${LEGACY_DOMAIN:+ $LEGACY_DOMAIN}"
+for site in $SITES; do
+  "${SSH[@]}" "cat > /etc/nginx/sites-available/$site.new" < deploy/nginx/$site.conf
+done
 "${SSH[@]}" bash -s <<NGINX
 set -euo pipefail
 cd /etc/nginx/sites-available
-cp -a $DOMAIN $DOMAIN.bak 2>/dev/null || true
-mv $DOMAIN.new $DOMAIN
-ln -sfn /etc/nginx/sites-available/$DOMAIN /etc/nginx/sites-enabled/$DOMAIN
-if nginx -t 2>&1; then
+for site in $SITES; do
+  cp -a \$site \$site.bak 2>/dev/null || true
+  mv \$site.new \$site
+  ln -sfn /etc/nginx/sites-available/\$site /etc/nginx/sites-enabled/\$site
+done
+if nginx -t 2>&1 | tail -2; [ "\${PIPESTATUS[0]}" -eq 0 ]; then
   systemctl reload nginx
 else
-  echo "nginx -t failed; restoring the previous vhost" >&2
-  [ -f $DOMAIN.bak ] && mv $DOMAIN.bak $DOMAIN
+  echo "nginx -t failed; restoring the previous vhosts" >&2
+  for site in $SITES; do [ -f \$site.bak ] && mv \$site.bak \$site; done
   exit 1
 fi
 NGINX

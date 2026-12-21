@@ -5,15 +5,25 @@
  * `mode: "post"`); the Pre Test asks the same questions (DRIVE rule), so
  * both server quizzes are built from that page:
  * - post test → slide_decks.post_test_quiz_id: decides graduation and the
- *   certificate (passing score 70, unlimited attempts);
+ *   certificate (POST_TEST_RULES: passing score 80, the first attempt
+ *   plus at most 3 remedials — Reviu 3, Des 2026);
  * - pre test → slide_decks.pre_test_quiz_id: recorded for the pre/post
  *   comparison only. Its passing score is 0 and nothing reads its result
  *   for graduation (certificates.service only looks at the post test).
  */
 import { and, eq } from "drizzle-orm"
 import { db } from "./index.js"
-import { quizQuestions, slideDecks } from "./app-schema.js"
+import { quizQuestions, quizzes, slideDecks } from "./app-schema.js"
 import { createQuestion, createQuiz } from "../modules/quizzes/services/quizzes.service.js"
+
+/** The DRIVE team's post-test rules (Reviu 3): "maksimal remidial 3 kali"
+ *  = the first attempt plus 3 remedials; the certificate needs 80. */
+export const POST_TEST_RULES = {
+  passingScore: 80,
+  maxAttempts: 4,
+  description:
+    "Post Test di akhir pelatihan; menentukan kelulusan dan sertifikat. Nilai minimal 80; dapat dikerjakan 1 kali ditambah maksimal 3 kali remidial. Soalnya sama dengan Pre Test.",
+}
 
 interface DeckQuestion {
   question: string
@@ -37,11 +47,10 @@ export function deckTestQuestions(manifest: Record<string, unknown>): DeckQuesti
 async function buildQuiz(
   courseId: string,
   questions: DeckQuestion[],
-  meta: { title: string; description: string; passingScore: number; showCorrectAnswers: boolean }
+  meta: { title: string; description: string; passingScore: number; maxAttempts: number; showCorrectAnswers: boolean }
 ): Promise<string> {
   const quiz = await createQuiz(courseId, {
     ...meta,
-    maxAttempts: 0,
     timeLimit: 0,
     shuffleQuestions: false,
     shuffleOptions: false,
@@ -78,9 +87,7 @@ export async function ensureDriveTestQuizzes(
   if (!postTestQuizId) {
     postTestQuizId = await buildQuiz(courseId, questions, {
       title: "Post Test — DRIVE",
-      description:
-        "Post Test di akhir pelatihan; menentukan kelulusan. Nilai minimal 70; boleh diulang tanpa batas. Soalnya sama dengan Pre Test.",
-      passingScore: 70,
+      ...POST_TEST_RULES,
       showCorrectAnswers: true,
     })
     await db.update(slideDecks).set({ postTestQuizId }).where(eq(slideDecks.id, deck.id))
@@ -92,6 +99,7 @@ export async function ensureDriveTestQuizzes(
       description:
         "Pre Test sebelum materi; tidak menentukan kelulusan. Soalnya sama dengan Post Test, untuk membandingkan nilai sebelum dan sesudah pelatihan.",
       passingScore: 0,
+      maxAttempts: 0,
       // Same questions as the post test: keep the key hidden.
       showCorrectAnswers: false,
     })
@@ -121,4 +129,12 @@ export async function refreshDriveTestExplanations(
     }
   }
   return updated
+}
+
+/** Converges the post-test quiz onto POST_TEST_RULES. Earlier deploys
+ *  built it with a passing score of 70 and unlimited attempts; attempts
+ *  already graded keep their recorded result. */
+export async function applyPostTestRules(postTestQuizId: string | null): Promise<void> {
+  if (!postTestQuizId) return
+  await db.update(quizzes).set(POST_TEST_RULES).where(eq(quizzes.id, postTestQuizId))
 }

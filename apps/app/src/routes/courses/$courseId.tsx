@@ -14,7 +14,7 @@ import { CourseReviewsSection } from "@/components/composed/courses/course-revie
 import { useSession } from "@/lib/session"
 import { apiGet } from "@/lib/api"
 import { COURSE_TYPE_LABELS, LEVEL_LABELS } from "@/lib/labels"
-import type { ContractCourse, ContractEnrollment, ContractRegisteredInstitution } from "@workspace/contracts/domain"
+import type { ContractCourse, ContractEnrollment } from "@workspace/contracts/domain"
 
 /**
  * Transactional course detail: the syllabus preview plus the
@@ -29,12 +29,6 @@ export function CourseDetailPage() {
   const course = useQuery({
     queryKey: ["course", courseId],
     queryFn: () => apiGet<ContractCourse>(`/courses/${courseId}`),
-  })
-
-  const institution = useQuery({
-    queryKey: ["institution", course.data?.institutionId],
-    queryFn: () => apiGet<ContractRegisteredInstitution>(`/institutions/${course.data?.institutionId}`),
-    enabled: course.data != null,
   })
 
   const myEnrollment = useQuery({
@@ -84,7 +78,6 @@ export function CourseDetailPage() {
               <div className="flex flex-wrap gap-2">
                 <Badge variant="outline">{COURSE_TYPE_LABELS[c.courseType] ?? c.courseType}</Badge>
                 <Badge variant="outline">{LEVEL_LABELS[c.level] ?? c.level}</Badge>
-                <Badge variant="outline">{institution.data?.name ?? "—"}</Badge>
               </div>
               {c.description ? (
                 <p className="text-sm whitespace-pre-wrap text-muted-foreground">{c.description}</p>

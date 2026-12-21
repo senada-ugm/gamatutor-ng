@@ -53,7 +53,7 @@ export function DashboardPage() {
 
   return (
     <div className="space-y-8">
-      {/* Hero Banner Klinis GamaTutor */}
+      {/* Hero Banner Klinis DRIVE Learn */}
       <div className="relative overflow-hidden rounded-2xl bg-gradient-to-r from-[#132d47] via-[#173a5e] to-[#2d77c2] p-6 text-white shadow-md md:p-8">
         <div className="relative z-10 max-w-2xl space-y-3">
           <h1 className="text-2xl font-bold tracking-tight text-white md:text-3xl">

@@ -32,6 +32,9 @@ export interface BasePage {
   title?: string
   transcript?: string
   audio?: string
+  /** Set by the editor when an instructor replaces the shipped narration
+   *  with an upload or recording: the shipped audio, for "restore". */
+  audioDefault?: string
   /** The slide's source list (PPTX speaker notes "REFERENSI"), shown in
    *  the Daftar Referensi box under the narration bar. */
   references?: string[]
@@ -93,8 +96,10 @@ export interface ContentTableCell {
 export interface ContentTable {
   head: string[]
   rows: Array<Array<string | ContentTableCell>>
-  /** Per-row shade, 0 (lightest) to 3, so a table can grade from
-   *  observation to referral. */
+  /** Per-row shade, 0 (lightest) to 2, so a table can grade from
+   *  observation to referral; a merged cell takes shade 3. Setting it also
+   *  switches the table to the slide palette (black header, centred
+   *  columns after the first). */
   rowTones?: number[]
   caption?: string
 }

@@ -1,5 +1,5 @@
 import { useState } from "react"
-import { useQuery } from "@tanstack/react-query"
+import { useQuery, useQueryClient } from "@tanstack/react-query"
 import {
   ArrowRight,
   Award,
@@ -7,8 +7,10 @@ import {
   CheckCircle2,
   ClipboardList,
   HelpCircle,
+  PlayCircle,
   RotateCcw,
   ThumbsUp,
+  TriangleAlert,
   XCircle,
 } from "lucide-react"
 import { toast } from "sonner"
@@ -25,7 +27,9 @@ interface ClinicalQuizRunnerProps {
   questions: TestQuestion[]
   title?: string
   intro?: string
-  passingScore?: number // e.g. 0.7 (70%)
+  /** Fallback passing score as a fraction (e.g. 0.8 = 80%); a server
+   *  quiz's own passingScore wins. */
+  passingScore?: number
   /** The server-side quiz backing a pre or post test. When present,
    *  attempts are created, graded, and recorded through the quiz engine
    *  (visible in instructor reports); absent it — and always for a
@@ -59,19 +63,23 @@ const MODE_COPY: Record<TestMode, { eyebrow: string; resultTitle: string; finish
 /**
  * One multiple-choice test, three ways (DRIVE rules, 29 Okt 2026):
  * - `pre` is taken before the modules. It never decides graduation, and
- *   its answer key stays hidden — the Post Test asks the same questions.
+ *   its result is not shown at all (Reviu 3) — the Post Test asks the
+ *   same questions. The attempt is still recorded for the pre/post
+ *   comparison in instructor reports.
  * - `practice` is a module's Evaluasi: a self-check with the full
  *   explanation of every answer, never recorded.
- * - `post` decides graduation (passing score 70, unlimited retakes). The
- *   result asks whether the learner is satisfied with their score; any
- *   learner, passed or not, may retake it or restudy the modules first.
+ * - `post` decides graduation and the certificate. The passing score and
+ *   attempt limit come from the server quiz (Reviu 3: minimum 80, the
+ *   first attempt plus at most 3 remedials); a warning states both before
+ *   the test starts. While attempts remain the learner may retake it or
+ *   restudy the modules first.
  */
 export function ClinicalQuizRunner({
   mode,
   questions,
   title,
   intro,
-  passingScore = 0.7,
+  passingScore: fallbackPassingScore = 0.8,
   quizId,
   onComplete,
   onContinue,
@@ -82,8 +90,11 @@ export function ClinicalQuizRunner({
   const [answers, setAnswers] = useState<Record<string, string>>({})
   const [result, setResult] = useState<TestResult | null>(null)
   const [submitting, setSubmitting] = useState(false)
+  // Post test: the rules warning comes first, then the questions.
+  const [started, setStarted] = useState(mode !== "post")
   const serverQuizId = mode === "practice" ? undefined : quizId
   const copy = MODE_COPY[mode]
+  const queryClient = useQueryClient()
 
   // The server quiz's questions (option text, no answer key for
   // students) — used to translate the runner's letter answers into the
@@ -95,6 +106,20 @@ export function ClinicalQuizRunner({
     enabled: serverQuizId != null,
     staleTime: 5 * 60 * 1000,
   })
+
+  // The caller's own attempts, for the post test's attempts-remaining.
+  const attempts = useQuery({
+    queryKey: ["quiz-attempts", serverQuizId],
+    queryFn: () => apiGet<ContractQuizAttempt[]>(`/quizzes/${serverQuizId}/attempts?pageSize=100`),
+    enabled: serverQuizId != null && mode === "post",
+  })
+
+  const passingScore = quiz.data ? quiz.data.passingScore / 100 : fallbackPassingScore
+  const passingPct = Math.round(passingScore * 100)
+  const maxAttempts = quiz.data?.maxAttempts ?? 0
+  const usedAttempts = attempts.data?.length ?? 0
+  const remainingAttempts = maxAttempts > 0 ? Math.max(0, maxAttempts - usedAttempts) : Infinity
+  const outOfAttempts = maxAttempts > 0 && remainingAttempts === 0
 
   const currentQ = questions[currentIndex]
   const totalCount = questions.length
@@ -139,8 +164,8 @@ export function ClinicalQuizRunner({
     try {
       let outcome = localResult()
       if (serverQuizId && quiz.data) {
-        // Server-graded path: one attempt per run, unlimited retakes
-        // (quiz.maxAttempts = 0). Letters map to option text via the
+        // Server-graded path: one attempt per run; the server enforces
+        // quiz.maxAttempts (0 = unlimited). Letters map to option text via the
         // question's own options, keyed to server questions by text.
         const attempt = await apiSend<ContractQuizAttempt>("POST", `/quizzes/${serverQuizId}/attempts`)
         const payload: Record<string, string[]> = {}
@@ -162,6 +187,7 @@ export function ClinicalQuizRunner({
         }
       }
       setResult(outcome)
+      if (serverQuizId) void queryClient.invalidateQueries({ queryKey: ["quiz-attempts", serverQuizId] })
       onComplete?.(outcome.scorePct, outcome.passed)
     } catch (err) {
       toast.error(err instanceof Error ? err.message : "Gagal mengirim jawaban — coba lagi")
@@ -174,6 +200,32 @@ export function ClinicalQuizRunner({
     setAnswers({})
     setCurrentIndex(0)
     setResult(null)
+    // Back to the rules, which now show the attempts left.
+    setStarted(mode !== "post")
+  }
+
+  if (result && mode === "pre") {
+    return (
+      <div
+        className={`mx-auto max-w-2xl animate-in space-y-6 rounded-2xl border bg-card p-6 text-center fade-in md:p-8 ${className}`}
+      >
+        <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-primary/10 text-primary">
+          <CheckCircle2 className="h-8 w-8" />
+        </div>
+        <div className="space-y-2">
+          <h2 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">Pre Test selesai</h2>
+          <p className="text-sm text-muted-foreground">
+            Terima kasih, jawaban Anda sudah tersimpan. Silakan lanjutkan ke materi pembelajaran.
+          </p>
+        </div>
+        {onContinue ? (
+          <Button onClick={onContinue} className="gap-2 font-semibold">
+            Lanjut
+            <ArrowRight className="h-4 w-4" />
+          </Button>
+        ) : null}
+      </div>
+    )
   }
 
   if (result) {
@@ -209,8 +261,7 @@ export function ClinicalQuizRunner({
           <p className="text-sm text-muted-foreground">
             Anda memperoleh nilai <strong className="text-foreground">{scorePct}</strong> ({correctCount} dari{" "}
             {totalCount} soal dijawab dengan benar).
-            {mode === "post" ? ` Nilai minimal kelulusan adalah ${Math.round(passingScore * 100)}.` : null}
-            {mode === "pre" ? " Pembahasan soal dapat Anda lihat setelah mengerjakan Post Test." : null}
+            {mode === "post" ? ` Nilai minimal kelulusan adalah ${passingPct}.` : null}
           </p>
         </div>
 
@@ -276,18 +327,25 @@ export function ClinicalQuizRunner({
             </div>
             <p className="text-xs text-muted-foreground">
               {passed
-                ? "Anda sudah lulus. Jika ingin memperbaiki nilai, Anda boleh mengulang Post Test atau mempelajari ulang modul terlebih dahulu."
-                : `Nilai Anda belum mencapai ${Math.round(passingScore * 100)}. Anda boleh mengulang Post Test tanpa batas, atau mempelajari ulang modul terlebih dahulu.`}
+                ? "Selamat, Anda lulus. Sertifikat dapat diklaim di halaman Selesai."
+                : outOfAttempts
+                  ? `Nilai Anda belum mencapai ${passingPct} dan kesempatan mengerjakan Post Test sudah habis, sehingga sertifikat belum dapat diterbitkan.`
+                  : `Nilai Anda belum mencapai ${passingPct}, sehingga sertifikat belum dapat diklaim. Anda boleh mempelajari ulang modul, lalu mengulang Post Test.`}
+              {!passed && maxAttempts > 0 && !outOfAttempts
+                ? ` Sisa kesempatan remidial: ${remainingAttempts} kali.`
+                : null}
             </p>
             <div className="flex flex-wrap gap-2">
               <Button onClick={onContinue} className="gap-2 font-semibold">
                 <ThumbsUp className="h-4 w-4" />
                 Ya, sudah puas
               </Button>
-              <Button variant="outline" onClick={handleRetake} className="gap-2">
-                <RotateCcw className="h-4 w-4" />
-                Belum, ulangi Post Test
-              </Button>
+              {!outOfAttempts ? (
+                <Button variant="outline" onClick={handleRetake} className="gap-2">
+                  <RotateCcw className="h-4 w-4" />
+                  Belum, ulangi Post Test
+                </Button>
+              ) : null}
               {onRestudy ? (
                 <Button variant="outline" onClick={onRestudy} className="gap-2">
                   <BookOpenCheck className="h-4 w-4" />
@@ -312,6 +370,57 @@ export function ClinicalQuizRunner({
             ) : null}
           </div>
         )}
+      </div>
+    )
+  }
+
+  if (!started) {
+    const loadingRules = serverQuizId != null && (quiz.isLoading || attempts.isLoading)
+    return (
+      <div className={`mx-auto max-w-2xl space-y-6 rounded-2xl border bg-card p-6 shadow-xs md:p-8 ${className}`}>
+        <div className="space-y-1 border-b pb-4">
+          <span className="font-mono text-xs font-bold text-primary">{copy.eyebrow}</span>
+          <h3 className="text-lg font-bold text-foreground">{title ?? "Post Test"}</h3>
+          {intro ? <p className="text-sm text-muted-foreground">{intro}</p> : null}
+        </div>
+        <div className="flex gap-3 rounded-xl border border-amber-300 bg-amber-500/10 p-4 text-left text-sm text-amber-900 dark:text-amber-200">
+          <TriangleAlert className="mt-0.5 h-5 w-5 shrink-0" />
+          <div className="space-y-1.5">
+            <p className="font-semibold">Perhatian sebelum memulai Post Test</p>
+            <ul className="list-disc space-y-1 pl-4 text-xs leading-relaxed">
+              <li>
+                Untuk mendapatkan sertifikat, nilai Post Test yang dicapai minimal <strong>{passingPct}</strong>.
+              </li>
+              {maxAttempts > 0 ? (
+                <li>
+                  Post Test dapat dikerjakan sebanyak {maxAttempts} kali (1 kali ujian dan maksimal {maxAttempts - 1}{" "}
+                  kali remidial).{" "}
+                  {usedAttempts > 0 ? (
+                    <>
+                      Sisa kesempatan Anda: <strong>{remainingAttempts} kali</strong>.
+                    </>
+                  ) : null}
+                </li>
+              ) : null}
+              <li>Jika nilai di bawah {passingPct}, tombol klaim sertifikat belum muncul.</li>
+            </ul>
+          </div>
+        </div>
+        {outOfAttempts ? (
+          <p className="text-center text-sm font-semibold text-red-700 dark:text-red-300">
+            Kesempatan mengerjakan Post Test sudah habis.
+          </p>
+        ) : null}
+        <div className="flex justify-end">
+          <Button
+            onClick={() => setStarted(true)}
+            disabled={loadingRules || outOfAttempts}
+            className="gap-2 font-semibold"
+          >
+            <PlayCircle className="h-4 w-4" />
+            Mulai Post Test
+          </Button>
+        </div>
       </div>
     )
   }

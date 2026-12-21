@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react"
-import { ArrowLeft, ArrowRight, Award, FileText, Volume2 } from "lucide-react"
+import { useQuery } from "@tanstack/react-query"
+import { ArrowLeft, ArrowRight, Award, FileText, ShieldCheck, Volume2 } from "lucide-react"
 import { Badge } from "@workspace/ui/components/badge"
 import { Button } from "@workspace/ui/components/button"
 import type {
@@ -26,6 +27,8 @@ import { MatchingPairGame } from "./matching-pair-game"
 import { ClinicalFundusGrading } from "./clinical-fundus-grading"
 import { ClinicalQuizRunner } from "./clinical-quiz-runner"
 import { ReferenceBoxes } from "./_atoms/reference-boxes"
+import { apiGet } from "@/lib/api"
+import type { ContractQuizAttempt } from "@workspace/contracts/domain"
 
 import { useSlideTelemetry } from "@/lib/use-slide-telemetry"
 import { usePlayerDeck } from "@/components/composed/player/player-deck-context"
@@ -71,7 +74,15 @@ export function InteractiveSlideViewer({
   // Pre Test and Post Test share one question set (DRIVE rule), carried
   // by the post test page; any test page without its own uses it.
   const postTestPage = allSlides.map((s) => s.page).find((p): p is TestPage => p.type === "test" && p.mode === "post")
-  const [postTestPassed, setPostTestPassed] = useState(false)
+  const [postTestPassedNow, setPostTestPassed] = useState(false)
+  // A pass from an earlier session counts too: the certificate button
+  // must survive a reload (the server gates the claim on the same rows).
+  const postTestAttempts = useQuery({
+    queryKey: ["quiz-attempts", postTestQuizId],
+    queryFn: () => apiGet<ContractQuizAttempt[]>(`/quizzes/${postTestQuizId}/attempts?pageSize=100`),
+    enabled: postTestQuizId != null,
+  })
+  const postTestPassed = postTestPassedNow || (postTestAttempts.data ?? []).some((a) => a.passed === true)
   const [gradingAnswers, setGradingAnswers] = useGradingAnswers(course.id)
 
   const [currentIndex, setCurrentIndex] = useState<number>(initialSlideIndex)
@@ -450,10 +461,15 @@ function ContentSlide({ page, currentTime }: { page: ContentPage; currentTime?: 
         <div className="space-y-2">
           <div className="overflow-x-auto rounded-xl border">
             <table className="w-full border-collapse text-left text-sm">
-              <thead className="bg-[#173a5e] text-white">
+              {/* A toned table follows the source slide's palette (Reviu 3):
+                  black header, cream to khaki rows, gridded cells. */}
+              <thead className={page.table.rowTones ? "bg-[#111111] text-white" : "bg-[#173a5e] text-white"}>
                 <tr>
                   {page.table.head.map((h, i) => (
-                    <th key={i} className="px-4 py-2.5 font-semibold">
+                    <th
+                      key={i}
+                      className={`px-4 py-2.5 font-semibold ${page.table?.rowTones && i > 0 ? "text-center" : ""}`}
+                    >
                       {h}
                     </th>
                   ))}
@@ -462,20 +478,21 @@ function ContentSlide({ page, currentTime }: { page: ContentPage; currentTime?: 
               <tbody>
                 {page.table.rows.map((row, r) => {
                   const tone = page.table?.rowTones?.[r]
+                  const toned = tone !== undefined
                   return (
-                    <tr key={r} className={`border-t ${tone !== undefined ? TABLE_TONES[tone] : ""}`}>
+                    <tr key={r} className={`border-t ${toned ? `${TABLE_TONES[tone]} text-[#1f1f1f]` : ""}`}>
                       {row.map((cell, c) => {
                         const spanned = typeof cell !== "string"
                         return (
                           <td
                             key={c}
                             rowSpan={spanned ? cell.rowSpan : undefined}
-                            className={`px-4 py-2.5 leading-relaxed ${
+                            className={`px-4 py-2.5 leading-relaxed ${toned ? "border border-[#8a8466]/50" : ""} ${
                               spanned
-                                ? `border-l text-center align-middle font-semibold text-foreground ${TABLE_TONES[(tone ?? 0) + 1] ?? ""}`
+                                ? `text-center align-middle font-semibold ${toned ? TABLE_TONES[TABLE_TONES.length - 1] : "border-l text-foreground"}`
                                 : c === 0
-                                  ? `align-top font-semibold text-foreground ${tone === undefined ? "bg-primary/5" : ""}`
-                                  : "align-top text-foreground/90"
+                                  ? `align-top font-semibold ${toned ? "" : "bg-primary/5 text-foreground"}`
+                                  : `align-top ${toned ? "text-center" : "text-foreground/90"}`
                             }`}
                           >
                             {spanned ? cell.text : cell}
@@ -505,15 +522,11 @@ function ContentSlide({ page, currentTime }: { page: ContentPage; currentTime?: 
   )
 }
 
-/** Row shades for `table.rowTones`, lightest (observation) to darkest
- *  (referral); index 4 is the merged cell beside the darkest rows. */
-const TABLE_TONES = [
-  "bg-[#173a5e]/[0.03]",
-  "bg-[#173a5e]/[0.07]",
-  "bg-[#173a5e]/[0.12]",
-  "bg-[#173a5e]/[0.2]",
-  "bg-[#173a5e]/[0.3]",
-]
+/** Row shades for `table.rowTones`, the source slide's cream-to-khaki
+ *  palette, lightest (observation) to darkest (referral); the last one is
+ *  the merged cell beside the referral rows. Text on them is always dark,
+ *  dark mode included. */
+const TABLE_TONES = ["bg-[#eeebe3]", "bg-[#dedac6]", "bg-[#c9c1a0]", "bg-[#ada16e]"]
 
 /** A content page's image or labelled photo set. imageLayout "below" (v4.3)
  *  keeps a single image at reading width instead of the full-width default. */
@@ -688,6 +701,8 @@ function MatchSlide({ page, onDone }: { page: MatchPage; onDone: () => void }) {
 function CompletionSlide({
   page,
   body,
+  postTestPassed,
+  onClaimCertificate,
 }: {
   page: CompletionPage
   body?: string
@@ -702,6 +717,21 @@ function CompletionSlide({
       <div className="space-y-2">
         <h2 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">{page.title}</h2>
         {body && <p className="text-sm leading-relaxed text-muted-foreground">{body}</p>}
+      </div>
+      <div className="space-y-3 rounded-xl border bg-muted/20 p-5 text-left text-sm">
+        <p className="font-semibold text-foreground">Sertifikat</p>
+        <p className="text-muted-foreground">
+          {postTestPassed
+            ? "Selamat, Anda lulus Post Test. Klaim sertifikat Anda di bawah; nama pada sertifikat mengikuti nama akun Anda."
+            : "Sertifikat dapat diklaim setelah Anda lulus Post Test (nilai minimal 80). Nama pada sertifikat mengikuti nama akun Anda."}
+        </p>
+        {/* Reviu 3: below the passing score the claim button stays hidden. */}
+        {postTestPassed && onClaimCertificate && (
+          <Button onClick={onClaimCertificate} className="gap-2 font-semibold">
+            <ShieldCheck className="size-4" />
+            Klaim Sertifikat
+          </Button>
+        )}
       </div>
     </div>
   )
