@@ -14,7 +14,12 @@ import { db } from "../../../db/index.js"
 import { courseLessons, courseModules, lessonProgress, slideDecks } from "../../../db/app-schema.js"
 import { NotFoundError } from "../../../lib/errors.js"
 import { generateId } from "../../../lib/response.js"
-import { claimUpload, extractUploadIdFromUrl, releaseUpload } from "../../uploads/services/uploads.service.js"
+import {
+  claimUpload,
+  collectUploadIds,
+  extractUploadIdFromUrl,
+  releaseUpload,
+} from "../../uploads/services/uploads.service.js"
 
 function toLesson(row: typeof courseLessons.$inferSelect): Lesson {
   return {
@@ -238,26 +243,42 @@ export async function getSlideDeck(courseId: string): Promise<SlideDeck> {
 }
 
 /** Attaches or replaces the deck. The manifest is authored content —
- *  the server stores it verbatim and never interprets page structure. */
+ *  the server stores it verbatim and never interprets page structure.
+ *  Uploads it references (narration recorded or uploaded in the editor)
+ *  are claimed by the course, which keeps them out of the orphan sweep
+ *  and lets learners stream them; ones it no longer references are
+ *  released back to the sweep. */
 export async function upsertSlideDeck(courseId: string, input: SlideDeckUpsert): Promise<SlideDeck> {
-  const [row] = await db
-    .insert(slideDecks)
-    .values({
-      id: generateId("dck"),
-      courseId,
-      schemaVersion: input.schemaVersion,
-      manifest: input.manifest as Record<string, unknown>,
-    })
-    .onConflictDoUpdate({
-      target: slideDecks.courseId,
-      set: {
+  return db.transaction(async (tx) => {
+    const [existing] = await tx
+      .select({ manifest: slideDecks.manifest })
+      .from(slideDecks)
+      .where(eq(slideDecks.courseId, courseId))
+      .limit(1)
+    const [row] = await tx
+      .insert(slideDecks)
+      .values({
+        id: generateId("dck"),
+        courseId,
         schemaVersion: input.schemaVersion,
         manifest: input.manifest as Record<string, unknown>,
-        updatedAt: new Date(),
-      },
-    })
-    .returning()
-  return toSlideDeck(row!)
+      })
+      .onConflictDoUpdate({
+        target: slideDecks.courseId,
+        set: {
+          schemaVersion: input.schemaVersion,
+          manifest: input.manifest as Record<string, unknown>,
+          updatedAt: new Date(),
+        },
+      })
+      .returning()
+
+    const before = collectUploadIds(existing?.manifest)
+    const after = collectUploadIds(input.manifest)
+    for (const id of after) if (!before.has(id)) await claimUpload(id, "course", courseId, tx)
+    for (const id of before) if (!after.has(id)) await releaseUpload(id, tx)
+    return toSlideDeck(row!)
+  })
 }
 
 function toLessonProgress(row: typeof lessonProgress.$inferSelect): LessonProgress {

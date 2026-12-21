@@ -119,13 +119,20 @@ export function detectMimeType(
     if (extension === ".xls") return "application/vnd.ms-excel"
     return "application/x-ole-storage"
   }
-  // MP4 family: bytes 4-8 hold the "ftyp" box brand.
+  // MP4 family: bytes 4-8 hold the "ftyp" box, bytes 8-12 its major brand.
+  // An audio-only MP4 (.m4a narration, a Safari/Chrome MediaRecorder take)
+  // is the same container; the M4A/M4B brand or the .m4a extension marks it.
   if (header.length >= 8 && header.toString("ascii", 4, 8) === "ftyp") {
+    const brand = header.length >= 12 ? header.toString("ascii", 8, 12) : ""
+    if (brand === "M4A " || brand === "M4B " || extension === ".m4a") return "audio/mp4"
     return "video/mp4"
   }
-  // EBML container: webm (or mkv by extension).
+  // EBML container: webm (or mkv by extension). An audio-only WebM (the
+  // browser's MediaRecorder default) is named .weba.
   if (header.length >= 4 && header[0] === 0x1a && header[1] === 0x45 && header[2] === 0xdf && header[3] === 0xa3) {
-    return extension === ".mkv" ? "video/x-matroska" : "video/webm"
+    if (extension === ".mkv") return "video/x-matroska"
+    if (extension === ".weba") return "audio/webm"
+    return "video/webm"
   }
   if (header.length >= 12 && header.toString("ascii", 0, 4) === "RIFF" && header.toString("ascii", 8, 12) === "WAVE") {
     return "audio/wav"
@@ -244,7 +251,9 @@ export async function storeUpload(params: {
   } else if (normalizedPurpose === "audio") {
     if (!mimeType.startsWith("audio/")) {
       await deleteStoredFile(storageKey)
-      throw new BadRequestError(`Purpose '${params.purpose}' requires a valid audio file (MP3, WAV, OGG, FLAC)`)
+      throw new BadRequestError(
+        `Purpose '${params.purpose}' requires a valid audio file (MP3, WAV, M4A, OGG, FLAC, WebM)`
+      )
     }
   }
 
@@ -335,6 +344,21 @@ export async function deleteUpload(id: string, actingUser: { id: string; role?: 
   }
   await deleteStoredFile(row.storageKey)
   await db.delete(uploads).where(eq(uploads.id, id))
+}
+
+/** Every upload id referenced anywhere inside a JSON value — a slide-deck
+ *  manifest names its narration audio (and any uploaded media) by the
+ *  URL fileUrlFor handed out, at whatever depth the page shape puts it. */
+export function collectUploadIds(value: unknown, into: Set<string> = new Set()): Set<string> {
+  if (typeof value === "string") {
+    const id = extractUploadIdFromUrl(value)
+    if (id) into.add(id)
+  } else if (Array.isArray(value)) {
+    for (const item of value) collectUploadIds(item, into)
+  } else if (value && typeof value === "object") {
+    for (const item of Object.values(value)) collectUploadIds(item, into)
+  }
+  return into
 }
 
 /** Marks an upload as attached to a real entity. Silently a no-op if the
