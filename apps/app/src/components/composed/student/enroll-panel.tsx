@@ -29,14 +29,20 @@ export function EnrollPanel({ course, enrollment }: { course: ContractCourse; en
   async function enroll() {
     setBusy(true)
     try {
-      await apiSend<ContractEnrollment>("POST", "/enrollments", {
+      const saved = await apiSend<ContractEnrollment>("POST", "/enrollments", {
         courseId: course.id,
         enrollmentType: "free",
       })
-      toast.success("Enrolled successfully", { description: "Awaiting organizer approval." })
+      // A free online course admits the participant at once ("selected");
+      // only a course that needs approval leaves the row "registered".
+      if (saved.status === "registered") {
+        toast.success("Pendaftaran berhasil", { description: "Menunggu persetujuan penyelenggara." })
+      } else {
+        toast.success("Pendaftaran berhasil", { description: "Anda sudah dapat mulai belajar." })
+      }
       invalidate()
     } catch (err) {
-      toast.error(err instanceof Error ? err.message : "Failed to enroll")
+      toast.error(err instanceof Error ? err.message : "Pendaftaran gagal. Silakan coba lagi.")
     } finally {
       setBusy(false)
     }
@@ -47,10 +53,10 @@ export function EnrollPanel({ course, enrollment }: { course: ContractCourse; en
     setBusy(true)
     try {
       await apiSend<ContractEnrollment>("PATCH", `/enrollments/${enrollment.id}`, { status: "canceled" })
-      toast.success("Enrollment cancelled")
+      toast.success("Pendaftaran dibatalkan")
       invalidate()
     } catch (err) {
-      toast.error(err instanceof Error ? err.message : "Failed to cancel")
+      toast.error(err instanceof Error ? err.message : "Gagal membatalkan pendaftaran. Silakan coba lagi.")
     } finally {
       setBusy(false)
     }
@@ -66,7 +72,7 @@ export function EnrollPanel({ course, enrollment }: { course: ContractCourse; en
     body = (
       <div className="flex flex-col gap-2 sm:flex-row">
         <Button nativeButton={false} render={<Link to="/learn/$courseId" params={{ courseId: course.id }} />}>
-          Review Course
+          Tinjau Pelatihan
         </Button>
         {enrollment?.certificateId ? (
           <Button
@@ -76,7 +82,7 @@ export function EnrollPanel({ course, enrollment }: { course: ContractCourse; en
               <Link to="/certificates/$certificateId" params={{ certificateId: enrollment.certificateId } as never} />
             }
           >
-            View Certificate
+            Lihat Sertifikat
           </Button>
         ) : null}
       </div>
@@ -84,9 +90,9 @@ export function EnrollPanel({ course, enrollment }: { course: ContractCourse; en
   } else if (status === "selected") {
     body = (
       <div className="space-y-2">
-        <p className="text-sm font-medium text-primary">You are enrolled as an active participant.</p>
+        <p className="text-sm font-medium text-primary">Anda sudah terdaftar sebagai peserta.</p>
         <Button nativeButton={false} render={<Link to="/learn/$courseId" params={{ courseId: course.id }} />}>
-          Continue Learning
+          Lanjutkan Belajar
         </Button>
       </div>
     )

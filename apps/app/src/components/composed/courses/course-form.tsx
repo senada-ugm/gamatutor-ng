@@ -21,9 +21,9 @@ import type { ContractCourse } from "@workspace/contracts/domain"
  */
 
 const COURSE_TYPES = [
-  { value: "online", label: "Online" },
+  { value: "online", label: "Daring" },
   { value: "offline", label: "Tatap Muka" },
-  { value: "hybrid", label: "Hybrid" },
+  { value: "hybrid", label: "Hibrida" },
 ] as const
 
 const LEVELS = [
