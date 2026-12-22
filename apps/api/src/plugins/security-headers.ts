@@ -19,7 +19,9 @@ async function securityHeadersPlugin(app: FastifyInstance) {
         connectSrc: ["'self'"],
         fontSrc: ["'self'", "https://fonts.gstatic.com"],
         objectSrc: ["'none'"],
-        mediaSrc: ["'self'"],
+        // blob: lets the narration editor preview a fresh recording
+        // (MediaRecorder -> URL.createObjectURL) before it is uploaded.
+        mediaSrc: ["'self'", "blob:"],
         frameSrc: ["'none'"],
       },
     },
