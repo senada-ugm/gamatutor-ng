@@ -1,17 +1,17 @@
-/** Human-readable English labels for enum-ish course fields — raw
+/** Human-readable Indonesian labels for enum-ish course fields — raw
  *  contract values ("beginner", "online") must never reach the UI unformatted. */
 
 export const LEVEL_LABELS: Record<string, string> = {
-  beginner: "Beginner",
-  intermediate: "Intermediate",
-  advanced: "Advanced",
-  expert: "Expert",
+  beginner: "Pemula",
+  intermediate: "Menengah",
+  advanced: "Lanjutan",
+  expert: "Ahli",
 }
 
 export const COURSE_TYPE_LABELS: Record<string, string> = {
-  online: "Online",
-  offline: "In-Person",
-  hybrid: "Hybrid",
+  online: "Daring",
+  offline: "Tatap Muka",
+  hybrid: "Hibrida",
 }
 
 export const INSTITUTION_TYPES = [
