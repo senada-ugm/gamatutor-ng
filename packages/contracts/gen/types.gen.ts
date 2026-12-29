@@ -1326,6 +1326,36 @@ export type SlideDeck = {
     readonly updatedAt: string;
 };
 
+/**
+ * Persisted per-user progress within a course's interactive slide deck
+ * so closing the tab, switching devices, or redeploying content does
+ * not reset the learner to slide 0.
+ */
+export type SlideDeckProgress = {
+    courseId: CommonResourceId;
+    userId: CommonResourceId;
+    furthestModuleId?: string;
+    furthestModuleIdx: number;
+    lastModuleId?: string;
+    lastSlideId?: string;
+    lastSlideIndex: number;
+    gradingAnswers: {
+        [key: string]: unknown;
+    };
+    readonly updatedAt: string;
+};
+
+export type SlideDeckProgressUpsert = {
+    furthestModuleId?: string;
+    furthestModuleIdx: number;
+    lastModuleId?: string;
+    lastSlideId?: string;
+    lastSlideIndex: number;
+    gradingAnswers?: {
+        [key: string]: unknown;
+    };
+};
+
 export type SlideDeckUpsert = {
     schemaVersion: number;
     manifest: {
@@ -1731,6 +1761,24 @@ export type SlideDeckWritable = {
     courseId: CommonResourceId;
     schemaVersion: number;
     manifest: {
+        [key: string]: unknown;
+    };
+};
+
+/**
+ * Persisted per-user progress within a course's interactive slide deck
+ * so closing the tab, switching devices, or redeploying content does
+ * not reset the learner to slide 0.
+ */
+export type SlideDeckProgressWritable = {
+    courseId: CommonResourceId;
+    userId: CommonResourceId;
+    furthestModuleId?: string;
+    furthestModuleIdx: number;
+    lastModuleId?: string;
+    lastSlideId?: string;
+    lastSlideIndex: number;
+    gradingAnswers: {
         [key: string]: unknown;
     };
 };
@@ -3011,6 +3059,86 @@ export type CourseSlideDecksApiUpsertResponses = {
 };
 
 export type CourseSlideDecksApiUpsertResponse = CourseSlideDecksApiUpsertResponses[keyof CourseSlideDecksApiUpsertResponses];
+
+export type CourseSlideDeckProgressApiGetData = {
+    body?: never;
+    path: {
+        courseId: CommonResourceId;
+    };
+    query?: never;
+    url: '/courses/{courseId}/slide-deck/progress';
+};
+
+export type CourseSlideDeckProgressApiGetErrors = {
+    /**
+     * An unexpected error response.
+     */
+    default: CommonErrorResponse;
+};
+
+export type CourseSlideDeckProgressApiGetError = CourseSlideDeckProgressApiGetErrors[keyof CourseSlideDeckProgressApiGetErrors];
+
+export type CourseSlideDeckProgressApiGetResponses = {
+    /**
+     * Standard single resource response envelope.
+     */
+    200: {
+        /**
+         * The raw payload representation.
+         */
+        data: SlideDeckProgress;
+        /**
+         * Trace metadata.
+         */
+        meta: CommonResponseMeta;
+        /**
+         * Minor warning list.
+         */
+        warnings?: Array<CommonWarning>;
+    };
+};
+
+export type CourseSlideDeckProgressApiGetResponse = CourseSlideDeckProgressApiGetResponses[keyof CourseSlideDeckProgressApiGetResponses];
+
+export type CourseSlideDeckProgressApiUpsertData = {
+    body: SlideDeckProgressUpsert;
+    path: {
+        courseId: CommonResourceId;
+    };
+    query?: never;
+    url: '/courses/{courseId}/slide-deck/progress';
+};
+
+export type CourseSlideDeckProgressApiUpsertErrors = {
+    /**
+     * An unexpected error response.
+     */
+    default: CommonErrorResponse;
+};
+
+export type CourseSlideDeckProgressApiUpsertError = CourseSlideDeckProgressApiUpsertErrors[keyof CourseSlideDeckProgressApiUpsertErrors];
+
+export type CourseSlideDeckProgressApiUpsertResponses = {
+    /**
+     * Standard single resource response envelope.
+     */
+    200: {
+        /**
+         * The raw payload representation.
+         */
+        data: SlideDeckProgress;
+        /**
+         * Trace metadata.
+         */
+        meta: CommonResponseMeta;
+        /**
+         * Minor warning list.
+         */
+        warnings?: Array<CommonWarning>;
+    };
+};
+
+export type CourseSlideDeckProgressApiUpsertResponse = CourseSlideDeckProgressApiUpsertResponses[keyof CourseSlideDeckProgressApiUpsertResponses];
 
 export type CourseTelemetryApiGetData = {
     body?: never;

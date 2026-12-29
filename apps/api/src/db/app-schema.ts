@@ -235,6 +235,35 @@ export const slideDecks = pgTable(
   (table) => [index("slide_decks_course_idx").on(table.courseId)]
 )
 
+/** Per-user persisted progress inside a course's interactive slide deck
+ *  (replaces browser-only sessionStorage/localStorage so closing the tab,
+ *  switching devices, or changing domain never resets a learner back to
+ *  slide 0). `lastSlideId` and `furthestModuleId` are stored alongside
+ *  their indices so content revisions that insert or reorder slides can
+ *  resume accurately by ID before falling back to index. */
+export const slideDeckProgress = pgTable(
+  "slide_deck_progress",
+  {
+    id: text("id").primaryKey(),
+    courseId: text("course_id")
+      .notNull()
+      .references(() => courses.id, { onDelete: "cascade" }),
+    userId: text("user_id").notNull(),
+    furthestModuleId: text("furthest_module_id"),
+    furthestModuleIdx: integer("furthest_module_idx").notNull().default(0),
+    lastModuleId: text("last_module_id"),
+    lastSlideId: text("last_slide_id"),
+    lastSlideIndex: integer("last_slide_index").notNull().default(0),
+    gradingAnswers: jsonb("grading_answers").$type<Record<string, string>>().notNull().default({}),
+    updatedAt: timestamp("updated_at").defaultNow().notNull(),
+    createdAt: timestamp("created_at").defaultNow().notNull(),
+  },
+  (table) => [
+    uniqueIndex("slide_deck_progress_user_course_idx").on(table.userId, table.courseId),
+    index("slide_deck_progress_course_idx").on(table.courseId),
+  ]
+)
+
 export const lessonProgress = pgTable(
   "lesson_progress",
   {

@@ -21,6 +21,9 @@ interface PlayerDeckContextValue {
   furthestModuleIdx: number
   /** The viewer reports every slide it lands on. */
   onSlideChange: (moduleId: string, moduleIdx: number) => void
+  /** Merges server-persisted furthest progress into the sidebar state
+   *  (monotonic — never rolls back progress already unlocked). */
+  hydrateFurthest: (moduleIdx: number) => void
   /** The pending sidebar jump request (nonce increments per click so
    *  same-module repeats still retrigger) — the viewer navigates on it. */
   requestJump: (moduleId: string) => void
@@ -76,13 +79,30 @@ export function PlayerDeckProvider({
     [courseId]
   )
 
+  const hydrateFurthest = useCallback(
+    (moduleIdx: number) => {
+      if (!Number.isInteger(moduleIdx) || moduleIdx <= 0) return
+      const clamped = Math.min(moduleIdx, Math.max(0, modules.length - 1))
+      setFurthestModuleIdx((prev) => {
+        const next = Math.max(prev, clamped)
+        try {
+          sessionStorage.setItem(storageKey(courseId), String(next))
+        } catch {
+          // Session storage blocked — server state remains source of truth.
+        }
+        return next
+      })
+    },
+    [courseId, modules.length]
+  )
+
   const requestJump = useCallback((moduleId: string) => {
     setJump({ moduleId, nonce: Date.now() })
   }, [])
 
   const value = useMemo(
-    () => ({ modules, activeModuleId, furthestModuleIdx, onSlideChange, requestJump, jump }),
-    [modules, activeModuleId, furthestModuleIdx, onSlideChange, requestJump, jump]
+    () => ({ modules, activeModuleId, furthestModuleIdx, onSlideChange, hydrateFurthest, requestJump, jump }),
+    [modules, activeModuleId, furthestModuleIdx, onSlideChange, hydrateFurthest, requestJump, jump]
   )
 
   return <PlayerDeckContext.Provider value={value}>{children}</PlayerDeckContext.Provider>

@@ -1,5 +1,19 @@
-import type { LessonCreate, LessonUpdate, ModuleCreate, ModuleUpdate, SlideDeckUpsert } from "@workspace/contracts"
-import { zLessonCreate, zLessonUpdate, zModuleCreate, zModuleUpdate, zSlideDeckUpsert } from "@workspace/contracts/zod"
+import type {
+  LessonCreate,
+  LessonUpdate,
+  ModuleCreate,
+  ModuleUpdate,
+  SlideDeckProgressUpsert,
+  SlideDeckUpsert,
+} from "@workspace/contracts"
+import {
+  zLessonCreate,
+  zLessonUpdate,
+  zModuleCreate,
+  zModuleUpdate,
+  zSlideDeckProgressUpsert,
+  zSlideDeckUpsert,
+} from "@workspace/contracts/zod"
 import type { FastifyInstance } from "fastify"
 import { z } from "zod"
 import {
@@ -34,6 +48,25 @@ export function courseContentRoutes(app: FastifyInstance) {
       const user = await requireSession(request)
       await assertCanManageCourse(user, request.params.courseId)
       return dataResponse(await service.upsertSlideDeck(request.params.courseId, request.body), request.id)
+    }
+  )
+
+  app.get<{ Params: { courseId: string } }>("/courses/:courseId/slide-deck/progress", async (request) => {
+    const user = await requireSession(request)
+    await assertCanAccessCourse(user, request.params.courseId)
+    return dataResponse(await service.getSlideDeckProgress(request.params.courseId, user.id), request.id)
+  })
+
+  app.put<{ Params: { courseId: string }; Body: SlideDeckProgressUpsert }>(
+    "/courses/:courseId/slide-deck/progress",
+    { preValidation: [validateBody(zSlideDeckProgressUpsert)] },
+    async (request) => {
+      const user = await requireSession(request)
+      await assertCanAccessCourse(user, request.params.courseId)
+      return dataResponse(
+        await service.upsertSlideDeckProgress(request.params.courseId, user.id, request.body),
+        request.id
+      )
     }
   )
 

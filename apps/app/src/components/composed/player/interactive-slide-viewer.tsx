@@ -28,7 +28,11 @@ import { ClinicalFundusGrading } from "./clinical-fundus-grading"
 import { ClinicalQuizRunner } from "./clinical-quiz-runner"
 import { ReferenceBoxes } from "./_atoms/reference-boxes"
 import { apiGet } from "@/lib/api"
-import type { ContractQuizAttempt } from "@workspace/contracts/domain"
+import type {
+  ContractQuizAttempt,
+  ContractSlideDeckProgress,
+  ContractSlideDeckProgressUpsert,
+} from "@workspace/contracts/domain"
 
 import { useSlideTelemetry } from "@/lib/use-slide-telemetry"
 import { usePlayerDeck } from "@/components/composed/player/player-deck-context"
@@ -37,6 +41,8 @@ import { DriveLogo } from "@/components/composed/_shared/drive-logo"
 interface InteractiveSlideViewerProps {
   course: CourseDefinition
   initialSlideIndex?: number
+  initialProgress?: ContractSlideDeckProgress | null
+  onPersistProgress?: (payload: ContractSlideDeckProgressUpsert) => void
   onSlideChange?: (index: number, page: SlidePage) => void
   onCompleteModule?: (moduleId: string) => void
   onClaimCertificate?: () => void
@@ -53,6 +59,8 @@ interface InteractiveSlideViewerProps {
 export function InteractiveSlideViewer({
   course,
   initialSlideIndex = 0,
+  initialProgress,
+  onPersistProgress,
   onSlideChange,
   onCompleteModule,
   onClaimCertificate,
@@ -71,6 +79,21 @@ export function InteractiveSlideViewer({
       moduleGroup: m.group,
     }))
   )
+  // Resolve the saved slide by ID first so inserting/reordering slides in
+  // a content deploy doesn't jump a learner to the wrong page; fall back
+  // to the clamped index when the ID no longer exists.
+  const resolvedInitialSlideIndex = (() => {
+    if (allSlides.length === 0) return 0
+    if (initialProgress?.lastSlideId) {
+      const byId = allSlides.findIndex((s) => s.page.id === initialProgress.lastSlideId)
+      if (byId >= 0) return byId
+    }
+    if (typeof initialProgress?.lastSlideIndex === "number" && initialProgress.lastSlideIndex > 0) {
+      return Math.min(initialProgress.lastSlideIndex, allSlides.length - 1)
+    }
+    return Math.min(Math.max(0, initialSlideIndex), allSlides.length - 1)
+  })()
+
   // Pre Test and Post Test share one question set (DRIVE rule), carried
   // by the post test page; any test page without its own uses it.
   const postTestPage = allSlides.map((s) => s.page).find((p): p is TestPage => p.type === "test" && p.mode === "post")
@@ -83,13 +106,92 @@ export function InteractiveSlideViewer({
     enabled: postTestQuizId != null,
   })
   const postTestPassed = postTestPassedNow || (postTestAttempts.data ?? []).some((a) => a.passed === true)
-  const [gradingAnswers, setGradingAnswers] = useGradingAnswers(course.id)
+  const [gradingAnswers, setGradingAnswers] = useGradingAnswers(course.id, initialProgress?.gradingAnswers)
 
-  const [currentIndex, setCurrentIndex] = useState<number>(initialSlideIndex)
+  const [currentIndex, setCurrentIndex] = useState<number>(resolvedInitialSlideIndex)
   const [currentPlaybackTime, setCurrentPlaybackTime] = useState<number>(0)
   const currentItem = allSlides[currentIndex] || allSlides[0]
   const totalSlides = allSlides.length
   const deck = usePlayerDeck()
+
+  // Hydrate sidebar furthest-unlocked step from server progress once on mount.
+  const didHydrateFurthest = useRef(false)
+  useEffect(() => {
+    if (!deck || !initialProgress || didHydrateFurthest.current) return
+    didHydrateFurthest.current = true
+    let targetIdx = initialProgress.furthestModuleIdx ?? 0
+    if (initialProgress.furthestModuleId) {
+      const byId = course.modules.findIndex((m) => m.id === initialProgress.furthestModuleId)
+      if (byId >= 0) targetIdx = Math.max(targetIdx, byId)
+    }
+    const resumedModIdx = currentItem ? course.modules.findIndex((m) => m.id === currentItem.moduleId) : -1
+    deck.hydrateFurthest(Math.max(targetIdx, resumedModIdx))
+  }, [deck, initialProgress, course.modules, currentItem])
+
+  // Debounced server persistence so slide progress and Modul 4 grading
+  // answers survive tab closes, device switches, and domain changes.
+  const persistTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
+  const latestPersistRef = useRef<ContractSlideDeckProgressUpsert | null>(null)
+  const onPersistRef = useRef(onPersistProgress)
+  onPersistRef.current = onPersistProgress
+
+  const furthestIdxRef = useRef<number>(
+    Math.max(
+      initialProgress?.furthestModuleIdx ?? 0,
+      currentItem ? course.modules.findIndex((m) => m.id === currentItem.moduleId) : 0
+    )
+  )
+
+  function queuePersist(nextIndex: number, nextAnswers?: Record<string, string>, immediate = false) {
+    if (!onPersistRef.current) return
+    const item = allSlides[nextIndex]
+    if (!item) return
+    const modIdx = course.modules.findIndex((m) => m.id === item.moduleId)
+    if (modIdx > furthestIdxRef.current) furthestIdxRef.current = modIdx
+    const furthestMod = course.modules[furthestIdxRef.current]
+    const payload: ContractSlideDeckProgressUpsert = {
+      furthestModuleId: furthestMod?.id,
+      furthestModuleIdx: Math.max(0, furthestIdxRef.current),
+      lastModuleId: item.moduleId,
+      lastSlideId: item.page.id,
+      lastSlideIndex: nextIndex,
+      ...(nextAnswers !== undefined ? { gradingAnswers: nextAnswers } : {}),
+    }
+    latestPersistRef.current = payload
+    if (persistTimerRef.current) {
+      clearTimeout(persistTimerRef.current)
+      persistTimerRef.current = null
+    }
+    if (immediate) {
+      latestPersistRef.current = null
+      onPersistRef.current(payload)
+    } else {
+      persistTimerRef.current = setTimeout(() => {
+        const pending = latestPersistRef.current
+        latestPersistRef.current = null
+        persistTimerRef.current = null
+        if (pending) onPersistRef.current?.(pending)
+      }, 400)
+    }
+  }
+
+  useEffect(() => {
+    return () => {
+      if (persistTimerRef.current) {
+        clearTimeout(persistTimerRef.current)
+        persistTimerRef.current = null
+      }
+      if (latestPersistRef.current) {
+        onPersistRef.current?.(latestPersistRef.current)
+        latestPersistRef.current = null
+      }
+    }
+  }, [])
+
+  function handleGradingAnswersChange(next: Record<string, string>) {
+    setGradingAnswers(next)
+    queuePersist(currentIndex, next, true)
+  }
 
   // Report slide landings to the steps sidebar, and honor its jump
   // requests (gamatutor-ng sidebar model — see player-deck-context).
@@ -112,6 +214,7 @@ export function InteractiveSlideViewer({
       setCurrentIndex(target)
       setCurrentPlaybackTime(0)
       onSlideChange?.(target, allSlides[target].page)
+      queuePersist(target)
     }
     // jumpNonce is the retrigger; allSlides/onSlideChange are stable per
     // course render.
@@ -138,6 +241,7 @@ export function InteractiveSlideViewer({
       setCurrentIndex(index)
       setCurrentPlaybackTime(0)
       onSlideChange?.(index, allSlides[index].page)
+      queuePersist(index)
     }
   }
 
@@ -218,7 +322,7 @@ export function InteractiveSlideViewer({
             key={page.id}
             page={page}
             savedAnswer={gradingAnswers[page.id]}
-            onAnswer={(option) => setGradingAnswers({ ...gradingAnswers, [page.id]: option })}
+            onAnswer={(option) => handleGradingAnswersChange({ ...gradingAnswers, [page.id]: option })}
             onNext={handleNext}
           />
         )}
@@ -240,7 +344,7 @@ export function InteractiveSlideViewer({
                 onRetake={() => {
                   const next = { ...gradingAnswers }
                   for (const c of cases) delete next[c.id]
-                  setGradingAnswers(next)
+                  handleGradingAnswersChange(next)
                   const first = allSlides.findIndex((s) => s.page.id === cases[0]?.id)
                   if (first !== -1) goToSlide(first)
                 }}
@@ -744,22 +848,35 @@ function CompletionSlide({
  * and never sent to the server; storage failures (private mode) just leave
  * them in memory.
  */
-function useGradingAnswers(courseId: string) {
+function toStringRecord(raw?: Record<string, unknown>): Record<string, string> {
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) return {}
+  const out: Record<string, string> = {}
+  for (const [k, v] of Object.entries(raw)) {
+    if (typeof v === "string") out[k] = v
+  }
+  return out
+}
+
+function useGradingAnswers(courseId: string, serverAnswers?: Record<string, unknown>) {
   const key = `lms.grading-answers.v1.${courseId}`
   const [answers, setAnswers] = useState<Record<string, string>>(() => {
+    let local: Record<string, string> = {}
     try {
       const raw = window.localStorage.getItem(key)
-      return raw ? (JSON.parse(raw) as Record<string, string>) : {}
+      local = raw ? toStringRecord(JSON.parse(raw) as Record<string, unknown>) : {}
     } catch {
-      return {}
+      local = {}
     }
+    // Server answers win on conflict, while preserving any legacy browser
+    // answers not yet uploaded to the server.
+    return { ...local, ...toStringRecord(serverAnswers) }
   })
   function update(next: Record<string, string>) {
     setAnswers(next)
     try {
       window.localStorage.setItem(key, JSON.stringify(next))
     } catch {
-      // Storage unavailable: keep the answers for this session only.
+      // Storage unavailable: server state remains the durable store.
     }
   }
   return [answers, update] as const

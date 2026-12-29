@@ -66,6 +66,8 @@ import type {
   Lesson,
   LessonContentType,
   SlideDeck,
+  SlideDeckProgress,
+  SlideDeckProgressUpsert,
   SlideDeckUpsert,
   Module,
   Notification,
@@ -143,6 +145,8 @@ export type ContractFundingSource = FundingSource
 export type ContractLessonContentType = LessonContentType
 export type ContractLesson = Lesson
 export type ContractSlideDeck = SlideDeck
+export type ContractSlideDeckProgress = SlideDeckProgress
+export type ContractSlideDeckProgressUpsert = SlideDeckProgressUpsert
 export type ContractSlideDeckUpsert = SlideDeckUpsert
 export type ContractModule = Module
 export type ContractCourseInstructorSummary = CourseInstructorSummary

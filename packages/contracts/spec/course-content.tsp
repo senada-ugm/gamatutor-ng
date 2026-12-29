@@ -95,6 +95,31 @@ namespace Lms {
     manifest: Record<unknown>;
   }
 
+  /** Persisted per-user progress within a course's interactive slide deck
+   *  so closing the tab, switching devices, or redeploying content does
+   *  not reset the learner to slide 0. */
+  model SlideDeckProgress {
+    courseId: ResourceId;
+    userId: ResourceId;
+    furthestModuleId?: string;
+    furthestModuleIdx: int32;
+    lastModuleId?: string;
+    lastSlideId?: string;
+    lastSlideIndex: int32;
+    gradingAnswers: Record<string>;
+    @visibility(Lifecycle.Read)
+    updatedAt: utcDateTime;
+  }
+
+  model SlideDeckProgressUpsert {
+    furthestModuleId?: string;
+    furthestModuleIdx: int32;
+    lastModuleId?: string;
+    lastSlideId?: string;
+    lastSlideIndex: int32;
+    gradingAnswers?: Record<string>;
+  }
+
   @route("/courses/{courseId}/slide-deck")
   @tag("Course Content")
   interface CourseSlideDecksApi {
@@ -111,6 +136,23 @@ namespace Lms {
       @path courseId: ResourceId,
       @body body: SlideDeckUpsert
     ): DataResponse<SlideDeck> | ErrorResponse;
+  }
+
+  @route("/courses/{courseId}/slide-deck/progress")
+  @tag("Course Content")
+  interface CourseSlideDeckProgressApi {
+    /** The caller's saved interactive slide deck progress for this course.
+     *  Returns a zeroed default record when the caller has not started yet. */
+    @get
+    get(@path courseId: ResourceId): DataResponse<SlideDeckProgress> | ErrorResponse;
+
+    /** Saves the caller's interactive slide deck progress. `furthestModuleIdx`
+     *  is monotonic on the server so a stale tab cannot move it backward. */
+    @put
+    upsert(
+      @path courseId: ResourceId,
+      @body body: SlideDeckProgressUpsert
+    ): DataResponse<SlideDeckProgress> | ErrorResponse;
   }
 
   /** A student's completion mark on one lesson. */

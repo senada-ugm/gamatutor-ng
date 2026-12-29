@@ -7,11 +7,13 @@ import type {
   ModuleCreate,
   ModuleUpdate,
   SlideDeck,
+  SlideDeckProgress,
+  SlideDeckProgressUpsert,
   SlideDeckUpsert,
 } from "@workspace/contracts"
-import { and, asc, eq, inArray } from "drizzle-orm"
+import { and, asc, eq, inArray, sql } from "drizzle-orm"
 import { db } from "../../../db/index.js"
-import { courseLessons, courseModules, lessonProgress, slideDecks } from "../../../db/app-schema.js"
+import { courseLessons, courseModules, lessonProgress, slideDeckProgress, slideDecks } from "../../../db/app-schema.js"
 import { NotFoundError } from "../../../lib/errors.js"
 import { generateId } from "../../../lib/response.js"
 import {
@@ -279,6 +281,89 @@ export async function upsertSlideDeck(courseId: string, input: SlideDeckUpsert):
     for (const id of before) if (!after.has(id)) await releaseUpload(id, tx)
     return toSlideDeck(row!)
   })
+}
+
+function toSlideDeckProgress(row: typeof slideDeckProgress.$inferSelect): SlideDeckProgress {
+  return {
+    courseId: row.courseId,
+    userId: row.userId,
+    furthestModuleId: row.furthestModuleId ?? undefined,
+    furthestModuleIdx: row.furthestModuleIdx,
+    lastModuleId: row.lastModuleId ?? undefined,
+    lastSlideId: row.lastSlideId ?? undefined,
+    lastSlideIndex: row.lastSlideIndex,
+    gradingAnswers: (row.gradingAnswers ?? {}) as Record<string, string>,
+    updatedAt: row.updatedAt.toISOString(),
+  }
+}
+
+export async function getSlideDeckProgress(courseId: string, userId: string): Promise<SlideDeckProgress> {
+  const [row] = await db
+    .select()
+    .from(slideDeckProgress)
+    .where(and(eq(slideDeckProgress.courseId, courseId), eq(slideDeckProgress.userId, userId)))
+    .limit(1)
+  if (!row) {
+    return {
+      courseId,
+      userId,
+      furthestModuleIdx: 0,
+      lastSlideIndex: 0,
+      gradingAnswers: {},
+      updatedAt: new Date(0).toISOString(),
+    }
+  }
+  return toSlideDeckProgress(row)
+}
+
+function toStringMap(raw: unknown): Record<string, string> {
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) return {}
+  const out: Record<string, string> = {}
+  for (const [k, v] of Object.entries(raw)) {
+    if (typeof v === "string") out[k] = v
+  }
+  return out
+}
+
+export async function upsertSlideDeckProgress(
+  courseId: string,
+  userId: string,
+  input: SlideDeckProgressUpsert
+): Promise<SlideDeckProgress> {
+  const furthestModuleIdx = Math.max(0, Math.floor(input.furthestModuleIdx))
+  const lastSlideIndex = Math.max(0, Math.floor(input.lastSlideIndex))
+  const incomingAnswers = toStringMap(input.gradingAnswers)
+
+  const [row] = await db
+    .insert(slideDeckProgress)
+    .values({
+      id: generateId("sdp"),
+      courseId,
+      userId,
+      furthestModuleId: input.furthestModuleId ?? null,
+      furthestModuleIdx,
+      lastModuleId: input.lastModuleId ?? null,
+      lastSlideId: input.lastSlideId ?? null,
+      lastSlideIndex,
+      gradingAnswers: incomingAnswers,
+    })
+    .onConflictDoUpdate({
+      target: [slideDeckProgress.userId, slideDeckProgress.courseId],
+      set: {
+        // Only advance furthestModuleIdx monotonically so a stale tab
+        // cannot roll back progress the learner already unlocked.
+        furthestModuleId: sql`CASE WHEN ${furthestModuleIdx} >= ${slideDeckProgress.furthestModuleIdx} THEN ${input.furthestModuleId ?? null} ELSE ${slideDeckProgress.furthestModuleId} END`,
+        furthestModuleIdx: sql`GREATEST(${slideDeckProgress.furthestModuleIdx}, ${furthestModuleIdx})`,
+        lastModuleId: input.lastModuleId ?? null,
+        lastSlideId: input.lastSlideId ?? null,
+        lastSlideIndex,
+        gradingAnswers: input.gradingAnswers !== undefined ? incomingAnswers : slideDeckProgress.gradingAnswers,
+        updatedAt: new Date(),
+      },
+    })
+    .returning()
+
+  return toSlideDeckProgress(row!)
 }
 
 function toLessonProgress(row: typeof lessonProgress.$inferSelect): LessonProgress {

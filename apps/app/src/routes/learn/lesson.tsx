@@ -1,9 +1,10 @@
 import { Link, useNavigate, useParams } from "@tanstack/react-router"
-import { useMutation, useQuery } from "@tanstack/react-query"
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
 import { toast } from "sonner"
 import { ArrowLeft, ArrowRight, Check } from "lucide-react"
 import { Button } from "@workspace/ui/components/button"
 import { Separator } from "@workspace/ui/components/separator"
+import { Skeleton } from "@workspace/ui/components/skeleton"
 
 import { useCourseContext } from "@/components/composed/player/course-context"
 import { EmptyState } from "@/components/composed/_shared/empty-state"
@@ -13,7 +14,13 @@ import { apiGet, apiSend } from "@/lib/api"
 import { getSession } from "@/lib/auth"
 import { useSession } from "@/lib/session"
 import type { CourseDefinition } from "@/lib/content/course-types"
-import type { ContractCertificate, ContractEnrollment, ContractSlideDeck } from "@workspace/contracts/domain"
+import type {
+  ContractCertificate,
+  ContractEnrollment,
+  ContractSlideDeck,
+  ContractSlideDeckProgress,
+  ContractSlideDeckProgressUpsert,
+} from "@workspace/contracts/domain"
 
 interface VideoEmbed {
   kind: "iframe" | "video"
@@ -53,6 +60,7 @@ export function LessonPage() {
   const navigate = useNavigate()
   const { course, completedLessonIds, refreshProgress } = useCourseContext()
   const session = useSession()
+  const queryClient = useQueryClient()
 
   const lesson = course.modules.flatMap((m) => m.lessons).find((l) => l.id === lessonId)
   const isCompleted = completedLessonIds.includes(lessonId)
@@ -71,6 +79,21 @@ export function LessonPage() {
     slideDeck.data && slideDeck.data.schemaVersion === 1
       ? (slideDeck.data.manifest as unknown as CourseDefinition)
       : null
+
+  const slideDeckProgress = useQuery({
+    queryKey: ["slide-deck-progress", course.id],
+    queryFn: () => apiGet<ContractSlideDeckProgress>(`/courses/${course.id}/slide-deck/progress`),
+    enabled: deckCourse != null,
+    staleTime: 30 * 1000,
+  })
+
+  const saveDeckProgress = useMutation({
+    mutationFn: (payload: ContractSlideDeckProgressUpsert) =>
+      apiSend<ContractSlideDeckProgress>("PUT", `/courses/${course.id}/slide-deck/progress`, payload),
+    onSuccess: (saved) => {
+      queryClient.setQueryData(["slide-deck-progress", course.id], saved)
+    },
+  })
 
   const toggleComplete = useMutation({
     mutationFn: () =>
@@ -154,20 +177,31 @@ export function LessonPage() {
 
       <div className={deckCourse ? "flex w-full flex-1 flex-col" : "min-h-64"}>
         {deckCourse ? (
-          <InteractiveSlideViewer
-            course={deckCourse}
-            postTestQuizId={slideDeck.data?.postTestQuizId}
-            preTestQuizId={slideDeck.data?.preTestQuizId}
-            courseId={course.id}
-            onCompleteModule={() => {
-              if (!isCompleted) {
-                completeAndAdvance.mutate()
-              }
-            }}
-            onClaimCertificate={() => {
-              claimCertificate.mutate()
-            }}
-          />
+          slideDeckProgress.isPending ? (
+            <div className="flex flex-1 flex-col gap-4 p-6">
+              <Skeleton className="h-8 w-1/3" />
+              <Skeleton className="min-h-[60vh] w-full flex-1" />
+            </div>
+          ) : (
+            <InteractiveSlideViewer
+              course={deckCourse}
+              initialProgress={slideDeckProgress.data ?? null}
+              onPersistProgress={(payload) => {
+                saveDeckProgress.mutate(payload)
+              }}
+              postTestQuizId={slideDeck.data?.postTestQuizId}
+              preTestQuizId={slideDeck.data?.preTestQuizId}
+              courseId={course.id}
+              onCompleteModule={() => {
+                if (!isCompleted) {
+                  completeAndAdvance.mutate()
+                }
+              }}
+              onClaimCertificate={() => {
+                claimCertificate.mutate()
+              }}
+            />
+          )
         ) : lesson.contentType === "text" && lesson.textContent ? (
           <div className="max-w-prose text-sm leading-relaxed whitespace-pre-line">{lesson.textContent}</div>
         ) : lesson.contentType === "video" && lesson.url ? (

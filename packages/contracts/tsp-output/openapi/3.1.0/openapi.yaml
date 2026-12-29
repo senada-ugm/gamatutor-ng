@@ -1336,6 +1336,97 @@ paths:
           application/json:
             schema:
               $ref: '#/components/schemas/SlideDeckUpsert'
+  /courses/{courseId}/slide-deck/progress:
+    get:
+      operationId: CourseSlideDeckProgressApi_get
+      description: |-
+        The caller's saved interactive slide deck progress for this course.
+        Returns a zeroed default record when the caller has not started yet.
+      parameters:
+        - name: courseId
+          in: path
+          required: true
+          schema:
+            $ref: '#/components/schemas/Common.ResourceId'
+      responses:
+        '200':
+          description: The request has succeeded.
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - data
+                  - meta
+                properties:
+                  data:
+                    $ref: '#/components/schemas/SlideDeckProgress'
+                    description: The raw payload representation.
+                  meta:
+                    $ref: '#/components/schemas/Common.ResponseMeta'
+                    description: Trace metadata.
+                  warnings:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Common.Warning'
+                    description: Minor warning list.
+                description: Standard single resource response envelope.
+        default:
+          description: An unexpected error response.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Common.ErrorResponse'
+      tags:
+        - Course Content
+    put:
+      operationId: CourseSlideDeckProgressApi_upsert
+      description: |-
+        Saves the caller's interactive slide deck progress. `furthestModuleIdx`
+        is monotonic on the server so a stale tab cannot move it backward.
+      parameters:
+        - name: courseId
+          in: path
+          required: true
+          schema:
+            $ref: '#/components/schemas/Common.ResourceId'
+      responses:
+        '200':
+          description: The request has succeeded.
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - data
+                  - meta
+                properties:
+                  data:
+                    $ref: '#/components/schemas/SlideDeckProgress'
+                    description: The raw payload representation.
+                  meta:
+                    $ref: '#/components/schemas/Common.ResponseMeta'
+                    description: Trace metadata.
+                  warnings:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Common.Warning'
+                    description: Minor warning list.
+                description: Standard single resource response envelope.
+        default:
+          description: An unexpected error response.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Common.ErrorResponse'
+      tags:
+        - Course Content
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SlideDeckProgressUpsert'
   /courses/{courseId}/telemetry-summary:
     get:
       operationId: CourseTelemetryApi_get
@@ -6273,6 +6364,66 @@ components:
         attempts are graded and recorded server-side; `preTestQuizId` links
         its Pre Test (same questions, recorded only — never decides
         graduation).
+    SlideDeckProgress:
+      type: object
+      required:
+        - courseId
+        - userId
+        - furthestModuleIdx
+        - lastSlideIndex
+        - gradingAnswers
+        - updatedAt
+      properties:
+        courseId:
+          $ref: '#/components/schemas/Common.ResourceId'
+        userId:
+          $ref: '#/components/schemas/Common.ResourceId'
+        furthestModuleId:
+          type: string
+        furthestModuleIdx:
+          type: integer
+          format: int32
+        lastModuleId:
+          type: string
+        lastSlideId:
+          type: string
+        lastSlideIndex:
+          type: integer
+          format: int32
+        gradingAnswers:
+          type: object
+          unevaluatedProperties:
+            type: string
+        updatedAt:
+          type: string
+          format: date-time
+          readOnly: true
+      description: |-
+        Persisted per-user progress within a course's interactive slide deck
+        so closing the tab, switching devices, or redeploying content does
+        not reset the learner to slide 0.
+    SlideDeckProgressUpsert:
+      type: object
+      required:
+        - furthestModuleIdx
+        - lastSlideIndex
+      properties:
+        furthestModuleId:
+          type: string
+        furthestModuleIdx:
+          type: integer
+          format: int32
+        lastModuleId:
+          type: string
+        lastSlideId:
+          type: string
+        lastSlideIndex:
+          type: integer
+          format: int32
+        gradingAnswers:
+          type: object
+          unevaluatedProperties:
+            type: string
     SlideDeckUpsert:
       type: object
       required:

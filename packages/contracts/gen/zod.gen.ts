@@ -954,6 +954,32 @@ export const zSlideDeck = z.object({
     updatedAt: z.iso.datetime().readonly()
 });
 
+/**
+ * Persisted per-user progress within a course's interactive slide deck
+ * so closing the tab, switching devices, or redeploying content does
+ * not reset the learner to slide 0.
+ */
+export const zSlideDeckProgress = z.object({
+    courseId: zCommonResourceId,
+    userId: zCommonResourceId,
+    furthestModuleId: z.string().optional(),
+    furthestModuleIdx: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    lastModuleId: z.string().optional(),
+    lastSlideId: z.string().optional(),
+    lastSlideIndex: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    gradingAnswers: z.record(z.string(), z.unknown()),
+    updatedAt: z.iso.datetime().readonly()
+});
+
+export const zSlideDeckProgressUpsert = z.object({
+    furthestModuleId: z.string().optional(),
+    furthestModuleIdx: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    lastModuleId: z.string().optional(),
+    lastSlideId: z.string().optional(),
+    lastSlideIndex: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    gradingAnswers: z.record(z.string(), z.unknown()).optional()
+});
+
 export const zSlideDeckUpsert = z.object({
     schemaVersion: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
     manifest: z.record(z.string(), z.unknown())
@@ -1414,6 +1440,22 @@ export const zSlideDeckWritable = z.object({
     manifest: z.record(z.string(), z.unknown())
 });
 
+/**
+ * Persisted per-user progress within a course's interactive slide deck
+ * so closing the tab, switching devices, or redeploying content does
+ * not reset the learner to slide 0.
+ */
+export const zSlideDeckProgressWritable = z.object({
+    courseId: zCommonResourceId,
+    userId: zCommonResourceId,
+    furthestModuleId: z.string().optional(),
+    furthestModuleIdx: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    lastModuleId: z.string().optional(),
+    lastSlideId: z.string().optional(),
+    lastSlideIndex: z.int().min(-2147483648, { error: 'Invalid value: Expected int32 to be >= -2147483648' }).max(2147483647, { error: 'Invalid value: Expected int32 to be <= 2147483647' }),
+    gradingAnswers: z.record(z.string(), z.unknown())
+});
+
 export const zUploadWritable = z.object({
     id: zCommonResourceId,
     purpose: z.string()
@@ -1861,6 +1903,34 @@ export const zCourseSlideDecksApiUpsertPath = z.object({
  */
 export const zCourseSlideDecksApiUpsertResponse = z.object({
     data: zSlideDeck,
+    meta: zCommonResponseMeta,
+    warnings: z.array(zCommonWarning).optional()
+});
+
+export const zCourseSlideDeckProgressApiGetPath = z.object({
+    courseId: zCommonResourceId
+});
+
+/**
+ * Standard single resource response envelope.
+ */
+export const zCourseSlideDeckProgressApiGetResponse = z.object({
+    data: zSlideDeckProgress,
+    meta: zCommonResponseMeta,
+    warnings: z.array(zCommonWarning).optional()
+});
+
+export const zCourseSlideDeckProgressApiUpsertBody = zSlideDeckProgressUpsert;
+
+export const zCourseSlideDeckProgressApiUpsertPath = z.object({
+    courseId: zCommonResourceId
+});
+
+/**
+ * Standard single resource response envelope.
+ */
+export const zCourseSlideDeckProgressApiUpsertResponse = z.object({
+    data: zSlideDeckProgress,
     meta: zCommonResponseMeta,
     warnings: z.array(zCommonWarning).optional()
 });
