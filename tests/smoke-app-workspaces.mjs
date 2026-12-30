@@ -154,7 +154,7 @@ await expect("course detail renders with syllabus", async () => {
 })
 await page.getByRole("button", { name: "Daftar", exact: true }).click()
 await expect("free enroll lands in Menunggu persetujuan", async () => {
-  await page.getByText("Menunggu persetujuan").waitFor({ timeout: 8000 })
+  await page.getByText("Menunggu persetujuan", { exact: true }).waitFor({ timeout: 8000 })
 })
 
 // --- Second course: instant online enrollment ---
