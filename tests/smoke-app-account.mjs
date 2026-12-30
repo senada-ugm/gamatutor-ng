@@ -66,7 +66,7 @@ await login(page, LEARNER)
 await page.goto(`${BASE}/courses/${courseId}`, { timeout: 30000 })
 await page.getByRole("button", { name: "Daftar", exact: true }).click()
 await expect("enrolling from the detail page shows pending state", async () => {
-  await page.getByText("Menunggu persetujuan").waitFor({ timeout: 8000 })
+  await page.getByText("Menunggu persetujuan", { exact: true }).waitFor({ timeout: 8000 })
 })
 
 await page.goto(`${BASE}/dashboard`, { timeout: 30000 })

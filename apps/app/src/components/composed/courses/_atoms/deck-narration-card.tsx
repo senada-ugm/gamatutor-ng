@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react"
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
-import { Mic, RotateCcw, Square, Upload, Volume2 } from "lucide-react"
+import { Mic, RotateCcw, Square, Trash2, Upload, Volume2 } from "lucide-react"
 import { toast } from "sonner"
 
 import { Badge } from "@workspace/ui/components/badge"
@@ -305,7 +305,7 @@ function NarrationRow({
             Rekam
           </Button>
         )}
-        {custom && page.audioDefault !== undefined ? (
+        {custom ? (
           <Button
             type="button"
             size="sm"
@@ -315,13 +315,19 @@ function NarrationRow({
             onClick={() => {
               setState({ kind: "saving", progress: 1 })
               onSave("restore")
-                .then(() => toast.success("Narasi bawaan dikembalikan", { description: label }))
-                .catch((err: unknown) => toast.error(err instanceof Error ? err.message : "Gagal mengembalikan narasi"))
+                .then(() =>
+                  toast.success(page.audioDefault ? "Narasi bawaan dikembalikan" : "Narasi dihapus", {
+                    description: label,
+                  })
+                )
+                .catch((err: unknown) =>
+                  toast.error(err instanceof Error ? err.message : "Gagal menyimpan perubahan narasi")
+                )
                 .finally(() => setState({ kind: "idle" }))
             }}
           >
-            <RotateCcw className="size-4" />
-            Kembalikan Narasi Bawaan
+            {page.audioDefault ? <RotateCcw className="size-4" /> : <Trash2 className="size-4" />}
+            {page.audioDefault ? "Kembalikan Narasi Bawaan" : "Hapus Narasi"}
           </Button>
         ) : null}
         {busy ? (
