@@ -74,6 +74,8 @@ ENV
   chmod 600 /etc/gamatutor/ng.env
   echo "wrote /etc/gamatutor/ng.env"
 fi
+# The server must never run in dev mode, even if the file was edited by hand.
+sed -i 's|^DEV_MODE=.*|DEV_MODE=false|' /etc/gamatutor/ng.env
 # The env file outlives a domain move: keep its origins on the current DOMAIN.
 for key in PUBLIC_ORIGIN BETTER_AUTH_URL CORS_ORIGIN; do
   if ! grep -qx "$key=https://${DOMAIN}" /etc/gamatutor/ng.env; then

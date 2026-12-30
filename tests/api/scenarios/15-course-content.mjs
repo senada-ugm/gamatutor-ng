@@ -93,6 +93,31 @@ export async function run(ctx) {
   )
   check("deck echoes the manifest", deck?.data?.manifest?.id === "journey-deck")
   status("anon cannot read the deck", await anon.get(`/v1/courses/${ids.course}/slide-deck`), 401)
+  const progressPath = `/v1/courses/${ids.course}/slide-deck/progress`
+  status("anon cannot read deck progress", await anon.get(progressPath), 401)
+  const fresh = status("admin reads progress before starting", await admin.get(progressPath), 200)
+  check("unstarted progress is zeroed", fresh?.data?.furthestModuleIdx === 0 && fresh?.data?.lastSlideIndex === 0)
+  status(
+    "admin saves deck progress",
+    await admin.put(progressPath, {
+      json: {
+        furthestModuleId: "m3",
+        furthestModuleIdx: 2,
+        lastModuleId: "m3",
+        lastSlideIndex: 4,
+        gradingAnswers: { case1: "A" },
+      },
+    }),
+    200
+  )
+  const stale = status(
+    "a stale tab saves an earlier position",
+    await admin.put(progressPath, { json: { furthestModuleIdx: 0, lastModuleId: "m1", lastSlideIndex: 1 } }),
+    200
+  )
+  check("furthest module never moves backward", stale?.data?.furthestModuleIdx === 2)
+  check("last position follows the latest save", stale?.data?.lastSlideIndex === 1)
+  check("answers survive a save without them", stale?.data?.gradingAnswers?.case1 === "A")
   const summary = status(
     "admin reads the telemetry summary",
     await admin.get(`/v1/courses/${ids.course}/telemetry-summary`),

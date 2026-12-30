@@ -2,16 +2,21 @@ import type { FastifyInstance, FastifyReply, FastifyRequest } from "fastify"
 import { z } from "zod"
 import { env } from "../../env.js"
 import { dataResponse } from "../../lib/response.js"
+import { requireAdmin } from "../../lib/require-admin.js"
 import { resetAndSeedDatabase } from "../../db/seed.js"
 
 const resetBodySchema = z.object({
   confirm: z.literal("CONFIRM_DATABASE_RESET"),
 })
 
+// These routes publish the seed passwords and can wipe the database, so a
+// production server ignores DEV_MODE altogether.
+const devModeEnabled = () => env.DEV_MODE && env.NODE_ENV !== "production"
+
 export function devRoutes(app: FastifyInstance) {
   // GET /v1/dev/status — reports whether DEV_MODE is active and available quick-login accounts
   app.get("/dev/status", async (request: FastifyRequest) => {
-    if (!env.DEV_MODE) {
+    if (!devModeEnabled()) {
       return dataResponse({ devMode: false, accounts: [] }, request.id)
     }
 
@@ -48,11 +53,13 @@ export function devRoutes(app: FastifyInstance) {
 
   // POST /v1/dev/reset-seed — wipes and re-seeds the demo database
   app.post("/dev/reset-seed", async (request: FastifyRequest, reply: FastifyReply) => {
-    if (!env.DEV_MODE) {
+    if (!devModeEnabled()) {
       return reply.status(404).send({
         error: { code: "NOT_FOUND", message: "Dev utilities are disabled" },
       })
     }
+
+    await requireAdmin(request)
 
     const parseResult = resetBodySchema.safeParse(request.body)
     if (!parseResult.success) {
