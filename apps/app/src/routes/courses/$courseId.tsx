@@ -41,7 +41,7 @@ export function CourseDetailPage() {
   if (course.isLoading || !course.data) {
     return (
       <div className="space-y-6">
-        <PageHeader backTo="/courses" backLabel="Catalog" />
+        <PageHeader backTo="/courses" backLabel="Katalog" />
         {course.isLoading ? (
           <>
             <Skeleton className="aspect-video w-full rounded-xl sm:aspect-[21/9] sm:max-h-80" />
@@ -53,7 +53,7 @@ export function CourseDetailPage() {
         ) : course.isError ? (
           <ErrorState error={course.error} onRetry={() => void course.refetch()} />
         ) : (
-          <EmptyState title="Course not found" />
+          <EmptyState title="Pelatihan tidak ditemukan" />
         )}
       </div>
     )
@@ -63,7 +63,7 @@ export function CourseDetailPage() {
 
   return (
     <div className="space-y-6">
-      <PageHeader backTo="/courses" backLabel="Catalog" title={c.title} description={c.shortDescription ?? undefined} />
+      <PageHeader backTo="/courses" backLabel="Katalog" title={c.title} description={c.shortDescription ?? undefined} />
 
       <CourseThumbnail
         thumbnail={c.thumbnail}
@@ -86,12 +86,12 @@ export function CourseDetailPage() {
           </Card>
 
           <div className="space-y-3">
-            <h2 className="text-base font-semibold tracking-tight text-foreground">Course Syllabus</h2>
+            <h2 className="text-base font-semibold tracking-tight text-foreground">Silabus Pelatihan</h2>
             {c.modules.length === 0 ? (
               <EmptyState
                 compact
-                title="Syllabus not available"
-                description="The instructor has not added modules for this course yet."
+                title="Silabus belum tersedia"
+                description="Instruktur belum menambahkan modul untuk pelatihan ini."
               />
             ) : (
               c.modules.map((module, index) => (
@@ -100,7 +100,7 @@ export function CourseDetailPage() {
                     <span className="text-sm font-medium">
                       {index + 1}. {module.title}
                     </span>
-                    <Badge variant="outline">{module.lessons.length} lessons</Badge>
+                    <Badge variant="outline">{module.lessons.length} materi</Badge>
                   </div>
                   <ul className="mt-2 divide-y divide-border">
                     {module.lessons.map((lesson, lessonIndex) => (
@@ -108,7 +108,7 @@ export function CourseDetailPage() {
                         <span className="truncate">
                           {lessonIndex + 1}. {lesson.title}
                         </span>
-                        {lesson.isPreview ? <Badge variant="secondary">Preview</Badge> : null}
+                        {lesson.isPreview ? <Badge variant="secondary">Pratinjau</Badge> : null}
                       </li>
                     ))}
                   </ul>

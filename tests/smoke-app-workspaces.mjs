@@ -154,14 +154,14 @@ await expect("course detail renders with syllabus", async () => {
 })
 await page.getByRole("button", { name: "Daftar", exact: true }).click()
 await expect("free enroll lands in Menunggu persetujuan", async () => {
-  await page.getByText("Menunggu persetujuan").waitFor({ timeout: 8000 })
+  await page.getByText("Menunggu persetujuan", { exact: true }).waitFor({ timeout: 8000 })
 })
 
 // --- Second course: instant online enrollment ---
 await page.goto(`${BASE}/courses/${paidCourseId}`, { timeout: 30000 })
 await page.getByRole("button", { name: "Daftar", exact: true }).click()
 await expect("online (free) enroll lands directly in the course", async () => {
-  await page.getByText("You are enrolled as an active participant.").waitFor({ timeout: 8000 })
+  await page.getByText("Anda sudah terdaftar sebagai peserta.").waitFor({ timeout: 8000 })
 })
 
 // --- Notifications inbox renders ---

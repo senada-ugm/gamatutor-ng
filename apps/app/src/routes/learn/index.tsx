@@ -33,8 +33,8 @@ export function LearnIndex() {
       <div className="space-y-6">
         <PageHeader title={course.title} />
         <EmptyState
-          title="Content not yet available"
-          description="The instructor has not added any lessons to this course yet."
+          title="Materi belum tersedia"
+          description="Instruktur belum menambahkan materi untuk pelatihan ini."
         />
       </div>
     )
@@ -44,7 +44,7 @@ export function LearnIndex() {
     <div className="space-y-6">
       <PageHeader
         title={course.title}
-        description={`${completed.size} of ${totalLessons} lessons completed`}
+        description={`${completed.size} dari ${totalLessons} materi selesai`}
         actions={
           nextLesson ? (
             <Button
@@ -56,7 +56,7 @@ export function LearnIndex() {
                 />
               }
             >
-              {started ? "Continue Learning" : "Start Learning"}
+              {started ? "Lanjutkan Belajar" : "Mulai Belajar"}
             </Button>
           ) : null
         }
