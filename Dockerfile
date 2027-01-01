@@ -2,7 +2,7 @@
 # AND the built React SPA from one process on one port.
 
 # Stage 1: build SPA + API
-FROM node:20-alpine AS builder
+FROM node:22-alpine AS builder
 
 WORKDIR /app
 
@@ -33,7 +33,7 @@ RUN cp -r /app/apps/api/drizzle /app/pruned/drizzle 2>/dev/null || true
 RUN cp -r /app/apps/app/dist /app/pruned/public
 
 # Stage 2: runtime
-FROM node:20-alpine AS runner
+FROM node:22-alpine AS runner
 
 WORKDIR /app
 
