@@ -118,7 +118,7 @@
             "Kementerian Kesehatan RI. Keputusan Menteri Kesehatan Nomor HK.01.07/MENKES/1914/2023 tentang Pedoman Nasional Pelayanan Kedokteran (PNPK) Tata Laksana Retinopati Diabetika. Jakarta: Kemenkes RI; 2023. hlm. 5 (RD sebagai penyakit pembuluh darah mikro retina yang dikaitkan dengan hiperglikemia berkepanjangan pada DM)."
           ],
           "abbreviations": ["DRIVE, Diabetic Retinopathy Initiative", "RD, retinopati diabetika"],
-          "audio": "/content/drive-retinopati/assets/audio-neural/pengantar-p2.mp3"
+          "audio": "/content/drive-retinopati/assets/audio-bian/pengantar-p2.mp3"
         }
       ]
     },
@@ -150,7 +150,7 @@
             "Schwartz SS, Epstein S, Corkey BE, Grant SFA, Gavin JR 3rd, Aguilar RB. The time is right for a new classification system for diabetes: rationale and implications of the β-cell-centric classification schema. Diabetes Care. 2016;39(2):179–186. doi:10.2337/dc15-1585"
           ],
           "abbreviations": ["DM, diabetes mellitus", "PERKENI, Perkumpulan Endokrinologi Indonesia"],
-          "audio": "/content/drive-retinopati/assets/audio-neural/modul1-p2.mp3"
+          "audio": "/content/drive-retinopati/assets/audio-bian/modul1-p2.mp3"
         },
         {
           "id": "modul1-p3",
@@ -188,7 +188,7 @@
           "references": [
             "International Diabetes Federation (IDF). IDF Diabetes Atlas. 11th ed. Brussels: IDF; 2025. ISBN 978-2-930229-96-6. Tersedia di: https://diabetesatlas.org (588,7 juta penyandang DM usia 20–79 tahun pada 2024; proyeksi 852,5 juta pada 2050; Indonesia ±20,4 juta, prevalensi 11,3%, peringkat 5 dunia)."
           ],
-          "audio": "/content/drive-retinopati/assets/audio-neural/modul1-p3.mp3"
+          "audio": "/content/drive-retinopati/assets/audio-bian/modul1-p3.mp3"
         },
         {
           "id": "modul1-p4",
@@ -211,7 +211,7 @@
             "HPL, Human placental lactogen",
             "MODY, maturity-onset diabetes of the young"
           ],
-          "audio": "/content/drive-retinopati/assets/audio-neural/modul1-p4.mp3"
+          "audio": "/content/drive-retinopati/assets/audio-bian/modul1-p4.mp3"
         },
         {
           "id": "modul1-p5",
@@ -225,52 +225,52 @@
             {
               "texts": ["a. Aktivitas fisik kurang"],
               "narration": "Satu, aktivitas fisik yang kurang, yang dapat memperburuk resistensi insulin.",
-              "cue": 14.4
+              "cue": 12.7
             },
             {
               "texts": ["b. Riwayat keluarga (keturunan) DM"],
               "narration": "Dua, riwayat keluarga dengan diabetes, terutama keluarga derajat pertama seperti orang tua atau saudara kandung.",
-              "cue": 21.1
+              "cue": 18.1
             },
             {
               "texts": ["c. Ras/etnis tertentu"],
               "narration": "Tiga, ras atau etnis tertentu yang memang lebih rentan.",
-              "cue": 30.9
+              "cue": 25.8
             },
             {
               "texts": ["d. Riwayat bayi lahir > 4 kg / DM gestasional"],
               "narration": "Empat, perempuan dengan riwayat melahirkan bayi dengan berat lahir lebih dari 4 kg atau pernah didiagnosis DM gestasional.",
-              "cue": 35.7
+              "cue": 30
             },
             {
               "texts": ["e. Hipertensi (≥ 140/90 mmHg)"],
               "narration": "Lima, hipertensi, yaitu tekanan darah 140/90 mmHg atau lebih, atau sedang dalam pengobatan antihipertensi.",
-              "cue": 46.3
+              "cue": 38.3
             },
             {
               "texts": ["f. HDL < 35 atau trigliserida > 250 mg/dL"],
               "narration": "Enam, dislipidemia, yaitu HDL kurang dari 35 mg/dL dan/atau trigliserida lebih dari 250 mg/dL.",
-              "cue": 55.5
+              "cue": 48.5
             },
             {
               "texts": ["g. Sindrom ovarium polikistik (PCOS)"],
               "narration": "Tujuh, perempuan dengan sindrom ovarium polikistik atau PCOS.",
-              "cue": 63.7
+              "cue": 60.1
             },
             {
               "texts": ["h. Riwayat prediabetes"],
               "narration": "Delapan, memiliki riwayat prediabetes, yaitu toleransi glukosa terganggu atau glukosa darah puasa terganggu.",
-              "cue": 69.1
+              "cue": 65.3
             },
             {
               "texts": ["i. Obesitas berat + akantosis nigrikans"],
               "narration": "Sembilan, obesitas berat dan akantosis nigrikans, yaitu kulit yang menebal dan menggelap di lipatan leher atau ketiak sebagai tanda resistensi insulin.",
-              "cue": 78.5
+              "cue": 73
             },
             {
               "texts": ["j. Riwayat penyakit kardiovaskular"],
               "narration": "Sepuluh, memiliki riwayat penyakit kardiovaskular.",
-              "cue": 91.6
+              "cue": 83.1
             }
           ],
           "references": [
@@ -284,7 +284,7 @@
             "PCOS, polycystic ovary syndrome (sindrom ovarium polikistik)",
             "PERKENI, Perkumpulan Endokrinologi Indonesia"
           ],
-          "audio": "/content/drive-retinopati/assets/audio-neural/modul1-p5.mp3"
+          "audio": "/content/drive-retinopati/assets/audio-bian/modul1-p5.mp3"
         },
         {
           "id": "modul1-p6",
@@ -309,7 +309,7 @@
             "PERKENI, Perkumpulan Endokrinologi Indonesia",
             "TTGO, tes toleransi glukosa oral"
           ],
-          "audio": "/content/drive-retinopati/assets/audio-neural/modul1-p6.mp3"
+          "audio": "/content/drive-retinopati/assets/audio-bian/modul1-p6.mp3"
         },
         {
           "id": "modul1-p7",
@@ -331,7 +331,7 @@
             "PERKENI, Perkumpulan Endokrinologi Indonesia",
             "TTGO, tes toleransi glukosa oral"
           ],
-          "audio": "/content/drive-retinopati/assets/audio-neural/modul1-p7.mp3"
+          "audio": "/content/drive-retinopati/assets/audio-bian/modul1-p7.mp3"
         },
         {
           "id": "modul1-p8",
@@ -348,7 +348,7 @@
             "Perkumpulan Endokrinologi Indonesia (PERKENI). Pedoman Pengelolaan dan Pencegahan Diabetes Melitus Tipe 2 Dewasa di Indonesia 2021. Jakarta: PB PERKENI; 2021. hlm. 56 (penyulit menahun: makroangiopati dan mikroangiopati).",
             "Kementerian Kesehatan RI. Keputusan Menteri Kesehatan Nomor HK.01.07/MENKES/1914/2023 tentang Pedoman Nasional Pelayanan Kedokteran (PNPK) Tata Laksana Retinopati Diabetika. Jakarta: Kemenkes RI; 2023. hlm. 6 (RD ditemukan pada 75% pasien yang telah menderita DM selama 20 tahun)."
           ],
-          "audio": "/content/drive-retinopati/assets/audio-neural/modul1-p8.mp3"
+          "audio": "/content/drive-retinopati/assets/audio-bian/modul1-p8.mp3"
         }
       ]
     },
@@ -378,119 +378,119 @@
               "y": 15.59,
               "label": "Kornea",
               "body": "Lapisan bening tembus cahaya di bagian depan mata; membiaskan sebagian besar cahaya yang masuk sebelum melewati lensa.",
-              "audio": "/content/drive-retinopati/assets/audio/modul2-p2-1.mp3"
+              "audio": "/content/drive-retinopati/assets/audio-bian/modul2-p2-1.mp3"
             },
             {
               "x": 2.99,
               "y": 21.05,
               "label": "Iris",
               "body": "Selaput berwarna yang mengatur ukuran pupil, sehingga mengontrol jumlah cahaya yang masuk ke dalam mata.",
-              "audio": "/content/drive-retinopati/assets/audio/modul2-p2-2.mp3"
+              "audio": "/content/drive-retinopati/assets/audio-bian/modul2-p2-2.mp3"
             },
             {
               "x": 97.01,
               "y": 18.1,
               "label": "Bilik mata anterior",
               "body": "Rongga berisi aqueous humor antara kornea dan iris.",
-              "audio": "/content/drive-retinopati/assets/audio/modul2-p2-3.mp3"
+              "audio": "/content/drive-retinopati/assets/audio-bian/modul2-p2-3.mp3"
             },
             {
               "x": 97.01,
               "y": 22.74,
               "label": "Bilik mata posterior",
               "body": "Rongga kecil berisi aqueous humor antara iris dan lensa, tempat cairan ini diproduksi sebelum mengalir ke bilik anterior.",
-              "audio": "/content/drive-retinopati/assets/audio/modul2-p2-4.mp3"
+              "audio": "/content/drive-retinopati/assets/audio-bian/modul2-p2-4.mp3"
             },
             {
               "x": 97.01,
               "y": 27.48,
               "label": "Lensa",
               "body": "Struktur bening di belakang iris yang memfokuskan cahaya ke retina; bentuknya berubah saat berakomodasi (fokus dekat-jauh).",
-              "audio": "/content/drive-retinopati/assets/audio/modul2-p2-5.mp3"
+              "audio": "/content/drive-retinopati/assets/audio-bian/modul2-p2-5.mp3"
             },
             {
               "x": 2.99,
               "y": 26.05,
               "label": "Badan siliaris",
               "body": "Struktur otot yang menghasilkan aqueous humor dan mengatur bentuk lensa saat berakomodasi.",
-              "audio": "/content/drive-retinopati/assets/audio/modul2-p2-6.mp3"
+              "audio": "/content/drive-retinopati/assets/audio-bian/modul2-p2-6.mp3"
             },
             {
               "x": 2.99,
               "y": 31.32,
               "label": "Ora serrata",
               "body": "Batas tepi retina di bagian perifer, tempat retina menyatu dengan badan siliaris.",
-              "audio": "/content/drive-retinopati/assets/audio/modul2-p2-7.mp3"
+              "audio": "/content/drive-retinopati/assets/audio-bian/modul2-p2-7.mp3"
             },
             {
               "x": 2.99,
               "y": 45.62,
               "label": "Otot rektus medial",
               "body": "Salah satu otot ekstraokular yang menggerakkan bola mata ke arah dalam (nasal).",
-              "audio": "/content/drive-retinopati/assets/audio/modul2-p2-8.mp3"
+              "audio": "/content/drive-retinopati/assets/audio-bian/modul2-p2-8.mp3"
             },
             {
               "x": 97.01,
               "y": 45.8,
               "label": "Otot rektus lateral",
               "body": "Otot ekstraokular yang menggerakkan bola mata ke arah luar (temporal).",
-              "audio": "/content/drive-retinopati/assets/audio/modul2-p2-9.mp3"
+              "audio": "/content/drive-retinopati/assets/audio-bian/modul2-p2-9.mp3"
             },
             {
               "x": 35.55,
               "y": 53.62,
               "label": "Badan vitreus",
               "body": "Gel bening yang mengisi rongga antara lensa dan retina, menjaga bentuk bola mata.",
-              "audio": "/content/drive-retinopati/assets/audio/modul2-p2-10.mp3"
+              "audio": "/content/drive-retinopati/assets/audio-bian/modul2-p2-10.mp3"
             },
             {
               "x": 97.01,
               "y": 57.24,
               "label": "Sklera",
               "body": "Lapisan luar mata yang keras dan berwarna putih; berfungsi sebagai pelindung struktural bola mata.",
-              "audio": "/content/drive-retinopati/assets/audio/modul2-p2-11.mp3"
+              "audio": "/content/drive-retinopati/assets/audio-bian/modul2-p2-11.mp3"
             },
             {
               "x": 97.01,
               "y": 61.71,
               "label": "Koroid",
               "body": "Lapisan pembuluh darah di antara sklera dan retina yang memberi nutrisi ke retina bagian luar.",
-              "audio": "/content/drive-retinopati/assets/audio/modul2-p2-12.mp3"
+              "audio": "/content/drive-retinopati/assets/audio-bian/modul2-p2-12.mp3"
             },
             {
               "x": 97.01,
               "y": 66.53,
               "label": "Retina",
               "body": "Lapisan saraf peka cahaya di bagian dalam mata — di sinilah kerusakan pembuluh darah akibat diabetes (retinopati diabetika) terjadi.",
-              "audio": "/content/drive-retinopati/assets/audio/modul2-p2-13.mp3"
+              "audio": "/content/drive-retinopati/assets/audio-bian/modul2-p2-13.mp3"
             },
             {
               "x": 53.6,
               "y": 90.26,
               "label": "Fovea",
               "body": "Titik di tengah makula dengan ketajaman penglihatan tertinggi; edema pada area ini (edema makula) sangat memengaruhi tajam penglihatan.",
-              "audio": "/content/drive-retinopati/assets/audio/modul2-p2-14.mp3"
+              "audio": "/content/drive-retinopati/assets/audio-bian/modul2-p2-14.mp3"
             },
             {
               "x": 2.99,
               "y": 77.26,
               "label": "Selubung dural",
               "body": "Lapisan pelindung yang membungkus saraf optik, bersambungan dengan meningen otak.",
-              "audio": "/content/drive-retinopati/assets/audio/modul2-p2-15.mp3"
+              "audio": "/content/drive-retinopati/assets/audio-bian/modul2-p2-15.mp3"
             },
             {
               "x": 2.99,
               "y": 83.24,
               "label": "Arteri & vena retina sentralis",
               "body": "Pembuluh darah utama yang memperdarahi dan mengalirkan darah dari retina, masuk melalui saraf optik.",
-              "audio": "/content/drive-retinopati/assets/audio/modul2-p2-16.mp3"
+              "audio": "/content/drive-retinopati/assets/audio-bian/modul2-p2-16.mp3"
             },
             {
               "x": 2.99,
               "y": 88.61,
               "label": "Saraf optik",
               "body": "Berkas serat saraf yang menghantarkan sinyal visual dari retina ke otak.",
-              "audio": "/content/drive-retinopati/assets/audio/modul2-p2-17.mp3"
+              "audio": "/content/drive-retinopati/assets/audio-bian/modul2-p2-17.mp3"
             }
           ],
           "imageCaption": "Struktur anatomi bola mata (potongan horizontal).",
@@ -626,7 +626,7 @@
             "Salmon JF. Kanski's Clinical Ophthalmology: A Systematic Approach. 10th ed. Elsevier; 2025. ISBN 978-0-443-11099-3. hlm. 506 (sel endotel dengan tight junction sebagai sawar darah-retina bagian dalam; perisit).",
             "American Academy of Ophthalmology (AAO). AAO 5 Neuro-Ophthalmology (2025-2026). Basic and Clinical Science Course (BCSC) Section 5. San Francisco: AAO; 2025. hlm. 27 (jaras aferen penglihatan dimulai di retina), hlm. 29 (akson sel ganglion membentuk saraf optik), hlm. 33 (korteks visual primer)."
           ],
-          "audio": "/content/drive-retinopati/assets/audio-neural/modul2-p2b-v53.mp3"
+          "audio": "/content/drive-retinopati/assets/audio-bian/modul2-p2b.mp3"
         },
         {
           "id": "modul2-p3",
@@ -665,7 +665,7 @@
             "PDR, proliferative diabetic retinopathy",
             "RD, retinopati diabetika"
           ],
-          "audio": "/content/drive-retinopati/assets/audio-neural/modul2-p3.mp3"
+          "audio": "/content/drive-retinopati/assets/audio-bian/modul2-p3.mp3"
         },
         {
           "id": "modul2-p4",
@@ -685,7 +685,7 @@
             "Sasongko MB, Febryanto GA, Widyaputri F, et al. Incidence and progression of diabetic retinopathy and blindness in Indonesian adults with type 2 diabetes. PLoS One. 2025. PMCID: PMC12396671.",
             "Kementerian Kesehatan RI. Keputusan Menteri Kesehatan Nomor HK.01.07/MENKES/1914/2023 tentang Pedoman Nasional Pelayanan Kedokteran (PNPK) Tata Laksana Retinopati Diabetika. Jakarta: Kemenkes RI; 2023. hlm. 6 (prevalensi RD pada penyandang DM tipe 2 di Indonesia 43,1%)."
           ],
-          "audio": "/content/drive-retinopati/assets/audio-neural/modul2-p4.mp3",
+          "audio": "/content/drive-retinopati/assets/audio-bian/modul2-p4.mp3",
           "abbreviations": [
             "DM, diabetes melitus",
             "DR, diabetik retinopati",
@@ -711,7 +711,7 @@
             "Duh EJ, Sun JK, Stitt AW. Diabetic retinopathy: current understanding, mechanisms, and treatment strategies. JCI Insight. 2017;2(14):e93751. doi:10.1172/jci.insight.93751"
           ],
           "abbreviations": ["PDR, proliferative diabetic retinopathy", "VEGF, vascular endothelial growth factor"],
-          "audio": "/content/drive-retinopati/assets/audio-neural/modul2-p5-v53.mp3"
+          "audio": "/content/drive-retinopati/assets/audio-bian/modul2-p5.mp3"
         },
         {
           "id": "modul2-p6",
@@ -749,7 +749,7 @@
             "American Academy of Ophthalmology (AAO). AAO 12 Retina and Vitreous (2025-2026). Basic and Clinical Science Course (BCSC) Section 12. San Francisco: AAO; 2025. hlm. 76 (metamorfopsia atau distorsi penglihatan pada kelainan makula), hlm. 365 (perdarahan vitreus sebagai penyebab penurunan penglihatan mendadak; PDR sebagai penyebab tersering pada dewasa), hlm. 370 (floaters akibat darah atau kekeruhan vitreus).",
             "Salmon JF. Kanski's Clinical Ophthalmology: A Systematic Approach. 10th ed. Elsevier; 2025. ISBN 978-0-443-11099-3. hlm. 506–507 (pasien sering tidak menyadari retinopatinya)."
           ],
-          "audio": "/content/drive-retinopati/assets/audio-neural/modul2-p6.mp3"
+          "audio": "/content/drive-retinopati/assets/audio-bian/modul2-p6.mp3"
         },
         {
           "id": "modul2-p7",
@@ -764,42 +764,42 @@
               "title": "Durasi diabetes",
               "body": "Makin lama DM, makin tinggi risiko.",
               "narration": "Pertama, durasi diabetes. Makin lama pasien menderita diabetes semakin tinggi risiko mengalami kerusakan mikrovaskular retina.",
-              "cue": 9.9
+              "cue": 7.9
             },
             {
               "image": "/content/drive-retinopati/assets/slide17_29.png",
               "title": "Kontrol glikemik",
               "body": "HbA1c tinggi menaikkan risiko.",
               "narration": "Kedua, kontrol glikemik. Semakin tinggi kadar HbA1c meningkatkan risiko terjadinya retinopati diabetika dan progresifitasnya.",
-              "cue": 20.2
+              "cue": 16.9
             },
             {
               "image": "/content/drive-retinopati/assets/slide17_30.png",
               "title": "Hipertensi",
               "body": "Memperburuk mikrovaskuler retina.",
               "narration": "Ketiga, hipertensi. Tekanan darah tinggi memperberat kerusakan mikrovaskular retina dan mempercepat kebocoran plasma.",
-              "cue": 30.5
+              "cue": 26.5
             },
             {
               "image": "/content/drive-retinopati/assets/slide17_31.png",
               "title": "Dislipidemia",
               "body": "Memicu eksudat keras retina.",
               "narration": "Keempat, dislipidemia. Kondisi dislipidemia berhubungan dengan pembentukan eksudat keras atau hard exudate di retina dan meningkatkan risiko penurunan penglihatan akibat edema makula.",
-              "cue": 40.1
+              "cue": 34.6
             },
             {
               "image": "/content/drive-retinopati/assets/slide17_32.png",
               "title": "Kehamilan",
               "body": "Mempercepat progresi RD.",
               "narration": "Kelima, kehamilan. Perubahan hormonal saat masa kehamilan pada pasien yang sebelumnya sudah menderita diabetes dapat mempercepat progresifitas retinopati diabetika.",
-              "cue": 55.0
+              "cue": 46.9
             },
             {
               "image": "/content/drive-retinopati/assets/slide17_33.png",
               "title": "Faktor genetik",
               "body": "Riwayat keluarga menambah risiko.",
               "narration": "Terakhir, faktor genetik. Adanya riwayat keluarga dengan komplikasi mikrovaskular serupa meningkatkan kerentanan terjadinya retinopati diabetika.",
-              "cue": 68.4
+              "cue": 57.7
             }
           ],
           "references": [
@@ -812,7 +812,7 @@
             "Chew EY, Mills JL, Metzger BE, et al. Metabolic control and progression of retinopathy: the Diabetes in Early Pregnancy Study. Diabetes Care. 1995;18(5):631–637. doi:10.2337/diacare.18.5.631"
           ],
           "abbreviations": ["DM, diabetes melitus", "HbA1c, hemoglobin A1c", "RD, retinopati diabetika"],
-          "audio": "/content/drive-retinopati/assets/audio-neural/modul2-p7.mp3"
+          "audio": "/content/drive-retinopati/assets/audio-bian/modul2-p7.mp3"
         },
         {
           "id": "modul2-p8",
@@ -911,7 +911,7 @@
             "WHO Regional Office for Europe. Diabetic retinopathy screening: a short guide. Increase effectiveness, maximize benefits and minimize harm. Copenhagen: WHO Regional Office for Europe; 2020. ISBN 978-92-890-5532-1. hlm. 7 (tujuan skrining RD pada penyandang DM yang asimtomatik; pasien dengan gejala dikelola di layanan mata, bukan melalui program skrining)."
           ],
           "abbreviations": ["WHO, World Health Organization"],
-          "audio": "/content/drive-retinopati/assets/audio-neural/modul3-p2.mp3"
+          "audio": "/content/drive-retinopati/assets/audio-bian/modul3-p2.mp3"
         },
         {
           "id": "modul3-p3",
@@ -928,7 +928,7 @@
             "Salmon JF. Kanski's Clinical Ophthalmology: A Systematic Approach. 10th ed. Elsevier; 2025. ISBN 978-0-443-11099-3. hlm. 507 (skrining retina teratur menurunkan risiko kehilangan penglihatan berat)."
           ],
           "abbreviations": ["PDR, proliferative diabetic retinopathy", "RD, retinopati diabetika"],
-          "audio": "/content/drive-retinopati/assets/audio-neural/modul3-p3.mp3"
+          "audio": "/content/drive-retinopati/assets/audio-bian/modul3-p3.mp3"
         },
         {
           "id": "modul3-p4",
@@ -949,7 +949,7 @@
             "VEGF, vascular endothelial growth factor",
             "WHO, World Health Organization"
           ],
-          "audio": "/content/drive-retinopati/assets/audio-neural/modul3-p4.mp3",
+          "audio": "/content/drive-retinopati/assets/audio-bian/modul3-p4.mp3",
           "image": "/content/drive-retinopati/assets/v53_slide21.webp"
         },
         {
@@ -968,7 +968,7 @@
             "American Academy of Ophthalmology (AAO). AAO 12 Retina and Vitreous (2025-2026). Basic and Clinical Science Course (BCSC) Section 12. San Francisco: AAO; 2025. hlm. 104 (telemedisin dan kecerdasan buatan untuk skrining RD).",
             "Sadikin IS, Lestari YD, Victor AA. The role of cadre in the community on diabetic retinopathy management and its challenges in low-middle income countries: a scoping review. BMC Public Health. 2024;24:177. doi:10.1186/s12889-024-17652-5"
           ],
-          "audio": "/content/drive-retinopati/assets/audio-neural/modul3-p5.mp3",
+          "audio": "/content/drive-retinopati/assets/audio-bian/modul3-p5.mp3",
           "abbreviations": ["AI, artificial intelligence"]
         },
         {
@@ -995,7 +995,7 @@
             "Primary Care and Eye Health (Med Learning Group). Screening and diagnosing DR [internet]. Tersedia di: https://pcp.vision-relief.com/educational-resources/screening-and-diagnosing-dr/ (diakses Oktober 2026) (sumber tabel “Recommended Frequency of Dilated Eye Exams for Patients with Diabetes” yang diadaptasi ke dalam bahasa Indonesia; tabel asli merujuk AAO PPP Diabetic Retinopathy 2025)."
           ],
           "abbreviations": ["AAO, American Academy of Ophthalmology", "DM, diabetes mellitus"],
-          "audio": "/content/drive-retinopati/assets/audio-neural/modul3-p6.mp3"
+          "audio": "/content/drive-retinopati/assets/audio-bian/modul3-p6.mp3"
         },
         {
           "id": "modul3-p7",
@@ -1041,7 +1041,7 @@
             "RD, retinopati diabetika",
             "VEGF, vascular endothelial growth factor"
           ],
-          "audio": "/content/drive-retinopati/assets/audio-neural/modul3-p7.mp3"
+          "audio": "/content/drive-retinopati/assets/audio-bian/modul3-p7.mp3"
         },
         {
           "id": "modul3-p8",
@@ -1061,7 +1061,7 @@
             "PNPK, Pedoman Nasional Pelayanan Kedokteran",
             "RD, retinopati diabetika"
           ],
-          "audio": "/content/drive-retinopati/assets/audio-neural/modul3-p8.mp3",
+          "audio": "/content/drive-retinopati/assets/audio-bian/modul3-p8.mp3",
           "image": "/content/drive-retinopati/assets/v53_slide25.webp"
         },
         {
@@ -1071,7 +1071,7 @@
           "kicker": "MODUL 1 SELESAI",
           "title": "Terima Kasih",
           "transcript": "Selamat, Anda telah menyelesaikan Modul 1, Pengenalan Diabetes dan Retinopati Diabetika. Selanjutnya, silakan mengerjakan soal evaluasi berikut untuk menilai pemahaman Anda terhadap materi yang telah dibahas.",
-          "audio": "/content/drive-retinopati/assets/audio-neural/modul3-p9.mp3"
+          "audio": "/content/drive-retinopati/assets/audio-bian/modul3-p9.mp3"
         }
       ]
     },
@@ -1280,7 +1280,7 @@
             "WHO Regional Office for Europe. Diabetic retinopathy screening: a short guide. Increase effectiveness, maximize benefits and minimize harm (WHO short guide 2020). Copenhagen: WHO Regional Office for Europe; 2020. ISBN 978-92-890-5532-1. hlm. 34 (komponen pemeriksaan pada skrining: tajam penglihatan, pemeriksaan retina dengan dilatasi, dan pedoman bila retina tidak dapat difoto)."
           ],
           "abbreviations": ["DRIVE, Diabetic Retinopathy Initiative"],
-          "audio": "/content/drive-retinopati/assets/audio-neural/m2-s2.mp3"
+          "audio": "/content/drive-retinopati/assets/audio-bian/m2-s2.mp3"
         },
         {
           "id": "m2-s3",
@@ -1313,7 +1313,7 @@
             "Kementerian Kesehatan RI. Keputusan Menteri Kesehatan Nomor HK.01.07/MENKES/1914/2023 tentang Pedoman Nasional Pelayanan Kedokteran (PNPK) Tata Laksana Retinopati Diabetika. Jakarta: Kemenkes RI; 2023. hlm. 15–17 (anamnesis, gejala klinis, pemeriksaan awal, foto fundus, dan OCT)."
           ],
           "abbreviations": ["DM, diabetes mellitus", "IMT, indeks massa tubuh"],
-          "audio": "/content/drive-retinopati/assets/audio-neural/m2-s3.mp3"
+          "audio": "/content/drive-retinopati/assets/audio-bian/m2-s3.mp3"
         }
       ]
     },
@@ -1329,7 +1329,7 @@
           "kicker": "BAB 1",
           "title": "PEMERIKSAAN TAJAM PENGLIHATAN (VISUS)",
           "transcript": "Bab satu, Pemeriksaan Tajam Penglihatan atau Visus",
-          "audio": "/content/drive-retinopati/assets/audio-neural/m2-s4.mp3"
+          "audio": "/content/drive-retinopati/assets/audio-bian/m2-s4.mp3"
         },
         {
           "id": "m2-s5",
@@ -1401,7 +1401,7 @@
             "Salmon JF. Kanski's Clinical Ophthalmology: A Systematic Approach. 10th ed. Elsevier; 2025. ISBN 978-0-443-11099-3. hlm. 2 (pinhole mengompensasi efek kelainan refraksi).",
             "Allen RC, Harper RA, eds. Basic Ophthalmology: Essentials for Medical Students. 10th ed. San Francisco: American Academy of Ophthalmology; 2016. ISBN 978-1-61525-804-8. Bab 1 The Eye Examination (pinhole memperkecil apertur pupil dan mengurangi kabur akibat kelainan refraksi)."
           ],
-          "audio": "/content/drive-retinopati/assets/audio-neural/m2-s6-v2.mp3"
+          "audio": "/content/drive-retinopati/assets/audio-bian/m2-s6.mp3"
         },
         {
           "id": "m2-latihan-visus",
@@ -1463,7 +1463,7 @@
           "kicker": "BAB 2",
           "title": "PEMERIKSAAN SEGMEN ANTERIOR",
           "transcript": "Bab dua, Pemeriksaan Segmen Anterior",
-          "audio": "/content/drive-retinopati/assets/audio-neural/m2-s7.mp3"
+          "audio": "/content/drive-retinopati/assets/audio-bian/m2-s7.mp3"
         },
         {
           "id": "m2-s8",
@@ -1499,7 +1499,7 @@
             "Blomquist PH, executive ed. Practical Ophthalmology: A Manual for Beginning Residents. 8th ed. San Francisco: American Academy of Ophthalmology; 2021. ISBN 978-1-68104-405-7. hlm. 108–109 (pemeriksaan pupil dan refleks cahaya), hlm. 137 (Tabel 9-1: kegunaan penlight dalam pemeriksaan eksternal).",
             "Kang K, Rosenblatt M. Clinical examination and diagnostic testing. In: Albert DM, Miller JW, Azar DT, Young LH, eds. Albert and Jakobiec's Principles and Practice of Ophthalmology. 4th ed. Cham: Springer; 2022. ISBN 978-3-030-42633-0. hlm. 106 (penlight examination pada pemeriksaan segmen anterior)."
           ],
-          "audio": "/content/drive-retinopati/assets/audio-neural/m2-s8.mp3"
+          "audio": "/content/drive-retinopati/assets/audio-bian/m2-s8.mp3"
         },
         {
           "id": "m2-s9",
@@ -1517,7 +1517,7 @@
             "Allen RC, Harper RA, eds. Basic Ophthalmology: Essentials for Medical Students. 10th ed. San Francisco: American Academy of Ophthalmology; 2016. ISBN 978-1-61525-804-8. Bab 1 The Eye Examination (penlight membantu inspeksi kornea dan iris).",
             "Blomquist PH, executive ed. Practical Ophthalmology: A Manual for Beginning Residents. 8th ed. San Francisco: American Academy of Ophthalmology; 2021. ISBN 978-1-68104-405-7. hlm. 137 (Tabel 9-1: alat pemeriksaan eksternal)."
           ],
-          "audio": "/content/drive-retinopati/assets/audio-neural/m2-s9.mp3"
+          "audio": "/content/drive-retinopati/assets/audio-bian/m2-s9.mp3"
         },
         {
           "id": "m2-s10",
@@ -1533,7 +1533,7 @@
             "Allen RC, Harper RA, eds. Basic Ophthalmology: Essentials for Medical Students. 10th ed. San Francisco: American Academy of Ophthalmology; 2016. ISBN 978-1-61525-804-8. Bab 1 The Eye Examination (penlight membantu inspeksi kornea dan iris).",
             "Blomquist PH, executive ed. Practical Ophthalmology: A Manual for Beginning Residents. 8th ed. San Francisco: American Academy of Ophthalmology; 2021. ISBN 978-1-68104-405-7. hlm. 137 (Tabel 9-1: alat pemeriksaan eksternal)."
           ],
-          "audio": "/content/drive-retinopati/assets/audio-neural/m2-s10.mp3"
+          "audio": "/content/drive-retinopati/assets/audio-bian/m2-s10.mp3"
         },
         {
           "id": "m2-s11",
@@ -1564,7 +1564,7 @@
             "Blomquist PH, executive ed. Practical Ophthalmology: A Manual for Beginning Residents. 8th ed. San Francisco: American Academy of Ophthalmology; 2021. ISBN 978-1-68104-405-7. hlm. 137 (Tabel 9-1: alat pemeriksaan eksternal)."
           ],
           "abbreviations": ["BMD, bilik mata depan"],
-          "audio": "/content/drive-retinopati/assets/audio-neural/m2-s11.mp3"
+          "audio": "/content/drive-retinopati/assets/audio-bian/m2-s11.mp3"
         }
       ]
     },
@@ -1580,7 +1580,7 @@
           "kicker": "BAB 3",
           "title": "PEMERIKSAAN SEGMEN POSTERIOR",
           "transcript": "Bab tiga, Pemeriksaan Segmen Posterior",
-          "audio": "/content/drive-retinopati/assets/audio-neural/m2-s12.mp3"
+          "audio": "/content/drive-retinopati/assets/audio-bian/m2-s12.mp3"
         },
         {
           "id": "m2-s13",
@@ -1623,7 +1623,7 @@
             "Salmon JF. Kanski's Clinical Ophthalmology: A Systematic Approach. 10th ed. Elsevier; 2025. ISBN 978-0-443-11099-3. hlm. 21–23 (teknik oftalmoskopi; struktur fundus)."
           ],
           "abbreviations": ["OD, oculi dextra", "OS, oculi sinistra"],
-          "audio": "/content/drive-retinopati/assets/audio-neural/m2-s13.mp3"
+          "audio": "/content/drive-retinopati/assets/audio-bian/m2-s13.mp3"
         },
         {
           "id": "m2-s14",
@@ -1656,7 +1656,7 @@
             "American Academy of Ophthalmology (AAO). AAO 12 Retina and Vitreous (2025-2026). Basic and Clinical Science Course (BCSC) Section 12. San Francisco: AAO; 2025. hlm. 21–22 (pemeriksaan retina sentral dan perifer; oftalmoskopi direk dan indirek).",
             "Salmon JF. Kanski's Clinical Ophthalmology: A Systematic Approach. 10th ed. Elsevier; 2025. ISBN 978-0-443-11099-3. hlm. 21–23 (teknik oftalmoskopi; struktur fundus)."
           ],
-          "audio": "/content/drive-retinopati/assets/audio-neural/m2-s14.mp3"
+          "audio": "/content/drive-retinopati/assets/audio-bian/m2-s14.mp3"
         },
         {
           "id": "m2-s15",
@@ -1689,7 +1689,7 @@
             "WHO Regional Office for Europe. Diabetic retinopathy screening: a short guide. Increase effectiveness, maximize benefits and minimize harm (WHO short guide 2020). Copenhagen: WHO Regional Office for Europe; 2020. ISBN 978-92-890-5532-1. hlm. 16 (efek dilatasi dapat berlangsung 2–24 jam; pasien disarankan tidak menyetir setelah dilatasi)."
           ],
           "abbreviations": ["TIO, tekanan intraokular"],
-          "audio": "/content/drive-retinopati/assets/audio-neural/m2-s15.mp3"
+          "audio": "/content/drive-retinopati/assets/audio-bian/m2-s15.mp3"
         },
         {
           "id": "m2-s16",
@@ -1713,7 +1713,7 @@
             "Allen RC, Harper RA, eds. Basic Ophthalmology: Essentials for Medical Students. 10th ed. San Francisco: American Academy of Ophthalmology; 2016. ISBN 978-1-61525-804-8. Bab 10 Drugs and the Eye (langkah meneteskan obat mata topikal ke forniks konjungtiva bawah).",
             "Blomquist PH, executive ed. Practical Ophthalmology: A Manual for Beginning Residents. 8th ed. San Francisco: American Academy of Ophthalmology; 2021. ISBN 978-1-68104-405-7. hlm. 237 (memejamkan mata setelah ditetesi), hlm. 305 (Video 15-1: Instilling Eyedrops)."
           ],
-          "audio": "/content/drive-retinopati/assets/audio-neural/m2-s16.mp3"
+          "audio": "/content/drive-retinopati/assets/audio-bian/m2-s16.mp3"
         },
         {
           "id": "m2-s17",
@@ -1723,7 +1723,7 @@
           "title": "Terima Kasih",
           "body": "Modul 2 – Pemeriksaan Mata Dasar pada Skrining Retinopati Diabetika",
           "transcript": "Terima kasih telah mengikuti Modul 2, Pemeriksaan Mata Dasar pada Skrining Retinopati Diabetika. Selanjutnya, silakan mengerjakan soal evaluasi berikut untuk menilai pemahaman Anda terhadap materi yang telah dibahas.",
-          "audio": "/content/drive-retinopati/assets/audio-neural/m2-s17.mp3"
+          "audio": "/content/drive-retinopati/assets/audio-bian/m2-s17.mp3"
         }
       ]
     },
@@ -1907,7 +1907,7 @@
             "EMD, edema makula diabetika",
             "STDR, sight-threatening diabetic retinopathy"
           ],
-          "audio": "/content/drive-retinopati/assets/audio-neural/m3-s2.mp3"
+          "audio": "/content/drive-retinopati/assets/audio-bian/m3-s2.mp3"
         }
       ]
     },
@@ -1923,7 +1923,7 @@
           "kicker": "BAB 1",
           "title": "PENGENALAN FOTO FUNDUS",
           "transcript": "Bab satu, Pengenalan Foto Fundus",
-          "audio": "/content/drive-retinopati/assets/audio-neural/m3-s3.mp3"
+          "audio": "/content/drive-retinopati/assets/audio-bian/m3-s3.mp3"
         },
         {
           "id": "m3-kamera",
@@ -1937,19 +1937,19 @@
               "image": "/content/drive-retinopati/assets/m3_kamera_tabletop.webp",
               "title": "Kamera Fundus Tabletop",
               "body": "Stasioner, resolusi tertinggi (30°–200°), mobilitas rendah",
-              "cue": 15.4
+              "cue": 12.9
             },
             {
               "image": "/content/drive-retinopati/assets/m3_kamera_handheld.webp",
               "title": "Kamera Fundus Hand-held",
               "body": "Portabel (30–40°), mobilitas tinggi",
-              "cue": 36.3
+              "cue": 31.6
             },
             {
               "image": "/content/drive-retinopati/assets/m3_kamera_smartphone.webp",
               "title": "Kamera Fundus Berbasis Smartphone",
               "body": "Ekonomis (butuh lensa 20D), wajib dilatasi pupil, mobilitas tinggi",
-              "cue": 10.5
+              "cue": 47.3
             }
           ],
           "revealColumns": 3,
@@ -1960,7 +1960,7 @@
             "American Academy of Ophthalmology (AAO). AAO 3 Clinical Optics and Vision Rehabilitation (2025-2026). Basic and Clinical Science Course (BCSC) Section 3. San Francisco: AAO; 2025. hlm. 322–324 (kamera fundus dan scanning laser ophthalmoscope ultra-widefield hingga 200°).",
             "Haddock LJ, Kim DY, Mukai S. Simple, inexpensive technique for high-quality smartphone fundus photography in human and animal eyes. J Ophthalmol. 2013;2013:518479. doi:10.1155/2013/518479"
           ],
-          "audio": "/content/drive-retinopati/assets/audio-neural/m3-kamera-v53.mp3"
+          "audio": "/content/drive-retinopati/assets/audio-bian/m3-kamera.mp3"
         },
         {
           "id": "m3-s4",
@@ -1986,23 +1986,23 @@
             {
               "title": "Single-field",
               "texts": ["Satu bidang foto, berfokus pada makula saja atau diskus optikus saja."],
-              "cue": 5.8
+              "cue": 5.3
             },
             {
               "title": "Two-field",
               "texts": [
                 "Dua bidang foto sekaligus: makula dan diskus optikus. Standar yang direkomendasikan untuk skrining RD karena efisien."
               ],
-              "cue": 16.5
+              "cue": 15.4
             },
             {
               "title": "Seven-field",
               "texts": ["Tujuh bidang foto: standar baku emas yang menjangkau retina hingga area perifer."],
-              "cue": 36.5
+              "cue": 33.4
             }
           ],
           "revealColumns": 3,
-          "audio": "/content/drive-retinopati/assets/audio-neural/m3-s4.mp3"
+          "audio": "/content/drive-retinopati/assets/audio-bian/m3-s4.mp3"
         },
         {
           "id": "m3-s5",
@@ -2024,21 +2024,21 @@
               "y": 45.4,
               "label": "Papil saraf optik (diskus optikus)",
               "body": "Tempat berkumpulnya seluruh saraf retina yang keluar dari bola mata, sekaligus jalur keluar-masuk arteri dan vena retina. Papil normal berwarna merah muda cerah, bulat atau oval, dengan tepi tegas. Lekukan di bagian tengahnya disebut optic cup; cup:disc ratio normal berkisar 0,3–0,5.",
-              "audio": "/content/drive-retinopati/assets/audio-neural/m3-s5-1.mp3"
+              "audio": "/content/drive-retinopati/assets/audio-bian/m3-s5-1.mp3"
             },
             {
               "x": 47.6,
               "y": 43.7,
               "label": "Makula",
               "body": "Area bulat di bagian tengah retina yang menjadi pusat tajam penglihatan. Di pusatnya terdapat fovea, yang hanya berisi fotoreseptor kerucut, titik ketajaman visual tertinggi.",
-              "audio": "/content/drive-retinopati/assets/audio-neural/m3-s5-2.mp3"
+              "audio": "/content/drive-retinopati/assets/audio-bian/m3-s5-2.mp3"
             },
             {
               "x": 74.1,
               "y": 20.2,
               "label": "Pembuluh darah retina",
               "body": "Terdiri dari arteri dan vena. Arteri lebih kecil dan merah terang; vena berjalan berdampingan, lebih besar, dan lebih gelap. Rasio kaliber arteri:vena normal adalah 2:3.",
-              "audio": "/content/drive-retinopati/assets/audio-neural/m3-s5-3.mp3"
+              "audio": "/content/drive-retinopati/assets/audio-bian/m3-s5-3.mp3"
             }
           ],
           "compact": true
@@ -2069,25 +2069,25 @@
             {
               "title": "Fokus & ketajaman",
               "texts": ["Pembuluh darah tajam hingga cabang sekunder, tanpa blur akibat defocus atau gerakan."],
-              "cue": 7.3
+              "cue": 6.8
             },
             {
               "title": "Pencahayaan & kontras",
               "texts": [
                 "Tidak terlalu gelap atau terlalu terang, sehingga lesi kecil dapat dibedakan dari latar retina."
               ],
-              "cue": 19.3
+              "cue": 16.8
             },
             {
               "title": "Artefak minimal",
               "texts": [
                 "Bebas refleks cahaya, debu, lensa kotor, dan bayangan kelopak atau bulu mata. Media refrakta juga harus jernih."
               ],
-              "cue": 32.3
+              "cue": 27.4
             }
           ],
           "revealColumns": 3,
-          "audio": "/content/drive-retinopati/assets/audio-neural/m3-s6.mp3"
+          "audio": "/content/drive-retinopati/assets/audio-bian/m3-s6.mp3"
         },
         {
           "id": "m3-s7",
@@ -2112,31 +2112,31 @@
             {
               "image": "/content/drive-retinopati/assets/m3_s7_2.webp",
               "title": "(b) Tidak sentral",
-              "cue": 6.0
+              "cue": 5.9
             },
             {
               "image": "/content/drive-retinopati/assets/m3_s7_3.webp",
               "title": "(c) Overexposure",
-              "cue": 9.8
+              "cue": 9.7
             },
             {
               "image": "/content/drive-retinopati/assets/m3_s7_4.webp",
               "title": "(d) Underexposure",
-              "cue": 12.7
+              "cue": 12.6
             },
             {
               "image": "/content/drive-retinopati/assets/m3_s7_5.webp",
               "title": "(e) Artefak pantulan cahaya",
-              "cue": 15.6
+              "cue": 15.5
             },
             {
               "image": "/content/drive-retinopati/assets/m3_s7_6.webp",
               "title": "(f) Artefak bulu mata",
-              "cue": 17.0
+              "cue": 16.9
             }
           ],
           "revealColumns": 3,
-          "audio": "/content/drive-retinopati/assets/audio-neural/m3-s7.mp3"
+          "audio": "/content/drive-retinopati/assets/audio-bian/m3-s7.mp3"
         }
       ]
     },
@@ -2152,7 +2152,7 @@
           "kicker": "BAB 2",
           "title": "PENGENALAN LESI RETINOPATI DIABETIKA",
           "transcript": "Bab dua, Pengenalan Lesi Retinopati Diabetika",
-          "audio": "/content/drive-retinopati/assets/audio-neural/m3-s9.mp3"
+          "audio": "/content/drive-retinopati/assets/audio-bian/m3-s9.mp3"
         },
         {
           "id": "m3-s10",
@@ -2179,10 +2179,10 @@
             {
               "title": "Mengapa terjadi?",
               "texts": ["Dinding kapiler menggelembung (dilatasi sakular) akibat hilangnya perisit."],
-              "cue": 11.0
+              "cue": 10.4
             }
           ],
-          "audio": "/content/drive-retinopati/assets/audio-neural/m3-s10.mp3"
+          "audio": "/content/drive-retinopati/assets/audio-bian/m3-s10.mp3"
         },
         {
           "id": "m3-s11",
@@ -2203,7 +2203,7 @@
             {
               "title": "Dot",
               "texts": ["Bintik merah kecil.", "Berasal dari ruptur mikroaneurisma."],
-              "cue": 2.0
+              "cue": 2
             },
             {
               "title": "Blot",
@@ -2211,10 +2211,10 @@
                 "Bercak lebih luas, bentuk ireguler, tepi relatif kurang tegas.",
                 "Berasal dari ruptur pembuluh darah kapiler."
               ],
-              "cue": 11.7
+              "cue": 11.3
             }
           ],
-          "audio": "/content/drive-retinopati/assets/audio-neural/m3-s11.mp3"
+          "audio": "/content/drive-retinopati/assets/audio-bian/m3-s11.mp3"
         },
         {
           "id": "m3-s12",
@@ -2237,15 +2237,15 @@
               "texts": [
                 "Deposit kuning terang berbatas tegas: bintik kecil terpisah, plak konfluen, atau melingkar mengelilingi mikroaneurisma yang bocor (pola sirsinata)."
               ],
-              "cue": 1.1
+              "cue": 1.3
             },
             {
               "title": "Mengapa terjadi?",
               "texts": ["Deposit lipid dan lipoprotein akibat kebocoran kapiler."],
-              "cue": 23.0
+              "cue": 21
             }
           ],
-          "audio": "/content/drive-retinopati/assets/audio-neural/m3-s12.mp3"
+          "audio": "/content/drive-retinopati/assets/audio-bian/m3-s12.mp3"
         },
         {
           "id": "m3-s13",
@@ -2267,15 +2267,15 @@
             {
               "title": "Seperti apa tampaknya?",
               "texts": ["Bercak bulat atau oval putih-keabuan, bertekstur halus, tepi kabur."],
-              "cue": 1.2
+              "cue": 1
             },
             {
               "title": "Mengapa terjadi?",
               "texts": ["Menggambarkan iskemia fokal dan infark pada lapisan serabut saraf retina."],
-              "cue": 16.4
+              "cue": 15.5
             }
           ],
-          "audio": "/content/drive-retinopati/assets/audio-neural/m3-s13.mp3"
+          "audio": "/content/drive-retinopati/assets/audio-bian/m3-s13.mp3"
         },
         {
           "id": "m3-s14",
@@ -2302,17 +2302,17 @@
             {
               "title": "Seperti apa tampaknya?",
               "texts": ["Segmen pembuluh darah halus, berkelok-kelok mendatar mengikuti bidang retina."],
-              "cue": 3.0
+              "cue": 3.5
             },
             {
               "title": "Mengapa terjadi?",
               "texts": [
                 "Kapiler mengalami dilatasi hipertrofik dan adaptasi struktural untuk mengalirkan darah dari arteriol ke venula, melewati zona kapiler yang tersumbat."
               ],
-              "cue": 13.8
+              "cue": 13.6
             }
           ],
-          "audio": "/content/drive-retinopati/assets/audio-neural/m3-s14.mp3"
+          "audio": "/content/drive-retinopati/assets/audio-bian/m3-s14.mp3"
         },
         {
           "id": "m3-s15",
@@ -2336,17 +2336,17 @@
               "texts": [
                 "Segmen vena menyempit lalu menggelembung secara bergantian (beaded appearance) pada cabang-cabang vena retina utama."
               ],
-              "cue": 1.1
+              "cue": 1
             },
             {
               "title": "Mengapa terjadi?",
               "texts": [
                 "Dinding vena melemah akibat hilangnya perisit dan sel otot vaskular secara fokal, berselingan dengan segmen yang masih rigid."
               ],
-              "cue": 14.9
+              "cue": 14.3
             }
           ],
-          "audio": "/content/drive-retinopati/assets/audio-neural/m3-s15.mp3"
+          "audio": "/content/drive-retinopati/assets/audio-bian/m3-s15.mp3"
         },
         {
           "id": "m3-s16",
@@ -2374,23 +2374,23 @@
               "texts": [
                 "Anyaman vaskular halus dan ireguler seperti renda, di atas papil saraf optik, dalam batas 1 diameter papil dari tepi diskus."
               ],
-              "cue": 2.5
+              "cue": 2.6
             },
             {
               "title": "Mengapa terjadi?",
               "texts": [
                 "Pembuluh darah baru abnormal tumbuh akibat peningkatan sitokin proangiogenik, terutama VEGF, sebagai respons iskemia retina yang luas."
               ],
-              "cue": 19.5
+              "cue": 18.9
             },
             {
               "title": "Perlu diingat",
               "texts": ["NVD adalah lesi patognomonis retinopati diabetika proliferatif (PDR)."],
-              "cue": 35.7
+              "cue": 34.2
             }
           ],
           "revealColumns": 3,
-          "audio": "/content/drive-retinopati/assets/audio-neural/m3-s16.mp3"
+          "audio": "/content/drive-retinopati/assets/audio-bian/m3-s16.mp3"
         },
         {
           "id": "m3-s17",
@@ -2424,16 +2424,16 @@
               "texts": [
                 "Pembuluh darah baru abnormal tumbuh akibat peningkatan sitokin proangiogenik, terutama VEGF, sebagai respons iskemia retina yang luas."
               ],
-              "cue": 14.6
+              "cue": 14.1
             },
             {
               "title": "Perlu diingat",
               "texts": ["NVE dan NVD adalah lesi patognomonis retinopati diabetika proliferatif (PDR)."],
-              "cue": 33.1
+              "cue": 31.5
             }
           ],
           "revealColumns": 3,
-          "audio": "/content/drive-retinopati/assets/audio-neural/m3-s17.mp3"
+          "audio": "/content/drive-retinopati/assets/audio-bian/m3-s17.mp3"
         },
         {
           "id": "m3-s18",
@@ -2454,15 +2454,15 @@
             {
               "title": "Seperti apa tampaknya?",
               "texts": ["Akumulasi darah berbatas tegas di permukaan retina yang menutupi pembuluh darah di bawahnya."],
-              "cue": 1.7
+              "cue": 1.4
             },
             {
               "title": "Mengapa terjadi?",
               "texts": ["Neovaskular pecah, lalu darah terakumulasi di antara permukaan retina dan badan vitreus."],
-              "cue": 14.2
+              "cue": 13.3
             }
           ],
-          "audio": "/content/drive-retinopati/assets/audio-neural/m3-s18.mp3"
+          "audio": "/content/drive-retinopati/assets/audio-bian/m3-s18.mp3"
         },
         {
           "id": "m3-s19",
@@ -2484,15 +2484,15 @@
             {
               "title": "Seperti apa tampaknya?",
               "texts": ["Darah menyebar di rongga vitreus sehingga gambaran retina menjadi kabur."],
-              "cue": 1.6
+              "cue": 1.3
             },
             {
               "title": "Mengapa terjadi?",
               "texts": ["Neovaskular yang sudah menembus badan vitreus pecah."],
-              "cue": 12.3
+              "cue": 11.2
             }
           ],
-          "audio": "/content/drive-retinopati/assets/audio-neural/m3-s19.mp3"
+          "audio": "/content/drive-retinopati/assets/audio-bian/m3-s19.mp3"
         },
         {
           "id": "m3-s20",
@@ -2515,15 +2515,15 @@
               "texts": [
                 "Jaringan semi-transparan hingga putih-keabuan, dari anyaman dengan vaskular aktif sampai lempeng fibrotik avaskular yang kaku dan tebal."
               ],
-              "cue": 1.6
+              "cue": 1.7
             },
             {
               "title": "Mengapa terjadi?",
               "texts": ["Jaringan neovaskular mengalami regresi, lalu berubah menjadi jaringan fibrotik."],
-              "cue": 25.3
+              "cue": 25
             }
           ],
-          "audio": "/content/drive-retinopati/assets/audio-neural/m3-s20.mp3"
+          "audio": "/content/drive-retinopati/assets/audio-bian/m3-s20.mp3"
         },
         {
           "id": "m3-s21",
@@ -2546,15 +2546,15 @@
               "texts": [
                 "Retina terangkat ke arah kavum vitreus dan tampak tegang, dengan jaringan fibrotik dan tarikan pembuluh darah di permukaannya."
               ],
-              "cue": 1.9
+              "cue": 2.4
             },
             {
               "title": "Mengapa terjadi?",
               "texts": ["Membran fibrovaskular yang kontraktil menarik lapisan retina secara mekanis."],
-              "cue": 20.6
+              "cue": 19.8
             }
           ],
-          "audio": "/content/drive-retinopati/assets/audio-neural/m3-s21.mp3"
+          "audio": "/content/drive-retinopati/assets/audio-bian/m3-s21.mp3"
         },
         {
           "id": "m3-latihan-lesi",
@@ -2611,7 +2611,7 @@
           "kicker": "BAB 3",
           "title": "GRADING RETINOPATI DIABETIKA",
           "transcript": "Bab tiga, Grading Retinopati Diabetika",
-          "audio": "/content/drive-retinopati/assets/audio-neural/m3-s22.mp3"
+          "audio": "/content/drive-retinopati/assets/audio-bian/m3-s22.mp3"
         },
         {
           "id": "m3-s23",
@@ -2638,7 +2638,7 @@
             "RD, retinopati diabetika"
           ],
           "body": "Derajat keparahan retinopati diabetika berdasarkan temuan pada oftalmoskopi dilatasi.",
-          "audio": "/content/drive-retinopati/assets/audio-neural/m3-s23.mp3",
+          "audio": "/content/drive-retinopati/assets/audio-bian/m3-s23.mp3",
           "table": {
             "head": ["Derajat Keparahan (Grading)", "Temuan pada Oftalmoskopi Dilatasi"],
             "rows": [
@@ -2673,7 +2673,7 @@
               "cue": 0
             }
           ],
-          "audio": "/content/drive-retinopati/assets/audio-neural/m3-s24.mp3"
+          "audio": "/content/drive-retinopati/assets/audio-bian/m3-s24.mp3"
         },
         {
           "id": "m3-s25",
@@ -2703,7 +2703,7 @@
               "cue": 0
             }
           ],
-          "audio": "/content/drive-retinopati/assets/audio-neural/m3-s25.mp3"
+          "audio": "/content/drive-retinopati/assets/audio-bian/m3-s25.mp3"
         },
         {
           "id": "m3-s26",
@@ -2733,7 +2733,7 @@
               "cue": 0
             }
           ],
-          "audio": "/content/drive-retinopati/assets/audio-neural/m3-s26.mp3"
+          "audio": "/content/drive-retinopati/assets/audio-bian/m3-s26.mp3"
         },
         {
           "id": "m3-s27",
@@ -2761,21 +2761,21 @@
             {
               "title": "4 kuadran",
               "texts": ["Perdarahan banyak di 4 kuadran (>20 perdarahan intraretina)."],
-              "cue": 13.7
+              "cue": 12.8
             },
             {
               "title": "2 kuadran",
               "texts": ["Venous beading jelas pada minimal 2 kuadran."],
-              "cue": 16.9
+              "cue": 15.9
             },
             {
               "title": "1 kuadran",
               "texts": ["IRMA pada minimal 1 kuadran."],
-              "cue": 21.6
+              "cue": 20.2
             }
           ],
           "revealColumns": 3,
-          "audio": "/content/drive-retinopati/assets/audio-neural/m3-s27.mp3"
+          "audio": "/content/drive-retinopati/assets/audio-bian/m3-s27.mp3"
         },
         {
           "id": "m3-s28",
@@ -2804,21 +2804,21 @@
             {
               "title": "Neovaskularisasi",
               "texts": ["NVD atau NVE."],
-              "cue": 8.8
+              "cue": 7.7
             },
             {
               "title": "Perdarahan",
               "texts": ["Perdarahan preretina atau vitreus."],
-              "cue": 13.1
+              "cue": 11.7
             },
             {
               "title": "Ablasio retina traksional",
               "texts": ["Retina tertarik oleh jaringan fibrovaskular."],
-              "cue": 15.9
+              "cue": 14.5
             }
           ],
           "revealColumns": 3,
-          "audio": "/content/drive-retinopati/assets/audio-neural/m3-s28.mp3"
+          "audio": "/content/drive-retinopati/assets/audio-bian/m3-s28.mp3"
         }
       ]
     },
@@ -2835,7 +2835,7 @@
           "title": "EDEMA MAKULA DIABETIKA (EMD)",
           "transcript": "Bab empat, Edema Makula Diabetika",
           "abbreviations": ["EMD, edema makula diabetika"],
-          "audio": "/content/drive-retinopati/assets/audio-neural/m3-s29.mp3"
+          "audio": "/content/drive-retinopati/assets/audio-bian/m3-s29.mp3"
         },
         {
           "id": "m3-s30",
@@ -2870,15 +2870,15 @@
             {
               "title": "Tandanya",
               "texts": ["Eksudat keras atau penebalan retina dalam jarak 1 diameter diskus (DD) dari fovea."],
-              "cue": 8.0
+              "cue": 7.7
             },
             {
               "title": "Perlu diingat",
               "texts": ["EMD dapat ditemukan pada seluruh derajat keparahan RD, baik NPDR maupun PDR."],
-              "cue": 15.5
+              "cue": 14.1
             }
           ],
-          "audio": "/content/drive-retinopati/assets/audio-neural/m3-s30.mp3"
+          "audio": "/content/drive-retinopati/assets/audio-bian/m3-s30.mp3"
         }
       ]
     },
@@ -2895,7 +2895,7 @@
           "title": "SIGHT-THREATENING DIABETIC RETINOPATHY (STDR)",
           "transcript": "Bab lima, Sight-threatening Diabetic Retinopathy",
           "abbreviations": ["STDR, sight-threatening diabetic retinopathy"],
-          "audio": "/content/drive-retinopati/assets/audio-neural/m3-s31.mp3"
+          "audio": "/content/drive-retinopati/assets/audio-bian/m3-s31.mp3"
         },
         {
           "id": "m3-s32",
@@ -2920,22 +2920,22 @@
             {
               "image": "/content/drive-retinopati/assets/m3_s32_1.webp",
               "title": "NPDR Berat",
-              "cue": 22.6
+              "cue": 23.3
             },
             {
               "image": "/content/drive-retinopati/assets/m3_s32_2.webp",
               "title": "PDR",
-              "cue": 26.6
+              "cue": 24.8
             },
             {
               "image": "/content/drive-retinopati/assets/m3_s32_3.webp",
               "title": "EMD",
               "body": "Dengan RD derajat apa pun",
-              "cue": 27.3
+              "cue": 26.3
             }
           ],
           "revealColumns": 3,
-          "audio": "/content/drive-retinopati/assets/audio-neural/m3-s32.mp3"
+          "audio": "/content/drive-retinopati/assets/audio-bian/m3-s32.mp3"
         }
       ]
     },
@@ -2951,7 +2951,7 @@
           "kicker": "BAB 6",
           "title": "KELAINAN RETINA LAIN",
           "transcript": "Bab enam, Kelainan Retina Lain",
-          "audio": "/content/drive-retinopati/assets/audio-neural/m3-s33.mp3"
+          "audio": "/content/drive-retinopati/assets/audio-bian/m3-s33.mp3"
         },
         {
           "id": "m3-s34",
@@ -2971,16 +2971,16 @@
               "image": "/content/drive-retinopati/assets/m3_s34_1.webp",
               "title": "CRVO (Oklusi Vena Retina Sentral)",
               "body": "Vena melebar dan berkelok, perdarahan retina luas di keempat kuadran.",
-              "cue": 22.0
+              "cue": 19
             },
             {
               "image": "/content/drive-retinopati/assets/m3_s34_2.webp",
               "title": "BRVO (Oklusi Cabang Vena Retina)",
               "body": "Serupa CRVO, tetapi terbatas pada area vena yang tersumbat.",
-              "cue": 32.7
+              "cue": 28.7
             }
           ],
-          "audio": "/content/drive-retinopati/assets/audio-neural/m3-s34-v53.mp3"
+          "audio": "/content/drive-retinopati/assets/audio-bian/m3-s34.mp3"
         },
         {
           "id": "m3-s35",
@@ -3006,10 +3006,10 @@
               "image": "/content/drive-retinopati/assets/m3_s35_2.webp",
               "title": "BRAO (Oklusi Arteri Retina Cabang)",
               "body": "Retina pucat hanya pada cabang arteri yang tersumbat.",
-              "cue": 11.8
+              "cue": 10.9
             }
           ],
-          "audio": "/content/drive-retinopati/assets/audio-neural/m3-s35-v53.mp3"
+          "audio": "/content/drive-retinopati/assets/audio-bian/m3-s35.mp3"
         },
         {
           "id": "m3-s36",
@@ -3034,17 +3034,17 @@
               "image": "/content/drive-retinopati/assets/m3_s36_2.webp",
               "title": "Wet AMD",
               "body": "Perdarahan disertai eksudat di makula, biasanya pada pasien di atas 60 tahun.",
-              "cue": 13.3
+              "cue": 12.5
             },
             {
               "image": "/content/drive-retinopati/assets/m3_s36_3.webp",
               "title": "Lubang Makula (Macular Hole)",
               "body": "Bulatan merah gelap berbatas tegas di pusat makula.",
-              "cue": 28.4
+              "cue": 26.1
             }
           ],
           "revealColumns": 3,
-          "audio": "/content/drive-retinopati/assets/audio-neural/m3-s36-v53.mp3"
+          "audio": "/content/drive-retinopati/assets/audio-bian/m3-s36.mp3"
         },
         {
           "id": "m3-s37",
@@ -3068,17 +3068,17 @@
               "image": "/content/drive-retinopati/assets/m3_s37_2.webp",
               "title": "Korioretinitis Toksoplasma",
               "body": "Fokus putih kekuningan dengan peradangan vitreus: headlight in the fog.",
-              "cue": 9.7
+              "cue": 8.9
             },
             {
               "image": "/content/drive-retinopati/assets/m3_s37_3.webp",
               "title": "Sikatrik Makula",
               "body": "Jaringan parut atau fibrosis pada makula.",
-              "cue": 20.1
+              "cue": 18
             }
           ],
           "revealColumns": 3,
-          "audio": "/content/drive-retinopati/assets/audio-neural/m3-s37.mp3"
+          "audio": "/content/drive-retinopati/assets/audio-bian/m3-s37.mp3"
         },
         {
           "id": "m3-s38",
@@ -3102,10 +3102,10 @@
               "image": "/content/drive-retinopati/assets/m3_s38_2.webp",
               "title": "Glaukoma",
               "body": "Cup:disc ratio meningkat, nasalisasi pembuluh darah di area papil, cekungan papil membesar.",
-              "cue": 9.2
+              "cue": 8
             }
           ],
-          "audio": "/content/drive-retinopati/assets/audio-neural/m3-s38.mp3"
+          "audio": "/content/drive-retinopati/assets/audio-bian/m3-s38.mp3"
         }
       ]
     },
@@ -3121,7 +3121,7 @@
           "kicker": "BAB 7",
           "title": "KRITERIA RUJUKAN RETINOPATI DIABETIKA",
           "transcript": "Bab tujuh, Kriteria Rujukan Retinopati Diabetika",
-          "audio": "/content/drive-retinopati/assets/audio-neural/m3-s39.mp3"
+          "audio": "/content/drive-retinopati/assets/audio-bian/m3-s39.mp3"
         },
         {
           "id": "m3-s40",
@@ -3165,7 +3165,7 @@
             "STDR, sight-threatening diabetic retinopathy"
           ],
           "body": "Inilah kesimpulan skrining: hasil foto fundus menentukan apakah pasien cukup diobservasi atau perlu dirujuk ke dokter spesialis mata.",
-          "audio": "/content/drive-retinopati/assets/audio-neural/m3-s40.mp3"
+          "audio": "/content/drive-retinopati/assets/audio-bian/m3-s40.mp3"
         },
         {
           "id": "m3-s41",
@@ -3174,7 +3174,7 @@
           "kicker": "MODUL 3 SELESAI",
           "title": "Terima Kasih",
           "transcript": "Selamat Anda telah menyelesaikan Modul 3, Penilaian Derajat Keparahan atau Grading Retinopati Diabetika. Selanjutnya, silakan mengerjakan soal evaluasi berikut untuk menilai pemahaman Anda terhadap materi yang telah dibahas.",
-          "audio": "/content/drive-retinopati/assets/audio-neural/m3-s41.mp3"
+          "audio": "/content/drive-retinopati/assets/audio-bian/m3-s41.mp3"
         }
       ]
     },
@@ -3354,7 +3354,7 @@
             "American Academy of Ophthalmology (AAO). AAO 12 Retina and Vitreous (2025-2026). Basic and Clinical Science Course (BCSC) Section 12. San Francisco: AAO; 2025. hlm. 105 (Tabel 5-2: interval pemeriksaan berdasarkan derajat RD)."
           ],
           "abbreviations": ["DRIVE, Diabetic Retinopathy Initiative"],
-          "audio": "/content/drive-retinopati/assets/audio-neural/modul4-p1-v53.mp3"
+          "audio": "/content/drive-retinopati/assets/audio-bian/modul4-p1.mp3"
         },
         {
           "id": "modul4-p1b",
@@ -3375,7 +3375,7 @@
           ],
           "intro": "Tidak ada batasan waktu dalam mengerjakan simulasi ini.",
           "transcript": "Pada bagian ini, terdapat dua level simulasi grading retinopati diabetika.\nPada level satu, Anda diminta untuk membedakan foto fundus normal atau dengan kelainan retinopati diabetika.\nPada level dua, Anda diminta untuk menentukan foto fundus dengan keputusan observasi berkala atau rujuk ke dokter spesialis mata.\nTidak ada batasan waktu dalam mengerjakan simulasi ini.",
-          "audio": "/content/drive-retinopati/assets/audio-neural/modul4-p1b-v53.mp3"
+          "audio": "/content/drive-retinopati/assets/audio-bian/modul4-p1b.mp3"
         },
         {
           "id": "modul4-p1c",
@@ -3385,7 +3385,7 @@
           "title": "Tips Mengerjakan Simulasi Grading Retinopati Diabetika",
           "body": "Untuk memudahkan penilaian foto fundus yang ditampilkan, lakukan langkah berikut:\n1. Atur kecerahan monitor pada level maksimal.\n2. Gunakan fitur pembesaran (zoom in) pada browser untuk melihat lebih detail foto fundus.\n\nSelamat mengerjakan!",
           "transcript": "Untuk memudahkan penilaian foto fundus yang ditampilkan, anda dapat melakukan dua tips berikut:\nSatu, atur kecerahan monitor pada level maksimal\nGunakan fitur pembesaran atau zoom in pada browser untuk melihat lebih detail foto fundus",
-          "audio": "/content/drive-retinopati/assets/audio-neural/modul4-p1c-v53.mp3"
+          "audio": "/content/drive-retinopati/assets/audio-bian/modul4-p1c.mp3"
         }
       ]
     },
@@ -3472,7 +3472,7 @@
           "title": "Membedakan Foto Fundus Normal vs Retinopati Diabetika",
           "body": "20 foto fundus. Jawaban Anda disimpan; skor, kunci jawaban, dan penjelasan ditampilkan di akhir level.",
           "transcript": "Level 1, Membedakan Foto Fundus Normal versus Retinopati Diabetika.",
-          "audio": "/content/drive-retinopati/assets/audio-neural/m4-s8.mp3"
+          "audio": "/content/drive-retinopati/assets/audio-bian/m4-s8.mp3"
         },
         {
           "id": "m4-s9",
@@ -3836,7 +3836,7 @@
           "title": "Menentukan Keputusan Rujukan Retinopati Diabetika",
           "body": "20 foto fundus. Jawaban Anda disimpan; skor, kunci jawaban, dan penjelasan ditampilkan di akhir level.",
           "transcript": "Level 2, Menentukan Keputusan Rujukan Retinopati Diabetika.",
-          "audio": "/content/drive-retinopati/assets/audio-neural/m4-s30.mp3"
+          "audio": "/content/drive-retinopati/assets/audio-bian/m4-s30.mp3"
         },
         {
           "id": "m4-s31",
@@ -4194,7 +4194,7 @@
           "body": "Modul 4 – Simulasi Grading Retinopati Diabetika",
           "transcript": "Terima kasih telah mengikuti Modul 4, Simulasi Grading Retinopati Diabetika. Modul ini sekaligus menutup rangkaian Pelatihan Skrining Retinopati Diabetika dalam program DRIVE.",
           "abbreviations": ["DRIVE, Diabetic Retinopathy Initiative"],
-          "audio": "/content/drive-retinopati/assets/audio-neural/m4-s52.mp3"
+          "audio": "/content/drive-retinopati/assets/audio-bian/m4-s52.mp3"
         }
       ]
     },
