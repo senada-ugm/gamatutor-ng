@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "drive-retinopati",
-  "title": "DRIVE — Skrining Retinopati Diabetika untuk Dokter Layanan Primer",
+  "title": "Modul Pelatihan Skrining Retinopati Diabetika untuk Dokter Umum",
   "language": "id-ID",
   "brand": {
     "name": "DRIVE Learn",
@@ -25,8 +25,8 @@
           "id": "pengantar-umum-p1",
           "type": "hero",
           "kicker": "DRIVE LEARN",
-          "title": "Pelatihan Skrining Retinopati Diabetika untuk Dokter Layanan Primer",
-          "body": "Pelatihan daring program DRIVE (Diabetic Retinopathy Initiative) Departemen Ilmu Kesehatan Mata FK-KMK UGM."
+          "title": "Modul Pelatihan Skrining Retinopati Diabetika untuk Dokter Umum",
+          "body": "Pelatihan daring program DRIVE (Diabetic Retinopathy Initiative)."
         }
       ]
     },
@@ -39,7 +39,7 @@
           "type": "content",
           "kicker": "DRIVE — DIABETIC RETINOPATHY INITIATIVE",
           "title": "Kata Pengantar",
-          "body": "Selamat datang di Pelatihan Skrining Retinopati Diabetika dalam program DRIVE, Diabetic Retinopathy Initiative.\n\nDiabetes melitus terus mengalami peningkatan prevalensi secara global maupun nasional. Seiring dengan peningkatan tersebut, ancaman komplikasi mikrovaskular, khususnya retinopati diabetika, menjadi salah satu tantangan terbesar di bidang kesehatan mata. Retinopati diabetika merupakan salah satu penyebab utama gangguan penglihatan berat dan kebutaan permanen pada populasi usia produktif. Yang kerap menjadi masalah, fase awal penyakit ini sering kali berjalan tanpa keluhan. Ketika pasien datang dengan penurunan tajam penglihatan yang nyata, kerusakan struktural retina kerap telah berada pada stadium lanjut yang memerlukan intervensi kompleks dengan prognosis visual yang kurang baik.\n\nDalam sistem kesehatan di Indonesia, dokter layanan primer memegang peranan penting sebagai garda terdepan pelayanan kesehatan. Keberhasilan pencegahan kebutaan akibat diabetes sangat bertumpu pada kompetensi dokter layanan primer dalam melakukan skrining berkala, deteksi dini, dan tata laksana tepat waktu, termasuk ketepatan menentukan rujukan terencana ke fasilitas rujukan tingkat lanjutan sebelum kerusakan permanen terjadi.\n\nSeiring perkembangan teknologi informasi di bidang pendidikan kedokteran berkelanjutan, kami telah menyusun sebuah modul pelatihan digital yang dirancang agar lebih fleksibel, interaktif, dan aplikatif. Untuk memaksimalkan pengalaman belajar, modul ini secara khusus dipermudah dengan integrasi fitur voice over yang menyertai setiap materi, sehingga Anda diharapkan dapat lebih memahami isi modul secara lebih komprehensif dan mendalam.\n\nKami berharap pelatihan ini dapat menjadi bekal bagi dokter umum dalam meningkatkan kualitas layanan kesehatan mata dan berkontribusi dalam upaya pencegahan kebutaan akibat retinopati diabetika.\n\nSelamat mengikuti pelatihan.\n\nTim Penyusun"
+          "body": "Selamat datang di Pelatihan Skrining Retinopati Diabetika dalam program DRIVE, Diabetic Retinopathy Initiative.\n\nDiabetes melitus terus mengalami peningkatan prevalensi secara global maupun nasional. Seiring dengan peningkatan tersebut, ancaman komplikasi mikrovaskular, khususnya retinopati diabetika, menjadi salah satu tantangan terbesar di bidang kesehatan mata. Retinopati diabetika merupakan salah satu penyebab utama gangguan penglihatan berat dan kebutaan permanen pada populasi usia produktif. Yang kerap menjadi masalah, fase awal penyakit ini sering kali berjalan tanpa keluhan. Ketika pasien datang dengan penurunan tajam penglihatan yang nyata, kerusakan struktural retina kerap telah berada pada stadium lanjut yang memerlukan intervensi kompleks dengan prognosis visual yang kurang baik.\n\nDalam sistem kesehatan di Indonesia, dokter umum memegang peranan penting sebagai garda terdepan pelayanan kesehatan. Keberhasilan pencegahan kebutaan akibat diabetes sangat bertumpu pada kompetensi dokter umum dalam melakukan skrining berkala, deteksi dini, dan tata laksana tepat waktu, termasuk ketepatan menentukan rujukan terencana ke fasilitas rujukan tingkat lanjutan sebelum kerusakan permanen terjadi.\n\nSeiring perkembangan teknologi informasi di bidang pendidikan kedokteran berkelanjutan, kami telah menyusun sebuah modul pelatihan digital yang dirancang agar lebih fleksibel, interaktif, dan aplikatif. Untuk memaksimalkan pengalaman belajar, modul ini secara khusus dipermudah dengan integrasi fitur voice over yang menyertai setiap materi, sehingga Anda diharapkan dapat lebih memahami isi modul secara lebih komprehensif dan mendalam.\n\nKami berharap pelatihan ini dapat menjadi bekal bagi dokter umum dalam meningkatkan kualitas layanan kesehatan mata dan berkontribusi dalam upaya pencegahan kebutaan akibat retinopati diabetika.\n\nSelamat mengikuti pelatihan.\n\nTim Penyusun"
         }
       ]
     },
@@ -114,9 +114,6 @@
           "title": "Cakupan Modul",
           "body": "BAB 1. Diabetes Mellitus\nBAB 2. Retinopati Diabetika (RD)\nBAB 3. Skrining dan Tatalaksana Retinopati Diabetika\nEvaluasi",
           "transcript": "Selamat datang di Modul 1. Pengenalan Diabetes dan Retinopati Diabetika pada Pelatihan Skrining Retinopati Diabetika dalam program DRIVE, Diabetic Retinopathy Initiative.\n\nModul 1 terbagi menjadi empat bagian.\nBagian pertama membahas diabetes mellitus sebagai penyakit yang mendasari.\nBagian kedua membahas retinopati diabetika atau RD.\nBagian ketiga membahas skrining dan tatalaksana retinopati diabetika.\nTerakhir, bagian keempat berisi evaluasi untuk menguji pemahaman Anda.\n\nSetelah menyelesaikan modul ini, Anda diharapkan memahami hubungan antara diabetes dan retinopati diabetika, mengerti pentingnya skrining berkala, dan tahu kapan seorang pasien perlu dirujuk ke dokter spesialis mata.",
-          "references": [
-            "Kementerian Kesehatan RI. Keputusan Menteri Kesehatan Nomor HK.01.07/MENKES/1914/2023 tentang Pedoman Nasional Pelayanan Kedokteran (PNPK) Tata Laksana Retinopati Diabetika. Jakarta: Kemenkes RI; 2023. hlm. 5 (RD sebagai penyakit pembuluh darah mikro retina yang dikaitkan dengan hiperglikemia berkepanjangan pada DM)."
-          ],
           "abbreviations": ["DRIVE, Diabetic Retinopathy Initiative", "RD, retinopati diabetika"],
           "audio": "/content/drive-retinopati/assets/audio-bian/pengantar-p2.mp3"
         }
@@ -142,9 +139,9 @@
           "title": "Apa itu Diabetes Mellitus?",
           "body": "Diabetes mellitus (DM) merupakan sekelompok penyakit metabolik dengan karakteristik hiperglikemia, yang menandakan abnormalitas proses metabolisme karbohidrat.\nKondisi ini diakibatkan oleh gangguan pada sekresi insulin, kerja insulin, ataupun keduanya.\n•  Hiperglikemia kronis adalah penanda utama — sekaligus pemicu komplikasi mikro- dan makrovaskular.",
           "transcript": "Apa itu diabetes mellitus? Menurut pedoman PERKENI 2021, diabetes mellitus atau DM adalah sekelompok penyakit metabolik dengan ciri utama hiperglikemia, yaitu kadar glukosa darah yang tinggi. Hiperglikemia ini menandakan adanya gangguan dalam proses metabolisme karbohidrat di dalam tubuh.\n\nKondisi ini diakibatkan oleh gangguan sekresi insulin, gangguan kerja insulin, atau gabungan keduanya. Kita bisa membayangkan insulin sebagai “kunci” yang membuka pintu sel agar glukosa dari darah bisa masuk dan dipakai sebagai energi.\n\nHiperglikemia kronis adalah penanda utama DM, sekaligus pemicu terjadinya komplikasi, baik mikrovaskular seperti retinopati, nefropati, dan neuropati, maupun makrovaskular seperti penyakit jantung koroner dan stroke.\n\nThe Egregious Eleven dari Schwartz dan kawan-kawan menunjukkan bahwa hiperglikemia pada DM tipe 2 melibatkan sebelas mekanisme.\nPertama, berkurangnya sekresi insulin oleh sel beta pankreas. Kedua, respons insulin tidak lagi optimal karena efek inkretin yang menurun. Ketiga, sel alfa pankreas yang meningkatkan sekresi glukagon. Keempat, sel lemak yang mengalami peningkatan lipolisis. Kelima, terjadinya penurunan penggunaan glukosa oleh otot akibat kurang responsifnya otot skeletal terhadap insulin. Keenam, resistensi insulin dan peningkatan sekresi glukagon ini menyebabkan hati melakukan glukoneogenesis. Ketujuh, gangguan neurotransmiter pada otak menyebabkan gangguan regulasi nafsu makan. Kedelapan, pada kolon terjadi perubahan mikrobiota yang mempengaruhi metabolisme dan permeabilitas usus. Kesembilan, disregulasi sistem imun dan mediator inflamasi memperburuk resistensi insulin dan merusak fungsi sel beta. Kesepuluh, terjadi pengosongan lambung dan usus halus yang lebih cepat sehingga glukosa lebih cepat diserap. Dan kesebelas, pada ginjal terjadi peningkatan reabsorpsi glukosa di tubulus ginjal sehingga menahan glukosa tidak keluar melalui urin.\n\nDengan demikian, diabetes mellitus, khususnya diabetes tipe 2, merupakan kondisi yang kompleks dan melibatkan interaksi berbagai organ.",
-          "image": "/content/drive-retinopati/assets/v52_slide4.png",
+          "image": "/content/drive-retinopati/assets/v53_egregious_eleven.webp",
           "imageLayout": "below",
-          "imageCaption": "The Egregious Eleven (Schwartz, Diabetes Care 2016).",
+          "imageCaption": "Mekanisme hiperglikemia pada diabetes melitus tipe 2 menurut The Egregious Eleven (Schwartz, Diabetes Care 2016)",
           "references": [
             "Perkumpulan Endokrinologi Indonesia (PERKENI). Pedoman Pengelolaan dan Pencegahan Diabetes Melitus Tipe 2 Dewasa di Indonesia 2021. Jakarta: PB PERKENI; 2021. hlm. 6 (definisi dan patogenesis DM tipe 2), hlm. 7–10 (Gambar 1 dan uraian egregious eleven).",
             "Schwartz SS, Epstein S, Corkey BE, Grant SFA, Gavin JR 3rd, Aguilar RB. The time is right for a new classification system for diabetes: rationale and implications of the β-cell-centric classification schema. Diabetes Care. 2016;39(2):179–186. doi:10.2337/dc15-1585"
@@ -188,7 +185,8 @@
           "references": [
             "International Diabetes Federation (IDF). IDF Diabetes Atlas. 11th ed. Brussels: IDF; 2025. ISBN 978-2-930229-96-6. Tersedia di: https://diabetesatlas.org (588,7 juta penyandang DM usia 20–79 tahun pada 2024; proyeksi 852,5 juta pada 2050; Indonesia ±20,4 juta, prevalensi 11,3%, peringkat 5 dunia)."
           ],
-          "audio": "/content/drive-retinopati/assets/audio-bian/modul1-p3.mp3"
+          "audio": "/content/drive-retinopati/assets/audio-bian/modul1-p3.mp3",
+          "abbreviations": ["DM, diabetes mellitus"]
         },
         {
           "id": "modul1-p4",
@@ -198,7 +196,7 @@
           "title": "DM berdasarkan etiologi",
           "body": "•  Tipe 1 — pankreas berhenti memproduksi insulin.\n•  Tipe 2 — resistensi insulin pada organ, dan/atau produksi insulin pankreas tidak mencukupi.\n•  Gestasional — terdiagnosis pada trimester kedua/ketiga kehamilan, tanpa riwayat diabetes sebelumnya.\n•  Tipe lain — mis. MODY (mutasi genetik tunggal), penyakit eksokrin pankreas, akibat obat/zat kimia, infeksi, sebab imunologi, atau genetik lain.",
           "transcript": "Berdasarkan etiologinya, diabetes mellitus diklasifikasikan menjadi empat jenis.\n\nPertama, DM Tipe 1. Kondisi ini terjadi karena destruksi sel beta pankreas oleh sistem imun yang merupakan proses autoimun pada Pulau Langerhans, yang merusak sel-sel beta tersebut. Akibat kerusakan permanen ini, tubuh tidak lagi mampu menghasilkan insulin, yang berujung pada defisiensi insulin absolut, di mana sel-sel tubuh sama sekali tidak mendapatkan pasokan insulin yang dibutuhkan.\nKedua, DM Tipe 2. Kondisi ini bermula dari resistensi insulin, di mana pankreas masih memproduksi insulin, namun sel-sel tubuh tidak meresponsnya dengan baik. Untuk mengompensasi kondisi tersebut, sel beta pankreas bekerja terlalu keras guna menghasilkan lebih banyak insulin, hingga akhirnya sel-sel tersebut mengalami kelelahan. Pada tahap lanjut, kelelahan ini menyebabkan penurunan fungsi yang drastis, hingga terjadi defisiensi insulin relatif atau absolut di mana pasokan insulin tidak lagi mencukupi kebutuhan sel tubuh.\nKetiga, DM Gestasional. Kondisi ini dipicu oleh peningkatan hormon kehamilan yang diproduksi oleh plasenta. Hormon-hormon ini menyebabkan peningkatan resistensi insulin pada tubuh ibu hamil. Jika resistensi tersebut tidak terkontrol, kadar glukosa dalam darah ibu hamil akan melonjak tinggi, dan glukosa yang berlebihan tersebut akan menembus plasenta untuk dialirkan langsung ke janin, yang dapat memengaruhi pertumbuhan dan kesehatan bayi.\nKeempat, DM Tipe Lain. Merupakan kelompok diabetes yang disebabkan oleh berbagai faktor spesifik eksternal maupun internal, seperti Maturity-Onset Diabetes of the Young (MODY), gangguan eksokrin pankreas, endokrinopati, induksi obat atau zat kimia, infeksi, sebab imunologi, serta kelainan atau mutasi genetik lainnya.",
-          "image": "/content/drive-retinopati/assets/slide6_8.png",
+          "image": "/content/drive-retinopati/assets/v53_dm_etiologi.webp",
           "imageLayout": "below",
           "imageCaption": "Klasifikasi DM: Tipe 1, Tipe 2, Gestasional, Tipe Lain.",
           "references": [
@@ -652,7 +650,7 @@
           ],
           "trailingImage": "/content/drive-retinopati/assets/slide13_15.png",
           "trailingCaption": "Spektrum keparahan retinopati diabetika (ICDRS)",
-          "trailingNote": "Tanpa RD → Non-proliferative RD (NPDR) ringan → sedang → berat → Proliferative RD (PDR), seiring meningkatnya risiko kebutaan.",
+          "trailingNote": "Semakin berat derajat keparahan retinopati diabetika → semakin meningkat risiko kebutaan",
           "references": [
             "Kementerian Kesehatan RI. Keputusan Menteri Kesehatan Nomor HK.01.07/MENKES/1914/2023 tentang Pedoman Nasional Pelayanan Kedokteran (PNPK) Tata Laksana Retinopati Diabetika. Jakarta: Kemenkes RI; 2023. hlm. 5 (definisi RD), hlm. 6 (skrining awal dan kontrol teratur dapat menghindari 90% kebutaan akibat RD), hlm. 10–14 (patofisiologi serta klasifikasi NPDR dan PDR).",
             "Wilkinson CP, Ferris FL 3rd, Klein RE, et al; Global Diabetic Retinopathy Project Group. Proposed international clinical diabetic retinopathy and diabetic macular edema disease severity scales. Ophthalmology. 2003;110(9):1677–1682. doi:10.1016/S0161-6420(03)00475-5",
@@ -674,7 +672,7 @@
           "kicker": "BEBAN PENYAKIT",
           "title": "Retinopati diabetika",
           "body": "•  Sekitar 93 juta orang di dunia menderita retinopati diabetika.\n•  Sekitar sepertiga populasi diabetes global diperkirakan akan mengidap RD.\n•  Di Indonesia, prevalensi RD pada populasi usia 30+ tahun dengan DM Tipe 2 mencapai 43,1%.\n•  Insidensi tertinggi pada pasien dengan durasi DM > 10 tahun.",
-          "transcript": "Beban penyakit retinopati diabetika di dunia dilaporkan sebanyak 93 juta orang dengan perkiraan sekitar 28 juta orang di antaranya sudah mengalami retinopati diabetika yang mengancam penglihatan.\nDinyatakan bahwa, sekitar sepertiga penyandang diabetes di dunia mengalami retinopati diabetika.\n\nData di Indonesia dari penelitian Sasongko dan kawan-kawan menunjukkan prevalensi retinopati diabetika pada populasi usia 30 tahun ke atas dengan diabetes tipe 2 sebesar 43,1%, dengan 26,3% sudah mengalami retinopati diabetika yang mengancam penglihatan. Dengan kata lain, hampir separuh pasien diabetes tipe 2 menderita retinopati diabetika, dan 1 dari 4 penderita diabetes tipe 2 menderita retinopati diabetika yang mengancam penglihatan. Angka ini menunjukkan prevalensi retinopati diabetika di Indonesia melampaui angka rata-rata global.\n\nTemuan lain pada penelitian di Indonesia, risiko retinopati diabetika meningkat seiring lamanya menyandang diabetes dengan insidensi tertinggi ditemukan pada pasien dengan durasi diabetes lebih dari 10 tahun.",
+          "transcript": "Beban penyakit retinopati diabetika di dunia dilaporkan sebanyak 93 juta orang dengan perkiraan sekitar 28 juta orang di antaranya sudah mengalami retinopati diabetika yang mengancam penglihatan.\n\nDinyatakan bahwa, sekitar sepertiga penyandang diabetes di dunia mengalami retinopati diabetika.\n\nData di Indonesia dari penelitian Sasongko dan kawan-kawan menunjukkan prevalensi retinopati diabetika pada populasi usia 30 tahun ke atas dengan diabetes tipe 2 sebesar 43,1%, dengan 26,3% sudah mengalami retinopati diabetika yang mengancam penglihatan (sight-threatening diabetic retinopathy atau STDR). Dengan kata lain, hampir separuh pasien diabetes tipe 2 menderita retinopati diabetika, dan 1 dari 4 penderita diabetes tipe 2 menderita retinopati diabetika yang mengancam penglihatan. Angka ini menunjukkan prevalensi retinopati diabetika di Indonesia melampaui angka rata-rata global.\n\nTemuan lain pada penelitian di Indonesia, risiko retinopati diabetika meningkat seiring lamanya menyandang diabetes dengan insidensi tertinggi ditemukan pada pasien dengan durasi diabetes lebih dari 10 tahun.",
           "image": "/content/drive-retinopati/assets/chart_beban_rd-v2.png",
           "imageCaption": "Prevalensi blindness, STDR, dan DR overall (%) — Global, Asia-Pacific high income, China, India, Indonesia.",
           "references": [
@@ -699,7 +697,7 @@
           "type": "content",
           "kicker": "PATOFISIOLOGI",
           "title": "Patofisiologi retinopati diabetika",
-          "image": "/content/drive-retinopati/assets/v52_slide15.png",
+          "image": "/content/drive-retinopati/assets/v53_patofisiologi_rd.webp",
           "imageCaption": "Alur patofisiologi retinopati diabetika.",
           "transcript": "Patofisiologi retinopati diabetika berakar dari kondisi hiperglikemia kronis. Konsentrasi glukosa yang berlebih dan berlangsung lama di dalam sirkulasi darah mulai merusak dinding mikrovaskular di retina.\nAkibat paparan hiperglikemia tersebut, dinding kapiler retina mengalami tiga perubahan struktural utama yaitu penebalan membran basalis, hilangnya sel perisit yang berfungsi menopang dan menjaga integritas dinding kapiler, dan rusaknya hubungan sambungan antarsel endotel.\n\nKelemahan dinding pembuluh darah ini memicu terbentuknya penonjolan lokal yang rapuh, yaitu bulging microaneurysm, salah satu tanda awal retinopati diabetika.\nDari kerusakan struktur kapiler ini, timbul dua konsekuensi patologis besar:\nYang pertama, Jalur Kebocoran atau Leakage. Jika kebocoran ini terjadi di area fovea atau makula, akan timbul Edema Makula Diabetik, yang menjadi penyebab paling umum penurunan tajam penglihatan sentral.\nYang Kedua, Jalur Oklusi dan Iskemia. Terjadi penumpukan sel darah putih di dalam kapiler atau yang disebut leukostasis kapiler, yang menyebabkan sumbatan atau oklusi mikrovaskular. Oklusi ini menimbulkan iskemia jaringan retina.\n\nKetika retina mengalami kekurangan oksigen akibat iskemia, retina akan mengirimkan sinyal darurat dengan meningkatkan pelepasan Vascular Endothelial Growth Factor atau VEGF. Lonjakan VEGF merangsang pertumbuhan pembuluh darah baru yang abnormal atau neovaskularisasi, yang menandai tahap Proliferative Diabetic Retinopathy atau PDR. Neovaskularisasi ini dapat berlanjut menjadi komplikasi lainnya yaitu perdarahan vitreus, ablasio retina traksional, dan glaukoma neovaskular.\n\nMemahami alur ini membantu kita menentukan tatalaksana retinopati diabetika.",
           "references": [
@@ -852,17 +850,7 @@
               "left": "Faktor genetik",
               "right": "Riwayat keluarga dengan retinopati diabetika menambah risiko seseorang mengalami kondisi yang sama."
             }
-          ],
-          "references": [
-            "American Academy of Ophthalmology (AAO). AAO 12 Retina and Vitreous (2025-2026). Basic and Clinical Science Course (BCSC) Section 12. San Francisco: AAO; 2025. hlm. 101 (durasi DM berhubungan langsung dengan prevalensi RD), hlm. 105–106 (target HbA1c; DCCT), hlm. 108 (hipertensi; lipid serum dan hard exudate).",
-            "Kementerian Kesehatan RI. Keputusan Menteri Kesehatan Nomor HK.01.07/MENKES/1914/2023 tentang Pedoman Nasional Pelayanan Kedokteran (PNPK) Tata Laksana Retinopati Diabetika. Jakarta: Kemenkes RI; 2023. hlm. 14–15 (faktor risiko yang dapat dan tidak dapat dimodifikasi).",
-            "Lim JI, Kim SJ, Bailey ST, Kovach JL, Vemulakonda GA, Ying GS, Flaxel CJ; American Academy of Ophthalmology Retina/Vitreous Preferred Practice Pattern Panel. Diabetic Retinopathy Preferred Practice Pattern® (AAO PPP Diabetic Retinopathy). Ophthalmology. 2025;132:P75–P162. hlm. P85, P89–P90 (durasi DM, kontrol glikemik, hipertensi, faktor genetik), hlm. P95 (kehamilan).",
-            "Salmon JF. Kanski's Clinical Ophthalmology: A Systematic Approach. 10th ed. Elsevier; 2025. ISBN 978-0-443-11099-3. hlm. 507 (faktor risiko RD, termasuk kehamilan).",
-            "Diabetes Control and Complications Trial Research Group. The effect of intensive treatment of diabetes on the development and progression of long-term complications in insulin-dependent diabetes mellitus. N Engl J Med. 1993;329(14):977–986. doi:10.1056/NEJM199309303291401",
-            "UK Prospective Diabetes Study Group. Tight blood pressure control and risk of macrovascular and microvascular complications in type 2 diabetes: UKPDS 38. BMJ. 1998;317(7160):703–713. doi:10.1136/bmj.317.7160.703",
-            "Chew EY, Mills JL, Metzger BE, et al. Metabolic control and progression of retinopathy: the Diabetes in Early Pregnancy Study. Diabetes Care. 1995;18(5):631–637. doi:10.2337/diacare.18.5.631"
-          ],
-          "abbreviations": ["DM, diabetes melitus", "HbA1c, hemoglobin A1c", "RD, retinopati diabetika"]
+          ]
         }
       ]
     },
@@ -883,7 +871,7 @@
           "slide": 19,
           "type": "content",
           "kicker": "SKRINING",
-          "title": "Deteksi dini vs skrining",
+          "title": "Skrining vs Deteksi Dini",
           "body": "Skrining: pencarian penyakit pada orang yang merasa sehat.\nDeteksi dini: upaya mengenali penyakit secepat mungkin saat gejala awal mulai muncul.",
           "table": {
             "head": ["Fitur", "Skrining (Screening)", "Deteksi Dini (Early Diagnosis)"],
@@ -969,7 +957,11 @@
             "Sadikin IS, Lestari YD, Victor AA. The role of cadre in the community on diabetic retinopathy management and its challenges in low-middle income countries: a scoping review. BMC Public Health. 2024;24:177. doi:10.1186/s12889-024-17652-5"
           ],
           "audio": "/content/drive-retinopati/assets/audio-bian/modul3-p5.mp3",
-          "abbreviations": ["AI, artificial intelligence"]
+          "abbreviations": [
+            "AI, artificial intelligence",
+            "PERKENI, Perkumpulan Endokrinologi Indonesia",
+            "RD, retinopati diabetika"
+          ]
         },
         {
           "id": "modul3-p6",
@@ -1048,12 +1040,12 @@
           "slide": 25,
           "type": "content",
           "kicker": "LAYANAN PRIMER",
-          "title": "Peran dokter layanan primer dalam rujukan",
-          "transcript": "Dalam upaya pencegahan kebutaan akibat retinopati diabetika, dokter layanan primer memiliki empat peran penting yaitu\nPertama, mengenali tanda dan gejala retinopati diabetika. Dokter layanan primer perlu waspada terhadap keluhan mulai dari pandangan kabur, floaters, hingga penurunan penglihatan berat yang memerlukan rujukan segera.\nKedua, melakukan skrining retinopati diabetika pada pasien diabetes. Pemeriksaan mata di layanan primer merupakan langkah krusial untuk menjaring komplikasi retina pada fase sedini mungkin tanpa menunggu munculnya keluhan gangguan penglihatan.\nKetiga, memberikan edukasi kepada pasien mengenai retinopati diabetika dan tatalaksananya. Dokter layanan primer berperan sebagai pemberi informasi utama untuk membangun pemahaman pasien mengenai risiko retinopati diabetika, pentingnya pemeriksaan mata berkala, serta kepatuhan kontrol metabolik.\nKeempat, merujuk pasien yang membutuhkan tatalaksana lebih lanjut. Ketepatan indikasi dan waktu rujukan pasien ke fasilitas kesehatan tingkat lanjut dapat mencegah progresivitas retinopati diabetika menuju kebutaan permanen.",
+          "title": "Peran dokter umum dalam rujukan",
+          "transcript": "Dalam upaya pencegahan kebutaan akibat retinopati diabetika, dokter umum memiliki empat peran penting yaitu\nPertama, mengenali tanda dan gejala retinopati diabetika. Dokter umum perlu waspada terhadap keluhan mulai dari pandangan kabur, floaters, hingga penurunan penglihatan berat yang memerlukan rujukan segera.\nKedua, melakukan skrining retinopati diabetika pada pasien diabetes. Pemeriksaan mata di layanan primer merupakan langkah krusial untuk menjaring komplikasi retina pada fase sedini mungkin tanpa menunggu munculnya keluhan gangguan penglihatan.\nKetiga, memberikan edukasi kepada pasien mengenai retinopati diabetika dan tatalaksananya. Dokter umum berperan sebagai pemberi informasi utama untuk membangun pemahaman pasien mengenai risiko retinopati diabetika, pentingnya pemeriksaan mata berkala, serta kepatuhan kontrol metabolik.\nKeempat, merujuk pasien yang membutuhkan tatalaksana lebih lanjut. Ketepatan indikasi dan waktu rujukan pasien ke fasilitas kesehatan tingkat lanjut dapat mencegah progresivitas retinopati diabetika menuju kebutaan permanen.",
           "references": [
             "Kementerian Kesehatan RI. Keputusan Menteri Kesehatan Nomor HK.01.07/MENKES/1914/2023 tentang Pedoman Nasional Pelayanan Kedokteran (PNPK) Tata Laksana Retinopati Diabetika. Jakarta: Kemenkes RI; 2023. hlm. 16 (gejala klinis), hlm. 19 (skrining oleh dokter spesialis mata dan dokter umum yang kompeten), hlm. 36 (follow-up minimal 1 kali setahun).",
             "Perkumpulan Endokrinologi Indonesia (PERKENI). Pedoman Pengelolaan dan Pencegahan Diabetes Melitus Tipe 2 Dewasa di Indonesia 2021. Jakarta: PB PERKENI; 2021. hlm. 14 (Tabel 5: pemeriksaan funduskopi pada kunjungan pertama dan kontrol tahunan).",
-            "Lim JI, Kim SJ, Bailey ST, Kovach JL, Vemulakonda GA, Ying GS, Flaxel CJ; American Academy of Ophthalmology Retina/Vitreous Preferred Practice Pattern Panel. Diabetic Retinopathy Preferred Practice Pattern® (AAO PPP Diabetic Retinopathy). Ophthalmology. 2025;132:P75–P162. hlm. P93 (edukasi pasien), hlm. P98 (kemitraan dokter mata dan dokter layanan primer), hlm. P100 (rujukan dari layanan primer).",
+            "Lim JI, Kim SJ, Bailey ST, Kovach JL, Vemulakonda GA, Ying GS, Flaxel CJ; American Academy of Ophthalmology Retina/Vitreous Preferred Practice Pattern Panel. Diabetic Retinopathy Preferred Practice Pattern® (AAO PPP Diabetic Retinopathy). Ophthalmology. 2025;132:P75–P162. hlm. P93 (edukasi pasien), hlm. P98 (kemitraan dokter mata dan dokter umum), hlm. P100 (rujukan dari layanan primer).",
             "Wong TY, Sun J, Kawasaki R, et al. Guidelines on diabetic eye care: the International Council of Ophthalmology recommendations for screening, follow-up, referral, and treatment based on resource settings. Ophthalmology. 2018;125(10):1608–1622. doi:10.1016/j.ophtha.2018.04.007 (rekomendasi rujukan berdasarkan derajat RD)."
           ],
           "abbreviations": [
@@ -1222,7 +1214,7 @@
             },
             {
               "id": "m1-q5",
-              "question": "Manakah yang merupakan peran dokter layanan primer dalam penanganan retinopati diabetika?",
+              "question": "Manakah yang merupakan peran dokter umum dalam penanganan retinopati diabetika?",
               "options": [
                 {
                   "letter": "A",
@@ -1249,7 +1241,7 @@
               "explanation": "Pilihan A, B, dan C merupakan tindakan dokter spesialis mata, sedangkan pilihan D berbahaya karena RD sering tidak bergejala hingga tahap lanjut.",
               "references": [
                 "Kementerian Kesehatan RI. Keputusan Menteri Kesehatan Nomor HK.01.07/MENKES/1914/2023 tentang Pedoman Nasional Pelayanan Kedokteran (PNPK) Tata Laksana Retinopati Diabetika. Jakarta: Kemenkes RI; 2023. hlm. 19 (skrining oleh dokter umum yang kompeten), hlm. 36 (tindakan intravitreal dan vitrektomi oleh dokter spesialis mata yang kompeten).",
-                "Lim JI, Kim SJ, Bailey ST, Kovach JL, Vemulakonda GA, Ying GS, Flaxel CJ; American Academy of Ophthalmology Retina/Vitreous Preferred Practice Pattern Panel. Diabetic Retinopathy Preferred Practice Pattern® (AAO PPP Diabetic Retinopathy). Ophthalmology. 2025;132:P75–P162. hlm. P93 (edukasi pasien), hlm. P98 (kemitraan dokter mata dan dokter layanan primer), hlm. P100 (rujukan dari layanan primer)."
+                "Lim JI, Kim SJ, Bailey ST, Kovach JL, Vemulakonda GA, Ying GS, Flaxel CJ; American Academy of Ophthalmology Retina/Vitreous Preferred Practice Pattern Panel. Diabetic Retinopathy Preferred Practice Pattern® (AAO PPP Diabetic Retinopathy). Ophthalmology. 2025;132:P75–P162. hlm. P93 (edukasi pasien), hlm. P98 (kemitraan dokter mata dan dokter umum), hlm. P100 (rujukan dari layanan primer)."
               ]
             }
           ]
@@ -1276,9 +1268,6 @@
           "title": "Cakupan Modul",
           "body": "BAB 1. Pemeriksaan Tajam Penglihatan (Visus)\nBAB 2. Pemeriksaan Segmen Anterior\nBAB 3. Pemeriksaan Segmen Posterior\nEvaluasi",
           "transcript": "Selamat datang di Modul 2, Pemeriksaan Mata Dasar pada Skrining Retinopati Diabetika: Pemeriksaan Tajam Penglihatan atau Visus, Segmen Anterior dan Posterior, pada Pelatihan Skrining Retinopati Diabetika dalam program DRIVE, Diabetic Retinopathy Initiative.\n\nDalam modul ini, kita membahas:\nPertama, pemeriksaan tajam penglihatan atau visus.\nKedua, pemeriksaan segmen anterior, yang mencakup pemeriksaan kornea, bilik mata depan, dan lensa.\nKetiga, pemeriksaan segmen posterior, yang mencakup pemeriksaan vitreus, retina, dan papil atau nervus optikus.\nDan terakhir, berisi evaluasi untuk menguji pemahaman Anda.",
-          "references": [
-            "WHO Regional Office for Europe. Diabetic retinopathy screening: a short guide. Increase effectiveness, maximize benefits and minimize harm (WHO short guide 2020). Copenhagen: WHO Regional Office for Europe; 2020. ISBN 978-92-890-5532-1. hlm. 34 (komponen pemeriksaan pada skrining: tajam penglihatan, pemeriksaan retina dengan dilatasi, dan pedoman bila retina tidak dapat difoto)."
-          ],
           "abbreviations": ["DRIVE, Diabetic Retinopathy Initiative"],
           "audio": "/content/drive-retinopati/assets/audio-bian/m2-s2.mp3"
         },
@@ -1401,7 +1390,8 @@
             "Salmon JF. Kanski's Clinical Ophthalmology: A Systematic Approach. 10th ed. Elsevier; 2025. ISBN 978-0-443-11099-3. hlm. 2 (pinhole mengompensasi efek kelainan refraksi).",
             "Allen RC, Harper RA, eds. Basic Ophthalmology: Essentials for Medical Students. 10th ed. San Francisco: American Academy of Ophthalmology; 2016. ISBN 978-1-61525-804-8. Bab 1 The Eye Examination (pinhole memperkecil apertur pupil dan mengurangi kabur akibat kelainan refraksi)."
           ],
-          "audio": "/content/drive-retinopati/assets/audio-bian/m2-s6.mp3"
+          "audio": "/content/drive-retinopati/assets/audio-bian/m2-s6.mp3",
+          "abbreviations": ["HM, hand movement", "LP, light perception", "NLP, no light perception"]
         },
         {
           "id": "m2-latihan-visus",
@@ -1413,17 +1403,17 @@
             {
               "id": "normal",
               "left": "Dapat membaca baris terbawah Bagan Snellen",
-              "right": "6/6, tajam penglihatan normal"
+              "right": "6/6"
             },
             {
               "id": "baris",
               "left": "Hanya dapat membaca sampai baris tertentu",
-              "right": "6/x, x adalah angka pada baris terakhir yang dapat dibaca"
+              "right": "6/x"
             },
             {
               "id": "hitung-jari",
               "left": "Tidak dapat membaca huruf terbesar, tetapi mampu menghitung jari",
-              "right": "x/60, x adalah jarak terjauh (meter) pasien mampu menghitung jari"
+              "right": "x/60"
             },
             {
               "id": "lambaian",
@@ -1442,12 +1432,7 @@
             }
           ],
           "leftTitle": "Hasil Pemeriksaan",
-          "rightTitle": "Interpretasi Visus",
-          "references": [
-            "Blomquist PH, executive ed. Practical Ophthalmology: A Manual for Beginning Residents. 8th ed. San Francisco: American Academy of Ophthalmology; 2021. ISBN 978-1-68104-405-7. hlm. 31 (prinsip pinhole; perbaikan visus menunjukkan kelainan refraksi), hlm. 42 (Clinical Protocol 4-2: Testing Pinhole Visual Acuity).",
-            "Salmon JF. Kanski's Clinical Ophthalmology: A Systematic Approach. 10th ed. Elsevier; 2025. ISBN 978-0-443-11099-3. hlm. 2 (pinhole mengompensasi efek kelainan refraksi).",
-            "Allen RC, Harper RA, eds. Basic Ophthalmology: Essentials for Medical Students. 10th ed. San Francisco: American Academy of Ophthalmology; 2016. ISBN 978-1-61525-804-8. Bab 1 The Eye Examination (pinhole memperkecil apertur pupil dan mengurangi kabur akibat kelainan refraksi)."
-          ]
+          "rightTitle": "Interpretasi Visus"
         }
       ]
     },
@@ -1554,10 +1539,10 @@
             {
               "image": "/content/drive-retinopati/assets/m2_s11_3.webp",
               "title": "Bilik Mata Depan Dangkal",
-              "body": "Hanya iris sisi temporal yang tersinari. Hati-hati: pemberian obat tetes midriatikum berisiko memicu glaukoma!"
+              "body": "Hanya iris sisi temporal yang tersinari. Hindari pemberian obat tetes midriatikum karena berisiko memicu glaukoma."
             }
           ],
-          "transcript": "Pemeriksaan kedalaman bilik mata depan bertujuan untuk membantu menapis risiko glaukoma sudut tertutup sebelum dilatasi.\nLangkah pemeriksaan dimulai dengan memosisikan pasien berhadapan dengan pemeriksa. Minta pasien untuk menatap lurus ke depan, dan gunakan senter dari arah samping dengan sudut 90 derajat, pada jarak 3 hingga 5 sentimeter di samping mata pasien untuk mengevaluasi bilik mata depan. Lalu tentukan kedalaman bilik mata depan dengan memperhatikan pola sinar yang jatuh pada iris. Bilik mata depan dalam ditandai dengan iris terang merata. Sebaliknya, apabila hanya iris sisi temporal yang tersinari, dapat dicurigai kondisi bilik mata depan dangkal. Hati-hati dalam pemberian obat tetes midriatikum pada bilik mata depan dangkal karena berisiko memicu glaukoma.",
+          "transcript": "Pemeriksaan kedalaman bilik mata depan bertujuan untuk membantu menapis risiko glaukoma sudut tertutup sebelum dilatasi.\nLangkah pemeriksaan dimulai dengan memosisikan pasien berhadapan dengan pemeriksa. Minta pasien untuk menatap lurus ke depan, dan gunakan senter dari arah samping dengan sudut 90 derajat, pada jarak 3 hingga 5 sentimeter di samping mata pasien untuk mengevaluasi bilik mata depan. Lalu tentukan kedalaman bilik mata depan dengan memperhatikan pola sinar yang jatuh pada iris. Bilik mata depan dalam ditandai dengan iris terang merata. Sebaliknya, apabila hanya iris sisi temporal yang tersinari, dapat dicurigai kondisi bilik mata depan dangkal. Hindari pemberian obat tetes midriatikum karena berisiko memicu glaukoma. Ambil foto fundus dengan kamera non midriatikum atau rujuk untuk pemeriksaan lebih lanjut.",
           "references": [
             "Kang K, Rosenblatt M. Clinical examination and diagnostic testing. In: Albert DM, Miller JW, Azar DT, Young LH, eds. Albert and Jakobiec's Principles and Practice of Ophthalmology. 4th ed. Cham: Springer; 2022. ISBN 978-3-030-42633-0. hlm. 106 (penlight examination pada kornea: kekeruhan, vaskularisasi, pantulan cahaya yang tidak rata pada abrasi).",
             "Allen RC, Harper RA, eds. Basic Ophthalmology: Essentials for Medical Students. 10th ed. San Francisco: American Academy of Ophthalmology; 2016. ISBN 978-1-61525-804-8. Bab 1 The Eye Examination (penlight membantu inspeksi kornea dan iris).",
@@ -3343,18 +3328,10 @@
       "pages": [
         {
           "id": "modul4-p1",
-          "slide": 1,
-          "type": "divider",
+          "type": "hero",
           "kicker": "MODUL 4",
           "title": "Simulasi Grading Retinopati Diabetika",
-          "body": "Latihan Mengevaluasi Foto Fundus: Deteksi Retinopati Diabetika & Keputusan Rujukan",
-          "transcript": "Selamat datang di Modul 4, Simulasi Grading Retinopati Diabetika, pada Pelatihan Skrining Retinopati Diabetika dalam program DRIVE, Diabetic Retinopathy Initiative. Modul ini berisi latihan mengevaluasi foto fundus untuk mendeteksi retinopati diabetika dan menentukan keputusan rujukan.",
-          "references": [
-            "Wilkinson CP, Ferris FL 3rd, Klein RE, et al; Global Diabetic Retinopathy Project Group. Proposed international clinical diabetic retinopathy and diabetic macular edema disease severity scales. Ophthalmology. 2003;110(9):1677–1682. doi:10.1016/S0161-6420(03)00475-5 hlm. 1679 (tabel skala ICDR).",
-            "American Academy of Ophthalmology (AAO). AAO 12 Retina and Vitreous (2025-2026). Basic and Clinical Science Course (BCSC) Section 12. San Francisco: AAO; 2025. hlm. 105 (Tabel 5-2: interval pemeriksaan berdasarkan derajat RD)."
-          ],
-          "abbreviations": ["DRIVE, Diabetic Retinopathy Initiative"],
-          "audio": "/content/drive-retinopati/assets/audio-bian/modul4-p1.mp3"
+          "body": "Latihan Mengevaluasi Foto Fundus: Deteksi Retinopati Diabetika & Keputusan Rujukan"
         },
         {
           "id": "modul4-p1b",
@@ -3374,7 +3351,7 @@
             }
           ],
           "intro": "Tidak ada batasan waktu dalam mengerjakan simulasi ini.",
-          "transcript": "Pada bagian ini, terdapat dua level simulasi grading retinopati diabetika.\nPada level satu, Anda diminta untuk membedakan foto fundus normal atau dengan kelainan retinopati diabetika.\nPada level dua, Anda diminta untuk menentukan foto fundus dengan keputusan observasi berkala atau rujuk ke dokter spesialis mata.\nTidak ada batasan waktu dalam mengerjakan simulasi ini.",
+          "transcript": "Selamat datang di Modul 4, Simulasi Grading Retinopati Diabetika, pada Pelatihan Skrining Retinopati Diabetika dalam program DRIVE, Diabetic Retinopathy Initiative. Modul ini berisi latihan mengevaluasi foto fundus untuk mendeteksi retinopati diabetika dan menentukan keputusan rujukan.\n\nPada bagian ini, terdapat dua level simulasi grading retinopati diabetika.\nPada level satu, Anda diminta untuk membedakan foto fundus normal atau dengan kelainan retinopati diabetika.\nPada level dua, Anda diminta untuk menentukan foto fundus dengan keputusan observasi berkala atau rujuk ke dokter spesialis mata.\nTidak ada batasan waktu dalam mengerjakan simulasi ini.",
           "audio": "/content/drive-retinopati/assets/audio-bian/modul4-p1b.mp3"
         },
         {
@@ -3384,7 +3361,7 @@
           "kicker": "MODUL 4",
           "title": "Tips Mengerjakan Simulasi Grading Retinopati Diabetika",
           "body": "Untuk memudahkan penilaian foto fundus yang ditampilkan, lakukan langkah berikut:\n1. Atur kecerahan monitor pada level maksimal.\n2. Gunakan fitur pembesaran (zoom in) pada browser untuk melihat lebih detail foto fundus.\n\nSelamat mengerjakan!",
-          "transcript": "Untuk memudahkan penilaian foto fundus yang ditampilkan, anda dapat melakukan dua tips berikut:\nSatu, atur kecerahan monitor pada level maksimal\nGunakan fitur pembesaran atau zoom in pada browser untuk melihat lebih detail foto fundus",
+          "transcript": "Untuk memudahkan penilaian foto fundus yang ditampilkan, anda dapat melakukan dua tips berikut:\n\nSatu, atur kecerahan monitor pada level maksimal\n\nDua, Gunakan fitur pembesaran atau zoom in pada browser untuk melihat lebih detail foto fundus",
           "audio": "/content/drive-retinopati/assets/audio-bian/modul4-p1c.mp3"
         }
       ]
@@ -4455,7 +4432,7 @@
                 },
                 {
                   "letter": "E",
-                  "text": "Kekeruhan kornea dapat menghambat masuknya cahaya dan mengganggu visualisasi segmen posterior atau kualitas citra fundus"
+                  "text": "Kekeruhan kornea dapat menurunkan kualitas citra fundus"
                 }
               ],
               "correct": "E",
@@ -4483,7 +4460,7 @@
                 },
                 {
                   "letter": "E",
-                  "text": "Melakukan pemeriksaan hitung jari dan mencatat jarak terjauh pasien dapat menghitung jari dengan benar"
+                  "text": "Langsung melakukan pemeriksaan hitung jari"
                 }
               ],
               "correct": "E",

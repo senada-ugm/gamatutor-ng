@@ -6,11 +6,13 @@
  * seed.ts writes the deck only when it creates the course, so content
  * revisions (new transcripts, pages, images) would never reach a database
  * that has real learners. This replaces the deck manifest (keeping any
- * narration recorded in the editor, see deck-audio.ts), creates the Pre
+ * narration recorded in the editor, see deck-audio.ts), resets the course's
+ * title, descriptions and cover to the shipped ones, creates the Pre
  * Test / Post Test quizzes if either is missing (the Pre Test arrived with
  * the 29 Okt 2026 restructure), and refreshes both quizzes' explanations
- * in place. Questions, options and answer keys are left alone: past
- * attempts were graded against them. Idempotent.
+ * in place, plus any option the deck rewords (the answer key keeps its old
+ * text too). Questions are left alone, and so is an answer key that moved:
+ * past attempts were graded against them. Idempotent.
  */
 import { readFileSync } from "node:fs"
 import { fileURLToPath } from "node:url"
@@ -22,8 +24,14 @@ import {
   deckTestQuestions,
   ensureDriveTestQuizzes,
   refreshDriveTestExplanations,
+  refreshDriveTestOptions,
 } from "./drive-tests.js"
-import { DRIVE_COURSE_DESCRIPTION } from "./drive-course.js"
+import {
+  DRIVE_COURSE_DESCRIPTION,
+  DRIVE_COURSE_SHORT_DESCRIPTION,
+  DRIVE_COURSE_THUMBNAIL,
+  DRIVE_COURSE_TITLE,
+} from "./drive-course.js"
 import { carryOverRecordedAudio } from "./deck-audio.js"
 import { collectUploadIds, releaseUpload } from "../modules/uploads/services/uploads.service.js"
 
@@ -63,13 +71,24 @@ console.log(
   `sync-drive-deck: manifest updated (${manifest.modules.length} modules, ${merged.carried} recorded narrations kept)`
 )
 
-await db.update(courses).set({ description: DRIVE_COURSE_DESCRIPTION }).where(eq(courses.id, course.id))
-console.log("sync-drive-deck: course description updated")
+await db
+  .update(courses)
+  .set({
+    title: DRIVE_COURSE_TITLE,
+    shortDescription: DRIVE_COURSE_SHORT_DESCRIPTION,
+    description: DRIVE_COURSE_DESCRIPTION,
+    thumbnail: DRIVE_COURSE_THUMBNAIL,
+  })
+  .where(eq(courses.id, course.id))
+console.log("sync-drive-deck: course title, descriptions and thumbnail updated")
 
 const { postTestQuizId, preTestQuizId } = await ensureDriveTestQuizzes(course.id, manifest)
 await applyPostTestRules(postTestQuizId)
 console.log("sync-drive-deck: post-test rules applied (passing score 80, 1 + 3 remedial attempts)")
 const updated = await refreshDriveTestExplanations([postTestQuizId, preTestQuizId], manifest)
+const reworded = await refreshDriveTestOptions([postTestQuizId, preTestQuizId], manifest)
+console.log(`sync-drive-deck: ${reworded} reworded test options carried into the quizzes`)
+
 console.log(
   `sync-drive-deck: ${updated} test explanations refreshed (${deckTestQuestions(manifest).length} questions × pre/post)`
 )

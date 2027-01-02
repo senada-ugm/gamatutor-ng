@@ -131,6 +131,46 @@ export async function refreshDriveTestExplanations(
   return updated
 }
 
+/** Carries a reworded option into both quizzes (Review 4, Jan 2027:
+ *  no. 9 and no. 10, option E). Grading compares option text, so the
+ *  rows must say what the deck shows. Only a rewording is applied: the
+ *  same number of options with the key on the same letter. The key keeps
+ *  its old text next to the new one, so a page loaded before the deploy
+ *  is still graded right; scores already recorded never change. Returns
+ *  how many question rows were touched. */
+export async function refreshDriveTestOptions(
+  quizIds: Array<string | null>,
+  manifest: Record<string, unknown>
+): Promise<number> {
+  let updated = 0
+  for (const quizId of quizIds) {
+    if (!quizId) continue
+    for (const q of deckTestQuestions(manifest)) {
+      const [row] = await db
+        .select({ id: quizQuestions.id, options: quizQuestions.options, correctAnswers: quizQuestions.correctAnswers })
+        .from(quizQuestions)
+        .where(and(eq(quizQuestions.quizId, quizId), eq(quizQuestions.question, q.question)))
+        .limit(1)
+      if (!row) continue
+      const options = q.options.map((o) => ({ text: o.text }))
+      const correctText = q.options.find((o) => o.letter === q.correct)?.text ?? ""
+      if (JSON.stringify(row.options) === JSON.stringify(options) && row.correctAnswers.includes(correctText)) continue
+      const oldKey = row.options.findIndex((o) => row.correctAnswers.includes(o.text))
+      const newKey = q.options.findIndex((o) => o.letter === q.correct)
+      if (row.options.length !== options.length || oldKey !== newKey) {
+        console.warn(`  ! "${q.question.slice(0, 60)}…": options restructured, not a rewording; left alone`)
+        continue
+      }
+      await db
+        .update(quizQuestions)
+        .set({ options, correctAnswers: [...new Set([...row.correctAnswers, correctText])] })
+        .where(eq(quizQuestions.id, row.id))
+      updated++
+    }
+  }
+  return updated
+}
+
 /** Converges the post-test quiz onto POST_TEST_RULES. Earlier deploys
  *  built it with a passing score of 70 and unlimited attempts; attempts
  *  already graded keep their recorded result. */
