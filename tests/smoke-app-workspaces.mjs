@@ -147,19 +147,27 @@ await expect("catalog lists the seeded courses", async () => {
   await page.getByText(`Smoke WS Paid ${STAMP}`).waitFor({ timeout: 8000 })
 })
 
-// --- Free course: enroll ---
-await page.getByText(`Smoke WS Free ${STAMP}`).click()
+// --- Free offline course: enrolls from the catalog card, needs approval ---
+const catalogCard = (title) => page.locator('[data-slot="card"]', { hasText: title })
+await catalogCard(`Smoke WS Free ${STAMP}`).getByText("Daftar Pelatihan", { exact: true }).click()
+await expect("catalog enroll on an approval course reports the wait", async () => {
+  await page.getByText("Menunggu persetujuan penyelenggara.").waitFor({ timeout: 8000 })
+})
+await page.goto(`${BASE}/courses/${freeCourseId}`, { timeout: 30000 })
 await expect("course detail renders with syllabus", async () => {
   await page.getByText("Modul 1").waitFor({ timeout: 8000 })
 })
-await page.getByRole("button", { name: "Daftar", exact: true }).click()
 await expect("free enroll lands in Menunggu persetujuan", async () => {
   await page.getByText("Menunggu persetujuan", { exact: true }).waitFor({ timeout: 8000 })
 })
 
-// --- Second course: instant online enrollment ---
+// --- Second course: instant online enrollment opens the player ---
+await page.goto(`${BASE}/courses`, { timeout: 30000 })
+await catalogCard(`Smoke WS Paid ${STAMP}`).getByText("Daftar Pelatihan", { exact: true }).click()
+await expect("online enroll from the catalog opens the player", async () => {
+  await page.waitForURL(`**/learn/${paidCourseId}**`, { timeout: 8000 })
+})
 await page.goto(`${BASE}/courses/${paidCourseId}`, { timeout: 30000 })
-await page.getByRole("button", { name: "Daftar", exact: true }).click()
 await expect("online (free) enroll lands directly in the course", async () => {
   await page.getByText("Anda sudah terdaftar sebagai peserta.").waitFor({ timeout: 8000 })
 })
