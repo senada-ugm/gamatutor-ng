@@ -211,6 +211,7 @@ export function InteractiveSlideViewer({
     lastJumpNonce.current = jump.nonce
     const target = allSlides.findIndex((s) => s.moduleId === jump.moduleId)
     if (target >= 0) {
+      setMaxReachedIndex((m) => Math.max(m, target))
       setCurrentIndex(target)
       setCurrentPlaybackTime(0)
       onSlideChange?.(target, allSlides[target].page)
@@ -236,8 +237,25 @@ export function InteractiveSlideViewer({
     slideId: currentItem?.page.id || "",
   })
 
+  // The arrow may not skip an exercise (Review 4): a test, matching
+  // exercise or grading case opens the arrow only once it is done. A slide
+  // the learner has already passed stays open, so going back never traps
+  // them behind an exercise they finished earlier.
+  const [maxReachedIndex, setMaxReachedIndex] = useState<number>(resolvedInitialSlideIndex)
+  const [finishedTests, setFinishedTests] = useState<Set<string>>(() => new Set())
+  const nextLocked = (() => {
+    if (!currentItem || currentIndex < maxReachedIndex) return false
+    const p = currentItem.page
+    // The Post Test leads to the certificate page, so only a pass opens it.
+    if (p.type === "test") return p.mode === "post" ? !postTestPassed : !finishedTests.has(p.id)
+    if (p.type === "match") return true
+    if (p.type === "image-grading") return !gradingAnswers[p.id]
+    return false
+  })()
+
   function goToSlide(index: number) {
     if (index >= 0 && index < totalSlides) {
+      setMaxReachedIndex((m) => Math.max(m, index))
       setCurrentIndex(index)
       setCurrentPlaybackTime(0)
       onSlideChange?.(index, allSlides[index].page)
@@ -371,6 +389,7 @@ export function InteractiveSlideViewer({
                 : undefined
             }
             onComplete={(_score, passed) => {
+              setFinishedTests((s) => new Set(s).add(page.id))
               if (page.mode === "post" && passed) {
                 setPostTestPassed(true)
                 onCompleteModule?.(currentItem.moduleId)
@@ -390,6 +409,56 @@ export function InteractiveSlideViewer({
           </div>
         )}
       </div>
+
+      {/* Slide navigation, right under the transcript and above the voice-over
+          bar (Review 4), so the learner finds the arrow without scrolling to
+          the bottom of the page. Hero has its own start button. */}
+      {!isHero && (
+        <div className="flex shrink-0 items-center justify-between border-t bg-card/90 px-6 py-2.5 backdrop-blur-xs">
+          <div className="flex items-center gap-2 text-xs text-muted-foreground">
+            {"audio" in page && page.audio ? (
+              <Badge
+                variant="outline"
+                className="gap-1.5 border-primary/30 bg-primary/5 text-[11px] font-medium text-primary"
+              >
+                <Volume2 className="size-3" />
+                <span>Narasi Suara Tersedia</span>
+              </Badge>
+            ) : "transcript" in page && page.transcript ? (
+              <Badge variant="outline" className="gap-1.5 border-muted text-[11px] font-normal text-muted-foreground">
+                <FileText className="size-3" />
+                <span>Transkrip Narasi Tersedia</span>
+              </Badge>
+            ) : null}
+          </div>
+
+          <div className="flex items-center gap-3">
+            <Button
+              size="icon-sm"
+              variant="outline"
+              disabled={currentIndex === 0}
+              onClick={handlePrev}
+              aria-label="Halaman sebelumnya"
+              className="size-8 rounded-full"
+            >
+              <ArrowLeft className="size-4" />
+            </Button>
+            <span className="font-mono text-xs font-bold whitespace-nowrap text-[#173a5e] dark:text-foreground">
+              {currentIndex + 1} / {totalSlides}
+            </span>
+            <Button
+              size="icon-sm"
+              disabled={currentIndex === totalSlides - 1 || nextLocked}
+              onClick={handleNext}
+              aria-label="Halaman berikutnya"
+              title={nextLocked ? "Selesaikan dulu soal atau latihan di halaman ini" : undefined}
+              className="size-8 rounded-full"
+            >
+              <ArrowRight className="size-4" />
+            </Button>
+          </div>
+        </div>
+      )}
 
       {/* Persistent Audio Narration Bar on Content & Cards with Voiceover Audio.
           Not on a video page: the video has its own sound, and the bar's
@@ -414,57 +483,6 @@ export function InteractiveSlideViewer({
           <ReferenceBoxes references={page.references} abbreviations={page.abbreviations} />
         </div>
       ) : null}
-
-      {/* Bottom Card Footer Chrome (from gamatutor-ng card-footer) - Hero has NO footer nav */}
-      {!isHero && (
-        <div className="flex shrink-0 items-center justify-between border-t bg-card/90 px-6 py-2.5 backdrop-blur-xs">
-          <div className="flex items-center gap-2 text-xs text-muted-foreground">
-            {"audio" in page && page.audio ? (
-              <Badge
-                variant="outline"
-                className="gap-1.5 border-primary/30 bg-primary/5 text-[11px] font-medium text-primary"
-              >
-                <Volume2 className="size-3" />
-                <span>Narasi Suara Tersedia</span>
-              </Badge>
-            ) : "transcript" in page && page.transcript ? (
-              <Badge variant="outline" className="gap-1.5 border-muted text-[11px] font-normal text-muted-foreground">
-                <FileText className="size-3" />
-                <span>Transkrip Narasi Tersedia</span>
-              </Badge>
-            ) : (
-              <span className="text-[11px] text-muted-foreground/75">Kurikulum Skrining Klinis FK-KMK UGM</span>
-            )}
-          </div>
-
-          <div className="flex items-center gap-3">
-            <div className="flex items-center gap-3">
-              <Button
-                size="icon-sm"
-                variant="outline"
-                disabled={currentIndex === 0}
-                onClick={handlePrev}
-                aria-label="Halaman sebelumnya"
-                className="size-8 rounded-full"
-              >
-                <ArrowLeft className="size-4" />
-              </Button>
-              <span className="font-mono text-xs font-bold whitespace-nowrap text-[#173a5e] dark:text-foreground">
-                {currentIndex + 1} / {totalSlides}
-              </span>
-              <Button
-                size="icon-sm"
-                disabled={currentIndex === totalSlides - 1}
-                onClick={handleNext}
-                aria-label="Halaman berikutnya"
-                className="size-8 rounded-full"
-              >
-                <ArrowRight className="size-4" />
-              </Button>
-            </div>
-          </div>
-        </div>
-      )}
     </div>
   )
 }
@@ -775,11 +793,22 @@ function HotspotSlide({ page }: { page: HotspotPage }) {
   // If it's modul2-p5 (pathophysiology), render SequentialHotspotViewer (Review #4).
   // No auto-advance on the last step: it would cut that step's narration off.
   if (page.id === "modul2-p5" || page.title.toLowerCase().includes("patofisiologi")) {
-    return <SequentialHotspotViewer page={page} />
+    return (
+      <div className="space-y-6">
+        <SequentialHotspotViewer page={page} />
+        {page.transcript && <TranscriptViewer transcript={page.transcript} />}
+      </div>
+    )
   }
 
-  // Otherwise render EyeAnatomyViewer (Review #2)
-  return <EyeAnatomyViewer page={page} />
+  // Otherwise render EyeAnatomyViewer (Review #2), with the slide's
+  // transcript under it like every other narrated slide (Review 4).
+  return (
+    <div className="space-y-6">
+      <EyeAnatomyViewer page={page} />
+      {page.transcript && <TranscriptViewer transcript={page.transcript} />}
+    </div>
+  )
 }
 
 function MatchSlide({ page, onDone }: { page: MatchPage; onDone: () => void }) {

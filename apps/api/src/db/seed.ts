@@ -25,7 +25,12 @@ import { users } from "./auth-schema.js"
 import { createCourse, publishCourse } from "../modules/courses/services/courses.service.js"
 import { createLesson, createModule } from "../modules/course-content/services/course-content.service.js"
 import { ensureDriveTestQuizzes } from "./drive-tests.js"
-import { DRIVE_COURSE_DESCRIPTION } from "./drive-course.js"
+import {
+  DRIVE_COURSE_DESCRIPTION,
+  DRIVE_COURSE_SHORT_DESCRIPTION,
+  DRIVE_COURSE_THUMBNAIL,
+  DRIVE_COURSE_TITLE,
+} from "./drive-course.js"
 import type { LessonCreate } from "@workspace/contracts"
 
 const SEED_PASSWORD = "correcthorsebatterystaple"
@@ -107,7 +112,7 @@ export async function seedDatabase() {
     console.log(`  → updated ${owner.email} ownership to Departemen Oftalmologi FK-KMK UGM`)
   }
 
-  // --- SINGLE CANONICAL COURSE: "Pengenalan Diabetes dan Retinopati Diabetika" ---
+  // --- SINGLE CANONICAL COURSE: the DRIVE course (DRIVE_COURSE_TITLE) ---
   // Owned by owner@lms.dev's institution
   const [existingCourse] = await db.select().from(courses).where(eq(courses.slug, "drive-retinopati")).limit(1)
   let driveCourseId = existingCourse?.id
@@ -116,11 +121,10 @@ export async function seedDatabase() {
     const created = await createCourse(
       {
         institutionId: institutionId!,
-        title: "Pengenalan Diabetes dan Retinopati Diabetika",
-        shortDescription:
-          "Pelatihan interaktif skrining dan deteksi dini Retinopati Diabetika untuk dokter layanan primer berbasis pedoman klinis PERKENI, IDF, dan AAO.",
+        title: DRIVE_COURSE_TITLE,
+        shortDescription: DRIVE_COURSE_SHORT_DESCRIPTION,
         description: DRIVE_COURSE_DESCRIPTION,
-        thumbnail: "/content/drive-retinopati/assets/v42_image1.png",
+        thumbnail: DRIVE_COURSE_THUMBNAIL,
         courseType: "online",
         level: "beginner",
         isDisabilityFriendly: true,
@@ -157,20 +161,22 @@ export async function seedDatabase() {
 
     await publishCourse(driveCourseId, { id: owner.id })
     console.log(
-      `  → seeded single canonical course (${driveCourseId}) "Pengenalan Diabetes dan Retinopati Diabetika" under ${owner.email}'s institution`
+      `  → seeded single canonical course (${driveCourseId}) "${DRIVE_COURSE_TITLE}" under ${owner.email}'s institution`
     )
   } else {
     await db
       .update(courses)
       .set({
-        title: "Pengenalan Diabetes dan Retinopati Diabetika",
+        title: DRIVE_COURSE_TITLE,
+        shortDescription: DRIVE_COURSE_SHORT_DESCRIPTION,
+        thumbnail: DRIVE_COURSE_THUMBNAIL,
         institutionId: institutionId!,
         instructor: { id: owner.id, name: owner.name },
         status: "published",
       })
       .where(eq(courses.id, existingCourse.id))
     console.log(
-      `  → updated course (${existingCourse.id}) title to "Pengenalan Diabetes dan Retinopati Diabetika" under institution (${institutionId})`
+      `  → updated course (${existingCourse.id}) title to "${DRIVE_COURSE_TITLE}" under institution (${institutionId})`
     )
   }
 

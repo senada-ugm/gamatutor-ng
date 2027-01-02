@@ -323,7 +323,9 @@ export function ClinicalQuizRunner({
           <div className="space-y-4 rounded-xl border border-primary/20 bg-primary/5 p-4 text-left">
             <div className="flex items-center gap-2">
               <HelpCircle className="h-5 w-5 shrink-0 text-primary" />
-              <span className="text-sm font-bold text-foreground">Apakah Anda sudah puas dengan nilai Anda?</span>
+              <span className="text-sm font-bold text-foreground">
+                {passed ? "Apakah Anda sudah puas dengan nilai Anda?" : "Langkah selanjutnya"}
+              </span>
             </div>
             <p className="text-xs text-muted-foreground">
               {passed
@@ -336,10 +338,14 @@ export function ClinicalQuizRunner({
                 : null}
             </p>
             <div className="flex flex-wrap gap-2">
-              <Button onClick={onContinue} className="gap-2 font-semibold">
-                <ThumbsUp className="h-4 w-4" />
-                Ya, sudah puas
-              </Button>
+              {/* Below the passing score the learner may only retake or restudy
+                  (Review 4): there is nothing to be satisfied with yet. */}
+              {passed ? (
+                <Button onClick={onContinue} className="gap-2 font-semibold">
+                  <ThumbsUp className="h-4 w-4" />
+                  Ya, sudah puas
+                </Button>
+              ) : null}
               {!outOfAttempts ? (
                 <Button variant="outline" onClick={handleRetake} className="gap-2">
                   <RotateCcw className="h-4 w-4" />
